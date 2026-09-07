@@ -1,3 +1,6 @@
+import { hasFittedPreview } from './FittedAccessories';
+import { fittingIssue } from './ProductFittings';
+import { sceneForView } from '../lib/vehiclePlacement';
 import { useState } from 'react';
 import { useGarage } from '../lib/store';
 import {
@@ -198,6 +201,19 @@ export function VehicleOptions({
                       {productImages[p.id]
                         ? 'Verified product photo'
                         : 'Exact photo unavailable'}
+                    </span>
+                    <span
+                      title={
+                        hasFittedPreview(p, sceneForView(view))
+                          ? 'Shown on the vehicle when selected'
+                          : fittingIssue(p.id)
+                      }
+                    >
+                      {hasFittedPreview(p, sceneForView(view))
+                        ? 'Vehicle preview'
+                        : p.id === 'frunk-storage--1'
+                          ? 'Juniper only — does not fit'
+                          : 'No fitted preview'}
                     </span>
                     {recommendedIds.has(p.id) && <span>Recommended</span>}
                     <span>{statusOf(p, state)}</span>

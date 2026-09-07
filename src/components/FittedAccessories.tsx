@@ -1,3 +1,4 @@
+import { ProductFittings, productFittings } from './ProductFittings';
 import type { Product } from '../lib/model';
 import { productImages } from './ProductPhoto';
 import { projectiveTransform, type XY } from '../lib/projective';
@@ -29,6 +30,15 @@ export function hasAnimatedPreview(p: Product) {
 }
 export function hasOperatingPreview(p: Product) {
   return patchIds.has(p.id) || hasAnimatedPreview(p);
+}
+export function hasFittedPreview(p: Product, scene: VehicleScene) {
+  return (
+    productFittings[p.id]?.some((f) => f.scene === scene) ||
+    (hasOperatingPreview(p) &&
+      (scene === 'interior' ||
+        (isLightProduct(p) && ['trunk', 'frunk', 'doors'].includes(scene)) ||
+        (p.category === 'BLIND-SPOT MONITORING' && scene === 'interior-door')))
+  );
 }
 export function FittedAccessories({
   items,
@@ -101,6 +111,7 @@ export function FittedAccessories({
       viewBox="0 0 1672 941"
       aria-label="Selected accessory fitting and motion preview"
     >
+      <ProductFittings items={items} scene={scene} />
       {scene === 'interior' && (
         <>
           {swivel && (

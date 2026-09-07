@@ -53,13 +53,14 @@ export function sceneForView(view: string): VehicleScene {
 export function fittingView(p: Product): string {
   const c = p.category,
     n = p.name;
-  if (c==='GARAGE') return 'Exterior side';
+  if (c === 'GARAGE') return 'Exterior side';
   if (/under-seat/i.test(n)) return 'Rear seats';
   if (/hidden storage box|under[- ]armrest/i.test(n)) return 'Open storage';
   if (/touch-up pen/i.test(n)) return 'Boot and sub-trunk';
   if (
     /rear-armrest|rear passenger|rear-passenger/i.test(n) ||
-    c === 'REAR-PASSENGER DISPLAY' || c === 'REAR-PASSENGER DISPLAYS' ||
+    c === 'REAR-PASSENGER DISPLAY' ||
+    c === 'REAR-PASSENGER DISPLAYS' ||
     c === 'OTHER REAR-PASSENGER ACCESSORIES'
   )
     return 'Rear seats';
@@ -141,13 +142,7 @@ export function productsForView(items: Product[], view: string) {
   return productsForScene(items, sceneForView(view));
 }
 export function previewViewForProduct(p: Product, current = '') {
-  if (fittingView(p) === 'Interior door') return 'Interior door';
-  if (
-    current &&
-    productsForView([p], current).length &&
-    !['Exterior side', 'Front', 'Rear'].includes(current)
-  )
-    return current;
+  if (current && productsForView([p], current).length) return current;
   return fittingView(p);
 }
 export function areaForView(view: string) {

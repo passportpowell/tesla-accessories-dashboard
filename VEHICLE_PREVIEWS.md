@@ -31,3 +31,13 @@ Only the empty rear-cabin and open-storage backgrounds were generated with the b
 - Final exact prompt set: public/vehicle/v5/prompts.json
 
 Other empty navigation scenes remain in public/vehicle and public/vehicle/v3 or v4. Fitted image coordinates are in src/components/FittedAccessories.tsx; source-to-target projection is in src/lib/projective.ts. Diagnostic crops/contact sheets are evidence only, not substituted product images.
+
+## Vehicle canvas repair — 7 September 2026
+
+Selecting or previewing an accessory now retains the vehicle canvas and its current camera/zoom whenever that camera can show the item. Product photography and comparison are explicit toolbar actions. The previous automatic photo takeover was a regression.
+
+`src/data/fitted-products.json` defines individually inspected source polygons and vehicle target coordinates. `ProductFittings.tsx` projects the actual supplier pixels, respects front/rear wheel assignments, and masks rim protectors as rings so they do not replace a chosen wheel face. No category-level generated replacement images are used. Product photos remain available separately to inspect the undistorted design. Projection is a 2D illustration, not a fitment model.
+
+New fitted coverage includes two distinct wheel covers, the EVBase rim protector, a named Tesery Performance Style spoiler (rear and side), mirror caps, three mud-flap designs, two phone mounts, the Carwiner armrest cover, an under-screen tray, rear display, two cargo liners, cargo organiser, two mattress surfaces, three roof shades and floor mats. Existing control/display/dashcam and repeating operating previews remain.
+
+Items without a reviewed fitting mask explicitly say “No fitted preview” before selection and “Selected, but not rendered” beneath the vehicle after selection. This is a remaining limitation, not a claim that all catalogue products render. The linked Spigen TO229J is Juniper-only and must not be represented as fitted to this pre-Juniper car. The generic divider has no identified SKU. Several older supplier links also point to other generations. These require a verified product identity before an accurate fitting preview can be added.

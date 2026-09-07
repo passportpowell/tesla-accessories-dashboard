@@ -22,3 +22,12 @@ Visual evidence includes .logs/v5-ctrl.png, v5-shortcuts.png, v5-swivel.png, v5-
 Coverage is not complete: 101 entries have verified photos and 128 are identity/variant unresolved. Some verified products are shown in their actual supplier installation photo rather than fitted simultaneously onto the navigation car. There is no measured 3D interior orbit. The specific original trunk-sill, generic pedal, glovebox, several armrest, steering and charging-trim designs remain blocked by missing or conflicting identities. See VEHICLE_PREVIEW_COVERAGE.md and IMAGE_SOURCES.md for every entry. No deployment was performed. The completion sound has not been played because those requested exact-design previews are still unfinished.
 
 The production offline-image test initially classified port 5180 as remote because its origin check was hard-coded to 5173. It now compares against the configured base URL. The rerun verifies same-origin images on both servers. Rear-display singular category routing, under-seat storage, garage-wall equipment and cargo-liner locations were also corrected during the complete category review.
+
+## 7 September 2026 — vehicle selection regression repair
+
+- `npm run lint`: passed.
+- `npm test`: 69 tests passed across 7 files.
+- `npm run test:e2e`: 25 tests passed, including an audit selecting every reachable, usable catalogue item across all 15 camera views (over 200 distinct products). Each selection must keep the vehicle canvas, render a fitted/operating layer or explicitly report preview unavailability; clearing removes layers.
+- Browser regressions cover exterior wheel swaps without camera/zoom reset, actual distinct wheel photo sources, mutually exclusive and mixed axle designs, rear spoiler placement, and explicit incompatible Spigen divider messaging.
+- Screenshot review checked every added projection. Masks with unsuitable perspective were withheld rather than shown as false fits. The gallery/compare views remain opt-in; their existing tests now open them explicitly.
+- Limitations: this is a 2D product-photo composite, not a 3D model or fitment guarantee. Missing exact designs/masks remain labelled; the Juniper-only Spigen divider is not rendered on a pre-Juniper frunk. No claim is made that all 229 products have fitted previews.
