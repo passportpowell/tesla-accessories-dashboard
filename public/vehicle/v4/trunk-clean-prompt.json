@@ -1,0 +1,8 @@
+{
+  "tool": "image_gen built-in",
+  "prompt": "Use case: photorealistic-natural. Asset type: empty vehicle background for a visual accessory planning application. Generate ONE clean coherent photograph of an EMPTY pre-Juniper 2020–2024 white Tesla Model Y, UK right-hand drive, rear hatch open. Exact requested output 1672x941 pixels landscape. Fixed centred rear camera slightly elevated, looking into the boot. Rear seats upright, stock black seats, stock dark carpet floor, uncovered open stock side wells, stock black plastic sill threshold, correct continuous white bumper and trunk opening. Uniform soft studio illumination, neutral dark grey studio setting. Entire scene must be one coherent photograph with continuous perspective, lighting, texture and geometry, no rectangular patch overlays or mismatched seams. The reference image is composition reference only; produce a clean unified scene. The right hand drive steering wheel is on the image right when visible looking forward from rear. No accessories, no refrigerator, no custom cargo liners, no seatback protectors, no added LED lights, no labels or callouts, no text, no watermark, no objects in boot, no metal sill cover or bumper protector. Correct stock carpet panel seams only; keep stock sill, surrounding seal and bumper visibly contiguous.",
+  "referenceImage": "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/v3/trunk-base-rhd.webp",
+  "output": "E:/Otis Projects/Tesla/vehicle-art/v4-storage/trunk-clean.png",
+  "width": 1672,
+  "height": 941
+}

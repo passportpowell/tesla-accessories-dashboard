@@ -1,0 +1,16 @@
+[
+  {
+    "name": "trunk-base-rhd",
+    "prompt": "Use case: precise-object-edit. Surgical factual correction ONLY in the distant dashboard area of this EXACT image. This is a UK RIGHT-HAND-DRIVE Tesla viewed FROM REAR LOOKING FORWARD. Currently a black steering-wheel curved sliver appears LEFT of centre dashboard screen, behind left rear headrest. REMOVE that left steering-wheel arc completely, replacing it with plain dark passenger dashboard. Add the same small realistically mostly-occluded black steering-wheel arc on IMAGE RIGHT of centre screen, ahead of front right driver seat and behind the right rear headrest. It should be subtle but identifiable as wheel at correct distant scale. Precisely: original left wheel around x39-45%, y12-20% must be absent; steering wheel belongs x55-61%, y12-20%. Keep centre touchscreen centred. Do NOT mirror image. Retain exact original cargo floor, side cubbies, seatbacks/headrests, hatch, body, studio, camera, lighting, frame dimensions and every other object unchanged. ONLY distant steering-wheel location and exposed dashboard patch may change. No added people or accessories, no text.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png"
+    ]
+  },
+  {
+    "name": "camping-base-rhd",
+    "prompt": "Use case: precise-object-edit. Surgical correction ONLY to distant steering wheel/dashboard of this EXACT camping-base photograph, rear seats folded. UK RIGHT-HAND-DRIVE Tesla viewed FROM REAR LOOKING FORWARD, thus driver and wheel on IMAGE RIGHT. Remove the existing steering-wheel sliver LEFT of centre screen (around x41-45%, y15-23%) and replace with plain passenger dashboard. Show a subtle small black steering-wheel rim arc RIGHT of centre screen (x55-60%, y15-23%), mostly hidden ahead of right front driver seat. Realistic distant scale, only visible portions not occluded by front seat. Keep centre touchscreen unchanged and centred. Do NOT mirror image. Keep exact two front seats, rear folded platform/cargo floor, side cubbies, hatch, white body, studio, lighting, frame dimensions, camera and all other pixels unchanged. ONLY move steering wheel from left to right. No new accessories, people, text or unrelated modifications.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/camping-base.png"
+    ]
+  }
+]

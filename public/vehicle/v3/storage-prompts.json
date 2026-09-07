@@ -1,0 +1,129 @@
+[
+  {
+    "name": "trunk-base",
+    "prompt": "Use case: product-mockup. Create one photorealistic automotive studio photograph, wide 16:9 2048x1152. A pre-Juniper 2021-2024 white Tesla Model Y, black interior, fully open rear hatch, rear seats upright. Camera centred exactly behind car, slightly elevated looking down into boot so cargo floor is a broad visible trapezoid and both deep recessed side-storage cubbies near the bumper are clearly visible, one at left one at right. Car rear fills frame; hatch top may be cropped slightly but retain white body, rear tail lights and lower bumper. Empty flat charcoal carpet cargo floor between sculpted black wheel arches, outlined centre sub-trunk floor panel, actual deep open downward side pockets beside rear edge of cargo floor: these must be recessed holes BELOW cargo-floor level, not bins protruding into boot. Rear seatbacks and three black headrests visible across back. Premium graphite dark grey cyclorama studio, soft bright enough lighting to see black trim and floor, crisp accurate materials, straight symmetric perspective, 35mm lens automotive product photography. No accessories, no bags, no liner, no people, no text, no labels, no decorative lighting, no Juniper light bar. Keep luggage space large and detailed in image."
+  },
+  {
+    "name": "trunk-side-bins",
+    "prompt": "Use case: precise-object-edit. Image 1 is the exact edit target, image 2 the JOWUA product shape/material reference. Edit ONLY the two recessed side pockets near the bottom rear corners of this boot. Fit a snug JOWUA charcoal silicone side-cubby bin DOWN INSIDE each existing hole, each topped by a shaped carpet-finish lid with a small fabric pull tab. Their lids are FLUSH with the adjacent cargo floor and sit in the pocket boundaries at lower left and lower right, not protruding. The bin bodies must be completely hidden down inside the cavities. No freestanding boxes, bags, straps or additions to the upright side walls. Keep the camera, image dimensions, white car body, seats, hatch, floor panel, lighting and studio pixel-aligned and unchanged. This is an installed product visual for an accessory toggle, only local side-pocket pixels should change. No added text or logo.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-organisation--1.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-side-bins.png"
+  },
+  {
+    "name": "trunk-fridge-side",
+    "prompt": "Use case: precise-object-edit. Image 1 exact edit target, Image 2 product reference of vertical 16L Tesla side-cubby refrigerator. Install that fridge down into ONLY the existing left recessed pocket near bumper (viewer left, bottom left corner of boot). The deep body is concealed below floor and in left-side cavity. Only its fitted black upper lid/control/vent surface is visible in the footprint of that pocket, narrow fore-aft unit conforming perfectly to inner trim and pocket edges, nearly flush to cargo floor. Reference product has black top with small round digital temperature display and curved ventilator grille; reproduce those understated details. It is NOT a portable cooler standing in the central cargo area. Keep right cubby empty, floor panel closed and unchanged, seats upright. Preserve pixel-aligned exact car camera, dimensions, surrounding trim, studio, hatch, body and lighting. No unrelated additions, no bag, no food, no large floating box.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-refrigerators--1.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-fridge-side.png"
+  },
+  {
+    "name": "trunk-fridge-sub",
+    "prompt": "Use case: precise-object-edit. Image 1 exact edit target; image 2 reference for installed 33L sub-trunk refrigerator. Change ONLY the centre cargo floor panel area: remove its rear main carpet panel to expose a snug integrated dark graphite 33L refrigerator IN the central below-floor sub-trunk well. The appliance top rim sits at the same height as the original carpet floor, large broad rectangular recess correctly in perspective, not a freestanding cooler sitting on top. Its rear-hinged refrigerator lid is raised about 75 degrees towards the seatbacks, revealing clean empty insulated pale grey well. Small black control panel on right rim. Shape following centre floor footprint between the two side pockets, keeping both side pockets empty and completely unchanged. Preserve camera, dimensions, car body, hatch, studio, seatbacks, trim and lighting exactly aligned to base. No food, no ice/smoke effects, no text, no unrelated objects. Professional realistic installed product photography.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-refrigerators--3.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-fridge-sub.png"
+  },
+  {
+    "name": "trunk-cargo-liner",
+    "prompt": "Use case: precise-object-edit. Use the supplied trunk photograph as exact edit target. Add ONLY a fitted full-width black TPE all-weather cargo liner resting flat over the existing cargo floor from rear seatbacks to rear sill, trimmed precisely around both wheel arches, with shallow raised perimeter and restrained parallel molded drainage grooves. The mat follows the wide trapezoidal perspective and sits physically on the floor, no floating panel. Keep the two recessed side pockets OPEN and unchanged, with shaped cutouts in the mat around them. No liner up seatbacks, no bins, no bags or other accessories. Preserve exact car/body/trim/seats/camera/frame dimensions/studio/lighting. Image must align with original for an accessory visual toggle. No text.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-cargo-liner.png"
+  },
+  {
+    "name": "trunk-grocery-hooks",
+    "prompt": "Use case: precise-object-edit. Image 1 exact trunk photograph edit target. Image 2 is reference of small black grocery-bag hook accessory fixed to inner trunk trim. Add only TWO small secure grocery bag hooks, one on the left interior side trim and one on right interior side trim just behind wheel arches, inside the vehicle opening. Attach the handles of one natural beige reusable grocery bag to each hook, handles visibly looped over hooks with gravitational tension, bag bodies hanging vertically down against side walls and lightly resting on outer edges of cargo floor. Each bag is modestly sized and contains a few visible green vegetables. Leave middle cargo floor clear. Bags must NOT be attached to tail lights, door seals, exterior panels or seatbacks. Hooks grounded at actual black inner plastic trim. Retain the two recessed low side pockets, seats upright, bare carpet and all other elements. Preserve camera/frame dimensions/car body/studio/lighting exact alignment. No other accessories, no text.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-organisation--5.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-grocery-hooks.png"
+  },
+  {
+    "name": "camping-base",
+    "prompt": "Use case: precise-object-edit. Exact source photograph of pre-Juniper white Model Y. Make a CAMPING BASE by folding the rear bench seatbacks fully flat, forming the real extended bare charcoal-carpet sleeping/cargo platform all the way towards the two front seatbacks. Keep the two black front seats upright; dashboard screen seen ahead between them. Remove rear headrests from upright positions as part of folding rear bench. No mattress yet. Keep external car, hatch opening, camera, lens, white body, rear bumper, taillights, lighting, graphite studio and dimensions completely unchanged and aligned. Side cubbies near rear bumper stay open and unchanged. The cargo floor and flattened rear-seat backs form a continuous horizontal perspective surface inside the existing body, accurately shaped around wheel arches. No accessories, pillows, bags, people, text or bedding.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/camping-base.png"
+  },
+  {
+    "name": "camping-mattress-snuuzu",
+    "prompt": "Use case: precise-object-edit. Image 1 is exact camping-base edit target. Image 2 is Snuuzu mattress reference: broad cream-white quilted smooth foam-style top and dark charcoal sidewall, made to fit Model Y. Install ONLY that full-size shaped Snuuzu-style mattress across the entire extended cargo floor and folded rear seats, foot at rear sill and head just behind upright front seats, precisely following interior boundaries and not crossing onto the bumper. Gently sculpted custom fit around wheel arches, modest realistic 8-10cm thickness with black edge piping, subtly quilted white fitted sleeping surface like reference. Smooth foam appearance, NOT ribbed air mattress. Do not add pillows, blanket, luggage, side bags, window covers or other accessories. Keep exact framing, car body, trim, front seats, camera, lights, studio and image dimensions aligned. Only floor/mattress region changes. No logos, labels, text or people.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/camping-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/camping-mattresses--1.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/camping-mattress-snuuzu.png"
+  },
+  {
+    "name": "camping-mattress-inflatable",
+    "prompt": "Use case: precise-object-edit. Image 1 exact camping-base edit target; image 2 custom-fit inflatable mattress material/shape reference. Install ONLY a full-size grey flocked inflatable Model Y camping mattress over extended cargo floor and fully folded rear seats, reaching from rear sill to behind upright front seats. It follows wheel arch cutouts precisely. Show softly rounded air-filled chambers with subtle transverse ribs and dense dimpled quilt structure matching reference, integral low raised pillow bolster across the head end, slightly thicker grey inflatable sides and small closed valve near rear right edge. This is a visibly grey inflatable air mattress, distinct from white smooth foam. Preserve the original source camera, car, seats, black trim, lighting, studio, framing and dimensions exactly. No bright yellow outline, no inset, no text, no 12V pump, no separate pillows/blankets, no people, no unrelated accessories. Realistic premium photo, mattress lies physically on cargo floor not floating and does not extend onto bumper.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/camping-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/camping-mattresses--2.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/camping-mattress-inflatable.png"
+  },
+  {
+    "name": "frunk-dividers",
+    "prompt": "Use case: precise-object-edit. Supplied photograph is EXACT edit target of open frunk of white pre-Juniper Model Y. Add only a full-fitting black/charcoal partition divider insert into the existing frunk tub. The entire insert base follows the tub's full inner bottom footprint from left wall to right wall and rear wall to front, perimeter aligned tightly with tub boundaries, deep seated on bottom. Add one low centre longitudinal divider and one crosswise divider forming four useful compartments within the frunk, black soft-touch polymer matching original tub. Partition walls rise about 12cm from bottom, well below frunk opening rim. This must be a custom-fit full-size partition system, NOT a small elevated crate or free-standing tiny tray. Visible tub outline and all opening seals stay unchanged. Preserve exact camera, image size, perspective, car body, open hood, lights, studio background and lighting. No loose items, no groceries, no text, no logo, no unrelated accessories. Realistic fitted automobile storage product photography.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/frunk-base.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/frunk-dividers.png"
+  },
+  {
+    "name": "frunk-liner",
+    "prompt": "Use case: precise-object-edit. Image 1 exact open-frunk photograph edit target; image 2 custom-shaped deep black frunk liner product reference. Fit a full-size black TPE frunk liner deeply into the existing frunk tub, base covering its entire bottom and shaped raised sides snug against inner tub walls, no gaps around the perimeter. Subtle rectangular molded grip pattern on visible bottom, soft highlights on rim. This is a thin form-fitting liner in the original cavity, NOT a raised small tray, crate or partition. No dividers. Keep original opening shape, trim and seal perfectly unchanged. Preserve exact camera, frame dimensions, white car body, open hood, cowl, lights, studio and lighting. No text, no items inside, no other additions.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/frunk-base.webp",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/frunk-storage--2.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/frunk-liner.png"
+  },
+  {
+    "name": "trunk-sill-guard",
+    "prompt": "Use case: precise-object-edit. Image 1 exact trunk base edit target; image 2 fitted trunk sill guard reference. Add ONLY a thin black brushed/textured anti-scuff sill protector following the gently curved HORIZONTAL threshold immediately below the cargo floor and just inside the rubber weather seal. It spans from left to right, precisely conforming to the existing black sill width, cut around central latch. Restrained fine ribs for grip, visible premium black finish. It must sit on the horizontal loading threshold, not replace the cargo floor and not cover the white vertical bumper face. White bumper unchanged. Keep carpet floor, both recessed cubbies, seats, lighting, white car body, hatch, studio, exact camera and dimensions unchanged and aligned. No added text, no other accessories.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-sill-rear-bumper-protection--2.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-sill-guard.png"
+  },
+  {
+    "name": "trunk-rim-light",
+    "prompt": "Use case: precise-object-edit. Image 1 exact trunk-base photograph; image 2 example of a warm-white trunk rim light installed just inside rear hatch weatherstrip. Add ONLY one thin continuous warm-white LED strip tracing the actual inner rubber rim of the cargo opening: up left curved jamb, around the upper arch, down right curved jamb, ending at lower sides near the horizontal threshold. It follows that opening boundary exactly, not the raised hatch outer panel and not the taillights. Plausible subtle warm reflected light on nearby inner trim, clearly luminous but no excessive bloom, cargo floor remains bare and side pockets empty. Preserve exact framing/camera/white vehicle/seatbacks/studio/trim and frame size of first image. No unrelated objects, no text, no light bar across bumper. Keep image alignment precise for a local overlay.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-lighting--1.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-rim-light.png"
+  },
+  {
+    "name": "frunk-hvac-intake",
+    "prompt": "Use case: precise-object-edit. Image 1 exact open-frunk base edit target. Image 2 is reference for black framed rectangular mesh HVAC upper air intake protection. Install ONLY the fine black stainless mesh intake filter guards onto the existing long horizontal vent at the centre of upper black plastic windshield cowl directly below windshield wipers, above frunk storage opening. Two side-by-side wide low framed sections follow existing cowl vent's subtle curve and perspective; fine grey-black mesh clearly catches studio highlights, with black dividing supports like reference. It must lie flush over the original vent slots, exactly on upper cowl, not in frunk bin and not on glass. The actual mesh area is centred around x 36-64 percent, y 37-42 percent of frame. Keep all other pixels including empty frunk cavity, hood, headlights, white body, studio, shadows, camera, frame dimensions and lighting unchanged/aligned. No leaves, arrows, text, colored outline, labels or other accessories.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/frunk-base.webp",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/hvac-upper-air-intake-protection--1.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/frunk-hvac-intake.png"
+  },
+  {
+    "name": "trunk-fridge-side-vertical",
+    "prompt": "Use case: precise-object-edit. Image 1 is exact empty trunk edit target. Image 2 is actual INSTALLED vertical side-cubby fridge reference. Add that black vertical-faced built-in fridge snugly integrated into LEFT LOWER trunk sidewall and recessed pocket. Lower deep body extends DOWN INSIDE the existing left cubby, its small closed front access door faces inward/right into trunk, while upper slanted face with curved silver-black ventilation grille and small round temperature display is backed tightly against left carpet sidewall, like reference. The upper face must be mostly VERTICAL, about 35cm high above cargo floor, not a flat floor vent. Entire unit confined to left side-pocket footprint and narrow adjacent sidewall at viewer left, roughly x23-32%, y45-77%, with sidewall supporting it and no floating gaps. Its bottom planted securely in existing pocket. Do not create any cooler in centre of floor. Leave centre carpet floor and right pocket unchanged; no food or cans, closed door. Preserve exact frame dimensions, camera, car/body/seats/hatch/studio/lighting, pixel alignment. Only local left lower cubby/sidewall region changes, no other accessories, no text.",
+    "refs": [
+      "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-base.png",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/trunk-refrigerators--4.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-storage/trunk-fridge-side-vertical.png"
+  }
+]

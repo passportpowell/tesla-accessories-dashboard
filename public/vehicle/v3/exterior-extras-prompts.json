@@ -1,0 +1,51 @@
+[
+  {
+    "name": "rim-guard-matte",
+    "prompt": "Use case: product-mockup. Create a single isolated fitted rim-edge protection ring based on the supplied matte black one-piece wheel rim guard reference. Output square PNG with GENUINE TRANSPARENT ALPHA BACKGROUND including fully transparent EMPTY CENTER hole. Orthographic straight-on front view, perfect circular geometry, no perspective tilt. Thin smooth satin-black continuous outer rim guard ring with restrained edge highlight; inward clip tabs like reference but discreet, ten evenly spaced short trapezoidal tabs, inner opening otherwise entirely empty. Outer circle occupies 90% of square image, centred exactly. This is ONLY the rim guard, no wheel, tyre, spokes, brake, hub, logo, shadow, floor or background. Ring band is narrow, about 3% of overall diameter, inner tabs extend another 4% of diameter. Product studio lighting reveals black molded polymer texture. Transparent outside and inside, do not paint a checkerboard.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/rim-protectors--3.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-exterior-extras/rim-guard-matte.png"
+  },
+  {
+    "name": "rim-guard-modular",
+    "prompt": "Use case: product-mockup. Create ONE isolated complete ASSEMBLED MagBak-style modular rim-edge guard based on supplied product reference. Square PNG with genuine transparent alpha background, transparent empty centre. Orthographic perfectly straight-on view, centered perfect circle filling 90% square. Only narrow satin-black outer rim protection band, composed of ten joined segments with visibly fine radial seams at regular intervals; each segment has a short inward curved trapezoid tab following wheel rim lip. Fully assembled ring with no detached parts. Thin ring 3% of diameter, tabs another 4%, black molded polymer slight edge highlight. No wheel, tyre, spokes, brake, hub, car, text, logo, floor, shadow or background. Genuine alpha both outside circle and empty central hole. Product photography isolated component for placement over real wheel image. Do not include ghosted wheel from reference.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/rim-protectors--2.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-exterior-extras/rim-guard-modular.png"
+  },
+  {
+    "name": "rim-guard-carbon",
+    "prompt": "Use case: product-mockup. Create one isolated EVBase-style carbon-look rim edge protector, based on the carbon-pattern outer ring in supplied wheel photo. ONLY the rim protector, no wheel/spokes/hub/tyre/car/hand. Square PNG with GENUINE TRANSPARENT ALPHA background and fully transparent empty circular centre. Orthographic directly front-facing perfectly circular ring centred at 50/50, fills 90% square. Thin black ring about 3% diameter thick, visible fine diagonal carbon-fibre weave with charcoal highlights; ten evenly spaced short inward rim-lip tabs extending another 4% diameter, matching guard architecture. Do not reproduce wheel spokes; centre is entirely transparent open hole. Realistic polymer carbon-look surface and fine edge highlight, no floor, no drop shadow, no text, no brand/logo, no checkerboard pixels. Isolated fitted component ready to overlay on a real wheel.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/rim-protectors--4.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-exterior-extras/rim-guard-carbon.png"
+  },
+  {
+    "name": "tesla-centre-cap",
+    "prompt": "Use case: product-mockup. Create ONE isolated Tesla wheel centre-cap disc using exact visual appearance of one cap in supplied reference: flat circular black cap with crisp red Tesla T emblem centred on front. Do not render four caps. Orthographic directly front-on view, perfectly round and centred, disc occupies 80% of square image. Minimal physically realistic satin black polymer, very fine dark bevel at edge and a subtle top-left studio highlight, red emblem unchanged in shape and proportion from reference. Genuine transparent alpha background outside circular disc, no floor, no drop shadow, no wheel/tyre/spokes, no surrounding graphic, no text or extra logos. The product is a tiny fitted wheel hub component, render its detail large for later small-scale overlay. Square PNG with real alpha.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/wheel-covers--3.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-exterior-extras/tesla-centre-cap.png"
+  },
+  {
+    "name": "carbon-valve-cap",
+    "prompt": "Use case: product-mockup. Generate ONE isolated tiny black carbon-look magnetic tyre valve-stem cap based on reference, ready for placing on a wheel. Show a single compact hexagonal cap with subtle faceted matte black sides and inset black/charcoal carbon weave hexagonal top. Short cylindrical neck underneath, no long valve stem and no open threaded interior. Camera nearly front-on to hexagonal top with just enough side depth to read tiny cap construction, consistent soft light from upper left. Centred in square image, occupies about 65% square. GENUINE TRANSPARENT ALPHA background outside the cap. No wheel, tyre, background, inset, floor, drop shadow, text, brand/logo or multiple caps. Photorealistic component cutout; restrained black texture, crisp edges.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/wheel-covers--4.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-exterior-extras/carbon-valve-cap.png"
+  },
+  {
+    "name": "mudflaps-hidden",
+    "prompt": "Use case: precise-object-edit. Image 1 is EXACT exterior photograph edit target of white pre-Juniper Model Y in graphite studio, front three-quarter driver-side view. Image 2 is Tesery hidden mudflap product shape reference. Add ONLY subtle SHORT low-profile matte-black hidden mudflaps immediately BEHIND each of the two visible tyres, on trailing wheel-arch edges (towards rear of car, rightward in frame). They hug the existing black arch/rocker trim and project only 3-4cm below sill height, much shorter and narrower than standard large OEM flaps. Front visible flap at trailing edge behind front tyre near x47%, y70-78%; rear visible flap behind rear tyre near x90%, y65-72%. Most of each flap concealed against inner wheelarch, just a compact curved black lip visible. Correct attachment, no floating gaps. Do not add large long rectangular hanging flaps. Keep wheels/tyres/mirror/roof/body/white paint/ground shadow/studio/lighting/frame dimensions/camera EXACTLY unchanged and aligned. No other accessories, no text, no people.",
+    "refs": [
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/exterior-base.webp",
+      "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/product-images/mud-flaps--1.webp"
+    ],
+    "output": "E:/Otis Projects/Tesla/vehicle-art/v3-exterior-extras/mudflaps-hidden.png"
+  }
+]

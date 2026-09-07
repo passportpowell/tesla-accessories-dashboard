@@ -1,0 +1,25 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    [
+      "rear-base",
+      "Premium photoreal automotive studio render of pearl white 2021–2024 pre-Juniper Tesla Model Y. CAMERA: perfectly straight-on REAR, symmetrical centered, closed tailgate, full vehicle visible with generous margins. Original separate red tail lamps, no lightbar. Black stock wheels, glass roof, NO accessories or spoiler. Charcoal studio cyclorama and floor, soft premium lighting. Landscape16:9 1672x941. No text labels, people, UI, watermark. This is the actual REAR view, not side or three-quarter."
+    ],
+    [
+      "front-base",
+      "Premium photoreal automotive studio render of pearl white 2021–2024 pre-Juniper Tesla Model Y. CAMERA: perfectly straight-on FRONT, symmetrical centered, hood closed, full vehicle visible with generous margins. Original separate headlights, no lightbar. Black stock wheels, glass roof, NO accessories. Charcoal studio cyclorama and floor, soft premium lighting. Landscape16:9 1672x941. No text labels, people, UI, watermark. This is the actual FRONT view, not side or three-quarter."
+    ],
+    [
+      "interior-dash",
+      "Precise-object-edit of supplied interior-base image. Add ONLY one slim black S3XY-like driver information display ABOVE right steering column, centered at71% image width,35% image height, behind the existing wheel with correct occlusion. Restrained screen no legible text. Keep ALL other pixels as unchanged as possible, EXACT1672x941 frame/camera/stock geometry/lighting. Do not add ambient lights, phone mount, mats or any other accessory. RHD wheel stays imageRIGHT. Photoreal conceptual accessory."
+    ],
+    [
+      "interior-knob",
+      "Precise-object-edit of supplied interior-base image. Add ONLY one small black S3XY-like rotary controller knob with circular display on centre console at50% image width,72% image height. Low discreet round cylinder mounted on original console, realistic perspective and contact shadow, no legible text. Keep ALL other pixels as unchanged as possible, EXACT1672x941 frame/camera/stock geometry/lighting. Do not add driver display, ambient lights, phone mount, mats or any other accessory. Photoreal conceptual accessory."
+    ],
+    [
+      "interior-phone",
+      "Precise-object-edit of supplied interior-base image. Add ONLY one small black active-cooling ROUND magnetic phone mount beside LEFT edge of central display, centered at36% image width,40% image height. Round puck with subtle visible cooling vents and short mounting arm, no phone on it. Keep ALL other pixels as unchanged as possible, EXACT1672x941 frame/camera/stock geometry/lighting. Do not add driver display, knob, ambient lights, mats or any other accessory. Photoreal conceptual accessory."
+    ]
+  ]
+}

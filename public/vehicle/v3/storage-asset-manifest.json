@@ -1,0 +1,224 @@
+{
+  "mode": "built-in image_gen",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "notes": [
+    "All outputs visually reviewed. Use each variant against its named base; these are aligned full-frame renders, not transparent PNG layers.",
+    "Clip to accessory regions to avoid tiny generated lighting/texture differences in surrounding areas.",
+    "Only two canonical mattress products exist; no distinct folding-foam product was invented.",
+    "Product visuals are illustrative installed-fit renders, not fitment certification."
+  ],
+  "boundsFormat": "[left, top, right, bottom] percent of full frame",
+  "assets": [
+    {
+      "file": "trunk-base.png",
+      "base": null
+    },
+    {
+      "file": "trunk-side-bins.png",
+      "base": "trunk-base.png",
+      "regions": {
+        "left": [
+          22,
+          61,
+          33,
+          79
+        ],
+        "right": [
+          66,
+          61,
+          78,
+          79
+        ]
+      },
+      "mapping": [
+        "trunk-organisation--1",
+        "trunk-organisation--2",
+        "trunk-organisation--4"
+      ],
+      "note": "Separate left/right clips. Suppress left when side fridge active; right can remain."
+    },
+    {
+      "file": "trunk-fridge-side.png",
+      "base": "trunk-base.png",
+      "bounds": [
+        22,
+        61,
+        33,
+        79
+      ],
+      "mapping": [
+        "trunk-refrigerators--1",
+        "trunk-refrigerators--2"
+      ]
+    },
+    {
+      "file": "trunk-fridge-sub.png",
+      "base": "trunk-base.png",
+      "bounds": [
+        29,
+        35,
+        71,
+        80
+      ],
+      "mapping": [
+        "trunk-refrigerators--3"
+      ],
+      "note": "Sub-trunk is canonical --3 only; --4 product photo shows vertical side-cubby refrigerator."
+    },
+    {
+      "file": "trunk-cargo-liner.png",
+      "base": "trunk-base.png",
+      "bounds": [
+        27,
+        49,
+        73,
+        81
+      ],
+      "mapping": [
+        "trunk-cargo-liners--1",
+        "trunk-cargo-liners--2",
+        "trunk-cargo-liners--3",
+        "trunk-cargo-liners--4",
+        "trunk-cargo-liners--5"
+      ]
+    },
+    {
+      "file": "trunk-grocery-hooks.png",
+      "base": "trunk-base.png",
+      "regions": {
+        "left": [
+          22,
+          29,
+          32,
+          67
+        ],
+        "right": [
+          68,
+          29,
+          78,
+          67
+        ]
+      },
+      "mapping": [
+        "trunk-organisation--5"
+      ]
+    },
+    {
+      "file": "camping-base.png",
+      "base": null
+    },
+    {
+      "file": "camping-mattress-snuuzu.png",
+      "base": "camping-base.png",
+      "bounds": [
+        25,
+        33,
+        73,
+        83
+      ],
+      "mapping": [
+        "camping-mattresses--1"
+      ]
+    },
+    {
+      "file": "camping-mattress-inflatable.png",
+      "base": "camping-base.png",
+      "bounds": [
+        20,
+        29,
+        79,
+        85
+      ],
+      "mapping": [
+        "camping-mattresses--2"
+      ]
+    },
+    {
+      "file": "frunk-dividers.png",
+      "base": "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/frunk-base.webp",
+      "bounds": [
+        32.5,
+        46,
+        67.5,
+        68
+      ],
+      "mapping": [
+        "frunk-storage--1"
+      ],
+      "note": "Full tub partition system; generic divider option --2 may also use, while its local product photo actually shows liner."
+    },
+    {
+      "file": "frunk-liner.png",
+      "base": "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/frunk-base.webp",
+      "bounds": [
+        32.5,
+        46,
+        67.5,
+        68
+      ],
+      "mapping": [
+        "frunk-storage--2"
+      ]
+    },
+    {
+      "file": "trunk-sill-guard.png",
+      "base": "trunk-base.png",
+      "bounds": [
+        22,
+        75,
+        78,
+        85
+      ],
+      "mapping": [
+        "trunk-sill-rear-bumper-protection--2"
+      ]
+    },
+    {
+      "file": "trunk-rim-light.png",
+      "base": "trunk-base.png",
+      "bounds": [
+        18.5,
+        5,
+        81,
+        85
+      ],
+      "mapping": [
+        "trunk-lighting--1"
+      ],
+      "note": "Use narrow rim polygon rather than broad bounding rectangle when combining accessories; warm spill may be clipped."
+    },
+    {
+      "file": "frunk-hvac-intake.png",
+      "base": "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/frunk-base.webp",
+      "bounds": [
+        35.5,
+        36.5,
+        64.5,
+        42
+      ],
+      "mapping": [
+        "hvac-upper-air-intake-protection--1",
+        "hvac-upper-air-intake-protection--2"
+      ]
+    },
+    {
+      "file": "trunk-fridge-side-vertical.png",
+      "base": "trunk-base.png",
+      "bounds": [
+        20.5,
+        35,
+        32,
+        78
+      ],
+      "mapping": [
+        "trunk-refrigerators--1",
+        "trunk-refrigerators--2",
+        "trunk-refrigerators--4"
+      ],
+      "note": "Preferred reference-faithful vertical face, embedded left sidewall above cubby. Use instead of flat floor-vent variant."
+    }
+  ]
+}

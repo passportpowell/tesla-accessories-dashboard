@@ -1,0 +1,104 @@
+{
+  "mode": "Built-in image_gen, separate call per asset",
+  "source": "Read-only supplier references in public/product-images",
+  "assets": [
+    {
+      "file": "rim-guard-matte.png",
+      "mapping": [
+        "rim-protectors--1",
+        "rim-protectors--3"
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "corner": 0,
+        "center": 0
+      },
+      "note": "Smooth one-piece matte family; empty transparent centre. Trim alpha bounds before fitted wheel perspective transform."
+    },
+    {
+      "file": "rim-guard-modular.png",
+      "mapping": [
+        "rim-protectors--2"
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "corner": 0,
+        "center": 0
+      },
+      "note": "Visible modular seams distinguish MagBak family. Trim alpha bounds first."
+    },
+    {
+      "file": "rim-guard-carbon.png",
+      "mapping": [
+        "rim-protectors--4"
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "corner": 0,
+        "center": 0
+      },
+      "note": "Distinct carbon-look pattern matches supplied EVBase 21 inch photo finish. Trim alpha bounds first."
+    },
+    {
+      "file": "tesla-centre-cap.png",
+      "mapping": [
+        "wheel-covers--3"
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "corner": 0,
+        "center": 253
+      },
+      "note": "Red Tesla emblem on black disc matching supplied reference. Tiny hub-centre placement."
+    },
+    {
+      "file": "carbon-valve-cap.png",
+      "mapping": [
+        "wheel-covers--4"
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "corner": 0,
+        "center": 253
+      },
+      "note": "Black faceted carbon-look valve cap. Tiny placement at wheel valve location, not hub."
+    },
+    {
+      "file": "mudflaps-hidden.png",
+      "mapping": [
+        "mud-flaps--1"
+      ],
+      "base": "E:/Otis Projects/Tesla/tesla-accessories-chatgpt/public/vehicle/exterior-base.webp",
+      "boundsPercent": [
+        [
+          45.5,
+          65,
+          48.5,
+          78
+        ],
+        [
+          88.8,
+          60,
+          92,
+          72
+        ]
+      ],
+      "note": "Short subtle lips at trailing tyre edges. Composite ONLY these two regions; imagegen also changed forward underside trim outside these regions, exclude it."
+    }
+  ]
+}

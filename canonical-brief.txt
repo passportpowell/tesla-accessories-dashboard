@@ -1,0 +1,2387 @@
+You are acting as an autonomous senior product designer, UX architect, data modeller, and frontend engineer.
+
+Your task is to DESIGN, BUILD, TEST, and RUN a premium local web application for managing and comparing accessories for a UK pre-Juniper Tesla Model Y.
+
+Do not merely provide recommendations, mock-ups, wireframes, code snippets, or a development plan. Create the complete working project on this computer, install its dependencies, run its tests and production build, and start the application on localhost.
+
+Do not ask me questions unless an unrecoverable technical problem makes progress impossible. Make sensible design and engineering decisions independently.
+
+======================================================================
+1. WORKSPACE AND PROJECT ISOLATION
+======================================================================
+
+The parent directory is:
+
+E:\Otis Projects\Tesla
+
+You must create your implementation in your own isolated subfolder.
+
+Determine which agent you are:
+
+- If you are ChatGPT, Codex, or another OpenAI agent, use:
+  E:\Otis Projects\Tesla\tesla-accessories-chatgpt
+
+- If you are Claude or another Anthropic agent, use:
+  E:\Otis Projects\Tesla\tesla-accessories-claude
+
+- If neither identity applies, use:
+  E:\Otis Projects\Tesla\tesla-accessories-<your-lowercase-name>
+
+Never modify, delete, rename, or reuse another agent’s project folder.
+
+If your assigned folder already exists:
+
+1. Inspect it before changing anything.
+2. Preserve any useful work and user data.
+3. Repair or improve the existing implementation rather than blindly replacing it.
+4. Never modify the sibling implementation.
+
+Use the following default localhost ports:
+
+- ChatGPT/OpenAI build: http://127.0.0.1:5173
+- Claude/Anthropic build: http://127.0.0.1:5174
+
+If your assigned port is unavailable, automatically select the first free port from 5173 to 5180 and clearly report it.
+
+Create these launch helpers:
+
+- start-dashboard.ps1
+- start-dashboard.cmd
+
+The launch scripts should:
+
+1. Change into the correct project folder.
+2. Check whether dependencies are installed.
+3. Run npm install when required.
+4. start the development server on the chosen local port.
+5. Open the dashboard in the default browser when practical.
+6. Display the exact local URL in the terminal.
+
+Do not require Docker, a cloud database, an account, API keys, or an internet connection after dependencies are installed.
+
+======================================================================
+2. PRODUCT MISSION
+======================================================================
+
+Build a premium, interactive “Tesla Model Y Accessory Atelier” for researching, comparing, prioritising, and planning accessories.
+
+The dashboard is for one target vehicle:
+
+- Market: United Kingdom
+- Steering: Right-hand drive
+- Vehicle: Tesla Model Y
+- Generation: pre-Juniper
+- Approximate production range: 2020–2024 and applicable early-2025 pre-Juniper cars
+- Likely registration: UK 24 plate or 74 plate
+- Charging standards: UK Type 2 AC and CCS2 DC
+- The user is interested in a vehicle with Hardware 4 where possible
+- The user has not yet selected the exact trim, wheel size, hardware version, processor, or build date
+
+The dashboard must help the user narrow a very large accessory list down to one preferred option per area without losing the rejected or alternative choices.
+
+This is not an ecommerce store and should not look like a generic spreadsheet dashboard.
+
+It should feel like a combination of:
+
+- a premium automotive configurator,
+- a luxury watch or high-end audio product interface,
+- a private garage planning system,
+- and an engineering decision-support dashboard.
+
+Do not clone Tesla’s application or website. Create an original visual identity.
+
+Choose an original product name. Possible inspiration includes “Model Y Atelier”, “Obsidian Garage”, “MY Build Studio”, or “Electric Grand Touring Lab”, but devise your own identity if you have a stronger concept.
+
+======================================================================
+3. NON-NEGOTIABLE DATA RULES
+======================================================================
+
+The supplied inventory later in this prompt is the canonical starting dataset.
+
+For every item:
+
+- Preserve its name.
+- Preserve the supplied link.
+- Preserve the supplied price wording.
+- Preserve whether a price was a creator/video quote, a previously checked current price, a discount price, or unknown.
+- Do not silently invent missing prices.
+- Do not describe an old quoted price as live.
+- Do not silently promote an unverified item to confirmed compatibility.
+- Do not convert currencies without clearly labelling the conversion as an estimate.
+- Do not silently include Juniper-only or North-American charging products in the active pre-Juniper UK shortlist.
+
+Use three price-confidence states:
+
+1. “Previously verified”
+2. “Creator/video quote”
+3. “Price unknown”
+
+Where a price was previously checked, use:
+
+Last checked: 2026-09-06
+
+The user must always see the original currency and price wording.
+
+Provide optional manual currency conversion settings for:
+
+- USD to GBP
+- EUR to GBP
+
+Do not rely on a live foreign-exchange API. Let the user enter or update the rates manually. Totals should clearly distinguish:
+
+- known GBP prices,
+- estimated converted prices,
+- and products with unknown prices.
+
+Any new research performed by you must be recorded separately as:
+
+- Agent-researched price
+- Date checked
+- Source URL
+
+Never overwrite the original supplied price.
+
+======================================================================
+4. TARGET EXPERIENCE AND VISUAL DIRECTION
+======================================================================
+
+The finished interface must be visually ambitious and polished.
+
+Avoid:
+
+- a generic Bootstrap administration template,
+- a plain ecommerce product grid,
+- excessive bright Tesla red,
+- excessive neon,
+- excessive gradients,
+- excessive glassmorphism,
+- enormous empty cards,
+- tiny dense text,
+- stock dashboard charts with no decision-making value,
+- and novelty animation that reduces usability.
+
+Use a sophisticated material palette such as:
+
+- obsidian,
+- satin graphite,
+- brushed aluminium,
+- smoked glass,
+- ceramic white,
+- subtle electric blue,
+- warm amber or champagne highlights.
+
+Support at least three user-selectable themes:
+
+1. Midnight Graphite
+2. Pearl Studio
+3. Aurora or Electric Touring
+
+Save the selected theme locally.
+
+Use subtle depth, reflections, shadows, grain, edge lighting, and automotive material cues. Motion should be calm and deliberate.
+
+Use an original SVG-style line drawing or silhouette of a crossover vehicle. Do not depend on copyrighted Tesla photography or an official Tesla logo.
+
+The visual design must work particularly well on:
+
+- 1920×1080 desktop,
+- 2560×1440 desktop,
+- laptop screens,
+- and a usable mobile layout.
+
+Use British English throughout.
+
+======================================================================
+5. MANDATORY APPLICATION SECTIONS
+======================================================================
+
+Build all of the following.
+
+----------------------------------------------------------------------
+A. OVERVIEW / GARAGE HOME
+----------------------------------------------------------------------
+
+Create a cinematic home dashboard showing:
+
+- Target vehicle profile
+- Number of active options
+- Number of categories
+- Number of excluded/incompatible items
+- Number of products with unknown prices
+- Number of categories where a winner has been selected
+- Estimated total cost in original currencies
+- Optional estimated GBP total
+- Compatibility confidence
+- Duplicate-function warnings
+- Installation projects currently planned
+- A premium visual summary of the user’s current build
+
+Include “Build modes” that can be selected as recommendation lenses:
+
+- Essentials
+- Protection First
+- Tech-Luxury
+- OEM+
+- Road Trip
+- Camping
+- Performance
+- Executive Comfort
+- Budget Build
+- Maximum Gadget Build
+
+These modes must not overwrite the user’s choices. They should temporarily re-score or highlight relevant products.
+
+----------------------------------------------------------------------
+B. VEHICLE PROFILE / COMPATIBILITY ENGINE
+----------------------------------------------------------------------
+
+Provide a configurable vehicle profile with:
+
+- Registration plate/year
+- Exact build month
+- RHD/LHD
+- Trim: RWD, Long Range AWD, Performance, unknown
+- Infotainment processor: AMD Ryzen, Intel, unknown
+- Autopilot hardware: HW3, HW4, unknown
+- Wheel size: 19, 20, 21, unknown
+- Number of seats: 5, 7, unknown
+- Interior colour
+- Exterior colour
+- Centre-console generation
+- Factory rear screen: default No
+- Aftermarket rear screen installed: default No
+- Existing S3XY Commander: Yes/No
+- Existing accessories
+- Notes/VIN-check reminder
+
+Changing these fields must dynamically update compatibility warnings.
+
+Examples:
+
+- Circular BSM should warn if AMD compatibility is unknown.
+- 21-inch rim protectors should be hidden or warned against when 21-inch wheels are not selected.
+- Rear-screen protectors should be marked unnecessary unless an aftermarket rear screen is selected.
+- Powermate must require exact motor/battery/VIN confirmation.
+- RHD-specific accessories must show an RHD check.
+- North-American charging equipment must never become active for the UK profile.
+
+Every compatibility assessment must be labelled:
+
+- Confirmed from supplied information
+- Needs exact fitment check
+- Incompatible/excluded
+- Inferred by application
+
+----------------------------------------------------------------------
+C. INTERACTIVE CAR MAP
+----------------------------------------------------------------------
+
+Create an original interactive vehicle illustration with clickable hotspots.
+
+Views should include:
+
+- exterior side
+- front
+- rear
+- cabin/interior
+- boot and sub-trunk
+- frunk
+- roof
+- wheels
+- doors
+- dashboard/centre screen
+
+Selecting a hotspot should show every accessory associated with that physical area.
+
+Include toggles for:
+
+- Exterior
+- Interior
+- Protection
+- Technology
+- Comfort
+- Charging
+- Storage
+- Cleaning
+- Camping
+- Styling
+- Emergency
+
+A chosen or purchased accessory should visually illuminate its area on the car.
+
+Use tasteful animated light sweeps or halo effects. Respect reduced-motion settings.
+
+----------------------------------------------------------------------
+D. COMPLETE ACCESSORY CATALOGUE
+----------------------------------------------------------------------
+
+Show every active accessory and every alternative, not just the recommended winner.
+
+Each product card must include:
+
+- rank within its decision group,
+- product name,
+- brand,
+- car area,
+- concise description,
+- original price wording,
+- discount price where known,
+- discount code with copy button,
+- price-confidence badge,
+- link button opening in a new tab,
+- compatibility state,
+- why it was ranked where it was,
+- dependencies,
+- overlapping products,
+- optional user notes,
+- status,
+- and research-needed flags.
+
+Statuses:
+
+- Considering
+- Shortlisted
+- Preferred
+- Plan to buy
+- Bought
+- Installed
+- Rejected
+- Needs research
+- Excluded
+
+Persist all status changes locally.
+
+Filters:
+
+- area
+- category
+- brand
+- rank
+- compatibility
+- price-known/unknown
+- status
+- build mode
+- original currency
+- discount available
+- physical/technical/cosmetic
+- requires installation
+- requires another product
+- likely reversible
+- needs exact-car confirmation
+
+Provide strong full-text search.
+
+----------------------------------------------------------------------
+E. CATEGORY DECISION VIEW
+----------------------------------------------------------------------
+
+For every area with multiple options, provide an ordered comparison.
+
+The user must be able to:
+
+- see all options,
+- understand why option 1 is currently ranked above option 2,
+- override the ranking,
+- choose a personal winner,
+- reject alternatives without deleting them,
+- add private notes,
+- and restore the original ranking.
+
+Provide a “Why this is #1” explanation.
+
+Do not rank solely by price. Use:
+
+1. confirmed pre-Juniper UK fitment,
+2. usefulness,
+3. compatibility with the user’s likely build,
+4. quality/support confidence,
+5. integration with other selected products,
+6. installation burden,
+7. visual cohesion,
+8. and value.
+
+----------------------------------------------------------------------
+F. COMPARE DRAWER
+----------------------------------------------------------------------
+
+Allow comparison of up to four products.
+
+The comparison must show:
+
+- price and currency
+- discount
+- price confidence
+- exact fitment status
+- function
+- installation location
+- dependency
+- overlaps
+- strongest advantage
+- main drawback
+- visual-clutter impact
+- reversibility
+- user status
+- recommendation reason
+- external link
+
+Unknown or inferred fields must be visibly labelled rather than presented as facts.
+
+----------------------------------------------------------------------
+G. MY BUILD / PURCHASE PLANNER
+----------------------------------------------------------------------
+
+Create a drag-and-drop planning board with:
+
+- Day 1 essentials
+- First month
+- Comfort phase
+- Technology phase
+- Protection phase
+- Road-trip/camping phase
+- Performance phase
+- Later/luxury
+- Rejected
+- Installed
+
+Include:
+
+- budget target,
+- known subtotal,
+- estimated converted subtotal,
+- unknown-price count,
+- discount savings,
+- installation grouping,
+- and dependency warnings.
+
+Add category limits such as:
+
+- one principal driver display,
+- one primary phone mount,
+- one primary BSM solution,
+- one main set of floor mats,
+- one primary tyre inflator,
+- one roof-shade solution,
+- one wheel/rim-protection strategy,
+- one primary console-organiser system.
+
+The user may override these limits, but the dashboard should warn about redundancy.
+
+----------------------------------------------------------------------
+H. DUPLICATION / CONFLICT GRAPH
+----------------------------------------------------------------------
+
+Create a visual relationship view that shows:
+
+- products that solve the same problem,
+- products that require another product,
+- products that may replace another product,
+- and products that work well together.
+
+Examples:
+
+- S3XY Dash, Sexy Dash, T9, F9 and generic clusters compete.
+- S3XY Dash, Carlinkit and Screenmate overlap for CarPlay.
+- Dash BSM, S3XY Strip, Hybrid BSM, mirrors and circular BSM compete.
+- The many phone mounts compete.
+- Multiple roof shades compete.
+- Multiple tyre inflators compete.
+- Multiple vacuums compete.
+- Multiple floor-mat systems compete.
+- Full Power Frunk and soft-close mechanisms partially overlap.
+- Commander is a dependency for some S3XY products.
+- T-Launch 5-in-1 can replace several standalone tools.
+
+Make the relationship graph useful rather than decorative.
+
+----------------------------------------------------------------------
+I. INSTALL WEEKEND PLANNER
+----------------------------------------------------------------------
+
+Implement an “Install Weekend” feature.
+
+This should group chosen accessories by:
+
+- physical car area,
+- panels that must be removed,
+- electrical connection area,
+- shared tools,
+- and likely installation sequence.
+
+Examples:
+
+- centre-screen accessories together,
+- glovebox/USB accessories together,
+- door lights/puddle lights/door trim together,
+- frunk lighting/power-frunk/dividers together,
+- radiator and HVAC meshes together,
+- boot lighting/storage/fridge together.
+
+Where installation time or risk is not supplied, show “Unassessed”.
+
+You may add conservative estimates only when explicitly labelled “Agent estimate”.
+
+Provide:
+
+- checklist mode,
+- install order,
+- tools required,
+- dependency warnings,
+- reversible/non-reversible flag,
+- and printable view.
+
+----------------------------------------------------------------------
+J. CUSTOM PUDDLE-LIGHT STUDIO
+----------------------------------------------------------------------
+
+This feature is mandatory.
+
+Create a local design studio where the user can:
+
+- upload a PNG, JPG, or SVG,
+- type custom text,
+- select a font style,
+- position and scale the artwork,
+- rotate it,
+- adjust brightness,
+- adjust projection blur,
+- adjust projection shape,
+- select white, two-colour, or simulated full-colour output,
+- preview it beneath an open-car-door illustration,
+- switch between dry pavement and wet pavement,
+- preview left/right orientation,
+- save designs locally,
+- and export a PNG preview.
+
+Include the marketplace search text:
+
+Tesla Model Y 2020-2024 custom logo puddle light plug and play replacement
+
+Also include a copy button for that search phrase.
+
+Explain that the verified premium benchmark in the supplied data is:
+
+- $199.99 for two doors
+- $299.99 for four doors
+- optional $65 graphic-design service
+
+Do not claim the preview proves manufacturability.
+
+----------------------------------------------------------------------
+K. BUILD DNA / STYLE COHERENCE
+----------------------------------------------------------------------
+
+Create a distinctive “Build DNA” visualisation.
+
+It should summarise the current build across:
+
+- practicality
+- protection
+- technology
+- comfort
+- camping
+- performance
+- style
+- OEM-like appearance
+- cabin visual simplicity
+- installation complexity
+
+Use a radar or similarly useful visual, but do not create meaningless charts.
+
+Add a “Visual Cohesion” panel where the user can select:
+
+- black or white interior,
+- carbon fibre,
+- Alcantara,
+- graphite,
+- brushed metal,
+- warm ambient lighting,
+- cool ambient lighting,
+- OEM+,
+- or highly customised.
+
+Highlight accessories that clash with the chosen design language.
+
+Any style-coherence score is an application heuristic and must be labelled as such.
+
+----------------------------------------------------------------------
+L. RESEARCH QUEUE
+----------------------------------------------------------------------
+
+Create a queue containing:
+
+- missing prices,
+- missing direct links,
+- unverified pre-Juniper fitment,
+- RHD fitment checks,
+- AMD/Intel requirements,
+- HW3/HW4 requirements,
+- wheel-size requirements,
+- exact variant checks,
+- and items whose original links point at a collection rather than a product.
+
+Allow the user to manually enter:
+
+- verified price,
+- date checked,
+- direct URL,
+- fitment note,
+- screenshot note,
+- and confidence.
+
+Never remove the original supplied information.
+
+----------------------------------------------------------------------
+M. EXCLUDED / INCOMPATIBLE PRODUCTS
+----------------------------------------------------------------------
+
+Create a separate page showing products deliberately excluded from the active build.
+
+Make the reason obvious:
+
+- Juniper-only
+- Highland-only
+- wrong wheel size
+- US/North-American charging standard
+- requires rear screen
+- requires exact car confirmation
+- duplicate
+- or user-rejected
+
+Do not simply delete excluded products.
+
+----------------------------------------------------------------------
+N. EXPORT / BACKUP
+----------------------------------------------------------------------
+
+Provide:
+
+- Export all data and user decisions to JSON
+- Import a previous JSON backup
+- Export visible comparison or shopping list to CSV
+- Print-friendly build summary
+- Reset only user decisions
+- Full factory reset with confirmation
+
+Persist data in localStorage or IndexedDB.
+
+No login and no cloud account.
+
+======================================================================
+6. DISTINCTIVE IDEAS TO IMPLEMENT
+======================================================================
+
+The user specifically wants ideas they may not have considered.
+
+Implement at least four of these, with the first three mandatory:
+
+1. Interactive car hotspot map — mandatory
+2. Install Weekend planner — mandatory
+3. Puddle-Light Studio — mandatory
+4. Build DNA / visual-coherence analysis
+5. Duplicate-function relationship graph
+6. “What disappears if I buy this?” replacement visualisation
+7. A “clean-cabin penalty” showing when too many visible gadgets are selected
+8. A “single ecosystem” filter showing Enhance-only, JOWUA-heavy, OEM+, etc.
+9. A “road-trip readiness” mode
+10. A “£1,000 build challenge” that selects a coherent no-overlap package
+11. An “Accessory dependency tree”
+12. A “before purchase / after purchase” split view
+13. A night-time showroom mode where selected lighting accessories illuminate
+14. A timeline showing build phases and cumulative cost
+15. A research-confidence heat map
+
+Document the implemented novel ideas in DESIGN_RATIONALE.md.
+
+======================================================================
+7. RECOMMENDED TECHNICAL STACK
+======================================================================
+
+Use a maintainable local frontend stack:
+
+- React
+- TypeScript in strict mode
+- Vite
+- Tailwind CSS or a similarly maintainable token-based CSS system
+- Lucide React or another coherent icon library
+- Framer Motion for restrained animation
+- Recharts only where charts genuinely add value
+- dnd-kit for accessible drag-and-drop
+- Zustand, Context, or a similarly lightweight state solution
+- Vitest
+- React Testing Library
+- Playwright for at least one end-to-end smoke test
+
+Use current stable versions available in the environment and create a lockfile.
+
+Do not use a heavy backend unless absolutely necessary.
+
+The seed inventory should live in a clearly readable file such as:
+
+src/data/accessories.ts
+
+or:
+
+src/data/accessories.json
+
+Recommended structure:
+
+src/
+  app/
+  components/
+  features/
+    car-map/
+    catalogue/
+    compare/
+    build-planner/
+    install-planner/
+    puddle-studio/
+    research/
+    settings/
+  data/
+  hooks/
+  lib/
+  types/
+  styles/
+
+Create:
+
+- README.md
+- DESIGN_RATIONALE.md
+- DATA_NOTES.md
+- start-dashboard.ps1
+- start-dashboard.cmd
+- .gitignore
+
+Initialise a local Git repository if appropriate, but do not connect or push to a remote repository.
+
+======================================================================
+8. QUALITY, ACCESSIBILITY, AND PERFORMANCE
+======================================================================
+
+Requirements:
+
+- TypeScript strict mode
+- no major console errors
+- no broken links in internal navigation
+- keyboard-accessible controls
+- visible focus states
+- sensible ARIA labels
+- colour contrast suitable for WCAG AA
+- reduced-motion support
+- responsive layout
+- no remote runtime dependency for fonts
+- no trackers or analytics
+- no fake loading screens
+- no fabricated customer reviews
+- no pretend live price feed
+- external links use target="_blank" and rel="noopener noreferrer"
+- local data survives a browser refresh
+- smooth performance with the entire inventory loaded
+
+Add tests for at least:
+
+- unique product IDs
+- active/excluded compatibility filtering
+- category ranking
+- manual currency conversion
+- total calculation with unknown prices
+- persistence of chosen winner/status
+- import/export validation
+- one end-to-end journey: select car profile → compare options → choose winner → add to build plan
+
+Run:
+
+npm run lint
+npm run test
+npm run build
+
+Fix failures before presenting the project.
+
+======================================================================
+9. CANONICAL DATA MODEL
+======================================================================
+
+Use a structure capable of representing:
+
+- id
+- name
+- brand
+- category
+- carArea
+- description
+- rank
+- rankReason
+- priceDisplay
+- numericPrice where genuinely known
+- currency
+- discountPrice
+- discountCode
+- priceConfidence
+- lastChecked
+- productUrl
+- sourceNote
+- compatibility
+- compatibilityNotes
+- requiredVehicleAttributes
+- dependencies
+- overlapsWith
+- replaces
+- complements
+- tags
+- defaultStatus
+- userStatus
+- userNotes
+- installationLocation
+- installationDifficulty
+- estimatedInstallTime
+- assessmentSource
+- reversible
+- warrantyRisk
+- visualClutter
+- priority
+- activeOrExcluded
+
+Where a field is not supported by the supplied data, initialise it as:
+
+- Unknown
+- Unassessed
+- Not supplied
+
+Do not invent certainty.
+
+======================================================================
+10. CANONICAL ACTIVE INVENTORY
+======================================================================
+
+The rankings below are the starting recommendation, not immutable truth. Allow the user to reorder them.
+
+----------------------------------------------------------------------
+AREA: DRIVER DISPLAY / INSTRUMENT CLUSTER
+----------------------------------------------------------------------
+
+1. S3XY Dash + Commander
+Price: €424.74, previously verified
+Link: https://www.enhauto.com/products/dash
+Compatibility: confirmed for applicable pre-refresh Model Y
+Why ranked first: strongest integration with Tesla data, S3XY controls, CarPlay/Android Auto and blind-spot information.
+
+2. S3XY Dash standalone
+Price: €318.48, previously verified
+Link: https://www.enhauto.com/products/dash
+Dependency: requires an existing compatible Commander
+Why ranked second: same strong display but only sensible when Commander is already owned.
+
+3. Teslasy T9 Instrument Cluster
+Price: unknown
+Link: not supplied
+Compatibility: needs exact pre-Juniper/RHD variant check
+Why ranked third: conventional dedicated cluster but less verified ecosystem integration.
+
+4. Saynoto F9 PRO Instrument Cluster
+Price: unknown
+Link: not supplied
+Compatibility: needs exact pre-Juniper/RHD variant check
+Why ranked fourth: viable cluster alternative but less verified in the supplied research.
+
+5. Generic Instrument Cluster with BSM
+Price: varies/unknown
+Link: not supplied
+Compatibility: seller-dependent
+Why ranked fifth: could provide good value but quality, firmware and fitment are variable.
+
+6. Sexy Dash
+Price: unknown
+Link: not supplied
+Description: standalone display supporting wireless CarPlay, Android Auto and vehicle information.
+Compatibility: needs pre-Juniper confirmation.
+
+----------------------------------------------------------------------
+AREA: PHYSICAL CONTROLS / S3XY ECOSYSTEM
+----------------------------------------------------------------------
+
+1. S3XY Knob + Commander
+Price: €275.98, previously verified
+Link: https://www.enhauto.com/products/s3xy-knob
+Why ranked first: strong tactile control, climate/media functions, deep vehicle integration and reusable Commander ecosystem.
+
+2. Four S3XY Buttons + Commander
+Price: €220.73, previously verified
+Link: https://www.enhauto.com/products/four-s3xy-buttons-bundle
+Why ranked second: excellent lower-cost shortcut system.
+
+3. S3XY Commander alone
+Price: €186.73, previously verified
+Link: https://www.enhauto.com/collections/all
+Description: central brain for S3XY automations and connected products.
+
+4. Two additional S3XY Buttons
+Price: €54.98, previously verified
+Link: https://www.enhauto.com/collections/all
+Dependency: Commander required.
+
+5. S3XY Strip + Controller
+Price: €118.73, previously verified
+Link: https://www.enhauto.com/products/strip
+Description: programmable light strip for BSM, Autopilot, turn-signal, speed and charging information.
+
+6. CTRL-Bar
+Price: unknown
+Link: https://www.ctrl-bar.com/discount/Robert?redirect=%2Fproducts%2Fctrl-platform
+Description: physical button bar and tactile knobs for climate and media.
+Why below S3XY: attractive dedicated controls but less comprehensive ecosystem integration.
+
+7. Tesla Shortcut Buttons V3
+Price: unknown
+Discount note: creator says SHIVATESLA saves approximately $46
+Link: https://shorturl.at/C1Lp4
+Compatibility: exact variant requires confirmation.
+
+8. Sexy Buttons
+Price: unknown
+Link: https://matt3r.ai/ROBERT
+Description: programmable adhesive shortcut buttons.
+Compatibility: verify whether this is the same Enhance/S3XY ecosystem or a separate listing.
+
+----------------------------------------------------------------------
+AREA: BLIND-SPOT MONITORING
+----------------------------------------------------------------------
+
+1. S3XY Dash integrated BSM
+Price: included with S3XY Dash
+Link: https://www.enhauto.com/products/dash
+Why ranked first: no additional screen clutter if the Dash is already selected.
+
+2. S3XY Strip
+Price: €118.73, previously verified
+Link: https://www.enhauto.com/products/strip
+Why ranked second: highly visible peripheral warning plus other vehicle-status functions.
+
+3. BSM replacement mirrors
+Price: unknown
+Link: https://shorturl.at/9O4DJ
+Compatibility: exact RHD/pre-Juniper mirror fitment must be confirmed.
+Why ranked third: most OEM-like visual presentation.
+
+4. Hybrid Blind-Spot Monitor 3.0 PRO
+Price: $339 creator quote
+Discount price: $237.30 with SHIVATESLA
+Link: https://shorturl.at/6tJkW
+Why ranked fourth: feature-rich but more expensive and adds hardware around the dashboard.
+
+5. Circular BSM indicators
+Price: unknown
+Link: https://shorturl.at/E2kH9
+Compatibility: AMD vehicles only according to supplied information; not Intel; exact car check required.
+
+6. Non-programmable BSM strip
+Price: unknown
+Link: https://shorturl.at/Is6FC
+Why ranked sixth: simple and potentially inexpensive but lacks customisation.
+
+----------------------------------------------------------------------
+AREA: PERFORMANCE / VEHICLE CONTROL
+----------------------------------------------------------------------
+
+1. Powermate Pro / Powermate Boost
+Creator price: $995
+Previously observed promotional price: approximately $790 for some compatible configurations
+Link: https://GearsAndTech.short.gy/PowerMate
+Alternative official information link: https://screenmate.co/pages/pro
+Description: claimed +50 hp Acceleration Boost on eligible vehicles, configurable regenerative braking, snow mode, phone dashboard and other features.
+Compatibility: exact VIN, battery, motor, software and vehicle configuration must be checked.
+Default status: Needs research.
+
+2. Powermate wireless charger/dashboard mount
+Price: unknown
+Link: https://GearsAndTech.short.gy/PowerMate
+Description: mounts and charges the phone while the phone acts as a driver display.
+Dependency: Powermate ecosystem.
+
+----------------------------------------------------------------------
+AREA: INFOTAINMENT / CARPLAY / DATA
+----------------------------------------------------------------------
+
+1. S3XY Dash CarPlay/Android Auto
+Price: included with selected Dash
+Link: https://www.enhauto.com/products/dash
+Why ranked first: integrated into the driver display and reduces the need for another adapter.
+
+2. Carlinkit T2C
+Creator price: approximately $60
+Previously checked price: approximately $68.99–$69.99
+Link: https://carlinkitcarplay.com/products/carlinkit-t2c-tesla-wireless-apple-carplay-adapter
+Why ranked second: inexpensive route to CarPlay if S3XY Dash is not selected.
+
+3. Screenmate One / Screenmate 1
+Price: approximately $890–$900
+Link: https://teslogic.co/products/teslogic-screenmate
+Description: Android operating-system overlay, HDMI input and expanded use of the factory Tesla screen.
+Why ranked third: considerably more capable than a simple CarPlay adapter, but much more expensive.
+
+4. Screenmate wireless charger
+Price: additional $40 creator quote
+Link: https://teslogic.co/products/teslogic-screenmate
+Dependency: Screenmate.
+
+5. JOWUA wireless gaming controller
+Previously checked price: approximately £43
+Original supplied link: https://shorturl.at/yZ92d
+Brand collection: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+Description: controller compatible with Tesla infotainment gaming.
+
+6. MATT3R Key
+Price: unknown
+Link: https://matt3r.ai/ROBERT
+Description: dashcam storage plus Tesla telemetry/FSD-data logging.
+
+7. Sentry Pro
+Price: unknown
+Link: https://sentrypro.app.link/robd
+Description: real-time Sentry Mode alerts and remote/security functions.
+
+8. 70mai 4K/4G Dash Cam
+Price: unknown
+Link: not supplied
+Description: dedicated independent 4K dashcam system.
+Recommendation note: first assess whether Tesla’s built-in recording plus upgraded storage is sufficient.
+
+9. Generic dedicated Tesla dashcam
+Price: unknown
+Link: https://amzn.to/4cRcC5t
+
+----------------------------------------------------------------------
+AREA: SENTRY / USB STORAGE
+----------------------------------------------------------------------
+
+1. JOWUA 1TB SSD + 4-Port Hub for applicable Model Y 2018–2024
+Price: approximately £169–£170, previously verified
+Link: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+Why ranked first: combines high-capacity Sentry storage with additional USB ports.
+
+2. JOWUA 4-Port USB Dashcam Hub
+Price: approximately £30, previously verified
+Link: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+Why ranked second: best when the user already owns suitable storage.
+
+3. JOWUA 45W USB Hub with LED
+Price: approximately £60, previously verified
+Link: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+Why ranked third: charging-focused alternative without included 1TB storage.
+
+4. Generic Tesla SSD
+Price: unknown
+Link: https://amzn.to/32Mw8l9
+
+5. Generic pre-Juniper Tesla USB Hub
+Price: unknown
+Link: https://amzn.to/4x61Mn0
+Compatibility: exact pre-Juniper data-port support must be checked.
+
+----------------------------------------------------------------------
+AREA: MAIN SCREEN SWIVEL
+----------------------------------------------------------------------
+
+1. Hansshow Swivel Mount / V2
+Previously checked price: approximately $124–$129
+Link: https://www.hansshow.com/fjymrw
+Alternative product path: https://www.hansshow.com/products/model-3-y-dashboard-touch-screen-swiveling-mount-kit
+Compatibility: select Model Y 2020–2025.02 and Right Hand Drive.
+Why ranked first: confirmed RHD option and established Tesla-focused supplier.
+
+2. Generic Amazon swivel screen mount
+Price: unknown
+Link: https://amzn.to/4e1KIFW
+Why ranked second: potentially cheaper, but hinge quality and fitment are less certain.
+
+----------------------------------------------------------------------
+AREA: MAIN SCREEN PROTECTION
+----------------------------------------------------------------------
+
+1. JOWUA matte tempered-glass protector
+Previously checked price: approximately £30
+Link: https://tinyurl.com/3mz84tsk
+Why ranked first for value: strong Tesla accessory brand at materially less than Spigen.
+
+2. Spigen GLAS.tR Anti-Glare
+Previously checked price: approximately $69.99
+Link: https://geni.us/12KuM
+Compatibility: select Model Y 2021–2024.
+Why ranked second: excellent installation frame, 9H glass and strong anti-glare performance.
+
+3. Spigen Clear GLAS.tR
+Previously checked price: approximately $74.99
+Link: https://geni.us/R9Mk
+Why ranked third: maximum clarity but less reflection control.
+
+4. Generic Tesla screen protector
+Price: unknown
+Link: https://amzn.to/4fbw3rs
+Why ranked fourth: budget alternative with less product confidence.
+
+----------------------------------------------------------------------
+AREA: UNDER-SCREEN STORAGE
+----------------------------------------------------------------------
+
+1. JOWUA Under-Screen Invisible Station
+Previously checked price: approximately £110
+Link: https://tinyurl.com/47uha8u3
+Why ranked first: most sophisticated storage and accessory/power integration.
+
+2. Spigen Under-Screen Organizer
+Previously checked price: approximately $69.99
+Link: https://www.spigen.com/products/tesla-series-under-screen-organizer-to227
+Compatibility: select Model Y 2021–2024.
+Why ranked second: premium simple storage without paying for the more complex JOWUA system.
+
+3. Generic under-screen storage tray
+Price: unknown
+Link: https://amzn.to/3XOr898
+Why ranked third: inexpensive but less integrated.
+
+4. Magnetic under-screen organiser
+Price: unknown
+Link: supplied only through a Spigen storefront
+Compatibility: exact pre-Juniper version required.
+
+----------------------------------------------------------------------
+AREA: PHONE MOUNTS
+----------------------------------------------------------------------
+
+1. JOWUA Active Cooling MagSafe Phone Mount
+Previously checked price: from approximately £43
+Link: https://tinyurl.com/5n7wzubh
+Alternative creator link: https://shorturl.at/547r3
+Why ranked first: active cooling can reduce thermal throttling during wireless charging/navigation.
+
+2. MagBak charging phone mount
+Price: unknown
+Link: https://creators.magbak.com/mike-seuss-tesla
+Why ranked second: clean Tesla-oriented magnetic charging integration.
+
+3. Hidden phone mount
+Price: unknown
+Link: https://shorturl.at/547r3
+Why ranked third: minimal visible clutter when not in use.
+Compatibility: distinguish this variant from the active-cooling listing sharing the same short URL.
+
+4. VION Model 3/Y Premium Alloy Phone Mount
+Price: unknown
+Link: not supplied
+Compatibility: exact pre-Juniper fitment required.
+
+5. Temai magnetic phone mount
+Price: unknown
+Link: https://tinyurl.com/mr52arar
+
+6. Spigen MagSafe air-vent phone mount
+Price: unknown
+Link: supplied through Spigen storefront
+Compatibility: confirm a pre-Juniper vent configuration.
+
+7. VION phone door mount
+Price: unknown
+Link: https://bit.ly/43ghVtM
+
+8. Wigu suction-cup dashboard mount
+Price: unknown
+Link: not supplied
+Why ranked last: universal and likely inexpensive, but least integrated visually.
+
+----------------------------------------------------------------------
+AREA: CABIN POWER / CHARGING HUBS
+----------------------------------------------------------------------
+
+1. Hansshow power inverter
+Price: unknown
+Link: not supplied
+Description: converts the vehicle DC supply into two AC outlets and additional USB ports.
+Why ranked first when AC is needed: the only shortlisted option offering mains-style AC output.
+
+2. 130W centre-console LED charging hub
+Price: unknown
+Link: not separately supplied
+Description: retractable one-metre USB-C cable, two additional USB-C ports, one USB-A port and integrated LED.
+
+3. JOWUA centre-console hub
+Price: unknown
+Link: https://tinyurl.com/2aedhads
+
+4. Spigen 60W retractable USB-C power adapter
+Price: unknown
+Link: supplied through Spigen storefront
+Description: retractable USB-C plus USB-A from the vehicle DC port.
+
+5. Behind-screen Power Hub
+Price: unknown
+Link: not supplied
+Description: redirects power from rear USB-C connections to screen-mounted accessories.
+
+6. Generic USB charging cables
+Price: unknown
+Link: https://amzn.to/4fZ12dq
+
+7. 130W rear-vent hub
+Price: unknown
+Link: https://shorturl.at/TJKov
+Compatibility: must locate a confirmed pre-Juniper variant; current similar products may be Highland/Juniper specific.
+Default status: Needs research.
+
+----------------------------------------------------------------------
+AREA: SEAT COOLING
+----------------------------------------------------------------------
+
+1. Ventilated cooling seat cover
+Creator price: $120
+Discount price: approximately $90 with SHIVATESLA
+Link: https://shorturl.at/uXxOr
+Description: active cooling for a front seat.
+Why ranked first: adds a comfort feature missing from many pre-Juniper cars.
+
+----------------------------------------------------------------------
+AREA: NECK PILLOWS
+----------------------------------------------------------------------
+
+1. JOWUA neck pillow
+Previously checked price: from approximately £48
+Link: https://www.jowua-life.com/products/car-neck-pillow?ghref=5866:96251&discount=SHIVATESLA
+Why ranked first: established Tesla accessory supplier and integrated-looking design.
+
+2. Tesery velvet neck pillow
+Price: unknown
+Link: not supplied
+Why ranked second: luxury/soft-material alternative.
+
+3. TeslaNeckPillows.com product
+Price: unknown
+Link: https://www.teslaneckpillows.com
+
+----------------------------------------------------------------------
+AREA: FULL SEAT PROTECTION
+----------------------------------------------------------------------
+
+1. Custom-fit pre-Juniper Model Y seat-cover kit
+Price: unknown
+Link: https://shorturl.at/IzqC5
+Compatibility: confirm side-airbag compatibility, five/seven-seat layout and pre-Juniper fitment.
+Why ranked first: potentially best fitted and coordinated solution.
+
+2. Generic Tesla seat covers
+Price: unknown
+Link: https://amzn.to/476vOdt
+
+3. Passenger pet-seat cover
+Price: unknown
+Link: https://bit.ly/48kl78t
+Description: specialised protection for one passenger seat.
+
+4. Gyeon interior ceramic coating
+Price: unknown
+Link: https://amzn.to/4b3cz8k
+Description: protective treatment, especially relevant for white seats; complementary rather than a seat cover.
+
+----------------------------------------------------------------------
+AREA: FLOOR MATS / FULL LINERS
+----------------------------------------------------------------------
+
+1. JOWUA RHD all-weather floor liners for applicable Model Y 2021–2024
+Previously checked price: approximately £190
+Link: https://tinyurl.com/mr8ba2b4
+Why ranked first: explicit right-hand-drive fitment and comprehensive protection.
+
+2. Tesla OEM 2020–2024 all-weather interior liners
+Previously checked price: approximately £230
+Link: https://shop.tesla.com/en_gb/product/2020-2024-_-model-y--all-weather-interior-liners
+Why ranked second: guaranteed factory fit, but more expensive.
+
+3. 3D MAXpider-style floor mats
+Price: unknown
+Link: https://bit.ly/3Nd6LeS
+Why ranked third: premium moulded design and strong reputation.
+
+4. EVBase floor mats
+Price: unknown
+Link: https://www.evbase.com/ehvxih
+Compatibility: select pre-Juniper Model Y variant.
+
+5. Amazon Model Y all-weather mats
+Price: unknown
+Link: https://amzn.to/4eTBrBw
+
+6. EVBase interior felt/TPE protection kit
+Price: unknown
+Link: https://www.evbase.com/frgxny
+Description: protects carpeted/felt interior surfaces; may complement primary mats.
+
+----------------------------------------------------------------------
+AREA: CENTRE-CONSOLE ORGANISATION
+----------------------------------------------------------------------
+
+1. JOWUA pre-refresh centre-console tray
+Previously checked price: approximately £22
+Link: https://www.jowua-life.com/en-uk/products/center-console-tray-organizer
+Why ranked first: explicit fitment, silicone anti-rattle surfaces and good value.
+
+2. Airvolt centre-console trays four-pack
+Price: unknown
+Link: not supplied
+Description: trays for main console, armrest and cupholders with silicone padding.
+
+3. Spigen centre-console organisers
+Price: unknown
+Link: supplied through Spigen storefront
+Compatibility: locate a pre-Juniper version.
+
+4. Standard Amazon centre-console organiser
+Price: unknown
+Link: https://amzn.to/4wWCSGc
+
+5. Bottle-holder centre-console organiser
+Price: unknown
+Link: https://amzn.to/4wVpIcA
+
+6. JOWUA centre-console set
+Price: unknown
+Link: https://tinyurl.com/ysfx5ucu
+
+7. Tesla centre-console cover
+Price: unknown
+Link: https://amzn.to/3Ek1A9f
+Description: scratch protection rather than internal organisation.
+
+8. Centre-console side anti-kick mats
+Price: unknown
+Link: not supplied
+Description: protects lower side surfaces from shoes.
+
+----------------------------------------------------------------------
+AREA: HIDDEN / CABIN STORAGE
+----------------------------------------------------------------------
+
+1. Temai hidden storage box
+Price: unknown
+Link: https://tinyurl.com/ms9esx38
+Why ranked first: discreet valuables storage.
+
+2. JOWUA under-seat storage organisers
+Previously checked price: approximately £68
+Link: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+
+3. Generic secret storage box under armrest
+Price: unknown
+Link: https://amzn.to/3iibFtR
+
+4. Glovebox organiser
+Price: unknown
+Link: https://amzn.to/3t2AdMC
+
+5. Door-pocket organiser
+Price: unknown
+Link: https://amzn.to/42iZjab
+
+6. EVBase additional cup holders
+Price: unknown
+Link: https://www.evbase.com/e4kpjt
+
+7. T-Launch raised armrest
+Price: unknown
+Link: https://tinyurl.com/556x6dfd
+
+8. Airvolt centre armrest cover
+Price: unknown
+Link: not supplied
+
+9. EVBase sunglasses holder
+Price: unknown
+Link: https://www.evbase.com/388igs
+Description: holder positioned behind the rear-view mirror.
+
+10. Spigen sunglasses visor clip
+Price: unknown
+Link: not supplied
+
+11. Generic sunglasses holder
+Price: unknown
+Link: https://amzn.to/43OITaA
+
+12. Tesla cabin rubbish bin
+Price: unknown
+Link: https://geni.us/5giy0V
+
+13. JOWUA hook bundle
+Price: unknown
+Link: https://tinyurl.com/47ru5dhb
+
+----------------------------------------------------------------------
+AREA: WORK / FOOD TRAYS
+----------------------------------------------------------------------
+
+1. JOWUA foldable car tray
+Previously checked price: approximately £77
+Link: https://tinyurl.com/3zc2wunc
+Why ranked first: substantial purpose-built work/eating surface.
+
+2. YONZEE foldable tri-fold desk/food tray
+Price: unknown
+Link: https://geni.us/v4rY
+Why ranked second: more compact carbon-look alternative.
+
+----------------------------------------------------------------------
+AREA: PANORAMIC-ROOF SUNSHADES
+----------------------------------------------------------------------
+
+1. Motorised pre-Juniper Model Y roof sunshade
+Price: unknown
+Link: https://shorturl.at/VwfW5
+Why ranked first: highest convenience and most integrated experience.
+Compatibility: confirm the exact pre-Juniper variant before purchase.
+
+2. Alternative motorised Model Y sunshade
+Price: unknown
+Link: https://shorturl.at/FTQ8a
+Compatibility: confirm pre-Juniper variant.
+
+3. EVBase retractable sunroof shade
+Price: unknown
+Link: https://www.evbase.com/smuqmr
+Compatibility: confirm pre-Juniper product option.
+
+4. Tesla OEM 2020–2024 roof sunshade
+Previously checked price: approximately £110
+Link: https://shop.tesla.com/en_gb/product/2020-2024-_-model-y-sunshades
+Why ranked fourth: reliable fit and simple design, but manual.
+
+5. Generic manual roof sunshade
+Price: unknown
+Link: https://bit.ly/3KoSyyG
+
+----------------------------------------------------------------------
+AREA: WINDSHIELD / SIDE-WINDOW SUN PROTECTION
+----------------------------------------------------------------------
+
+1. Hansshow electric windshield shade
+Price: unknown
+Link: not supplied
+Compatibility: pre-Juniper/RHD windscreen fitment required.
+
+2. Temai six-piece side-window sunshades
+Price: unknown
+Link: https://tinyurl.com/3we3n62s
+
+3. Conventional windshield sunshade
+Price: unknown
+Link: https://amzn.to/3mToBrC
+
+4. Rear passenger window sunshades
+Price: unknown
+Link: not supplied
+
+----------------------------------------------------------------------
+AREA: PERSONALISED PUDDLE LIGHTS
+----------------------------------------------------------------------
+
+1. CustomPuddleLights exact-fit personalised lights for Model Y 2020–2024
+Price: $199.99 for two doors
+Four-door price: $299.99
+Optional design service: $65
+Link: https://custompuddlelights.com/products/custom-led-courtesy-door-projector-puddle-lights-for-tesla-model-y-2020-2024
+Description: replaces the original puddle-light unit and projects the user’s own image, text or logo.
+Why ranked first: only thoroughly verified exact-fit personalised replacement option in the supplied research.
+
+2. Marketplace custom replacement option
+Price: unknown
+Link: not yet identified
+Search phrase:
+Tesla Model Y 2020-2024 custom logo puddle light plug and play replacement
+Why ranked second: could be materially cheaper, but seller quality and exact replacement fitment are not yet verified.
+Default status: Needs research.
+
+----------------------------------------------------------------------
+AREA: DOOR WARNING LIGHTS
+----------------------------------------------------------------------
+
+1. Hansshow LED door warning lights
+Creator price: $29.99
+Discount price: approximately $24 with SHIVATESLA
+Link: https://www.hansshow.com/hm0emq
+Description: replaces door reflectors with high-visibility red warning illumination.
+Compatibility: select Model Y 2020–2025.02 where available.
+Why ranked first: inexpensive and has a meaningful safety benefit.
+
+----------------------------------------------------------------------
+AREA: DOOR-SILL PROTECTION / LIGHTING
+----------------------------------------------------------------------
+
+1. Hansshow real carbon-fibre door-sill protectors
+Price: unknown
+Link: https://www.hansshow.com/m1fa0l
+Why ranked first: combines physical protection with premium material.
+
+2. EVBase sill-door protectors
+Price: unknown
+Link: not supplied
+Compatibility: pre-Juniper variant required.
+
+3. Illuminated floodlights and door-sill system
+Price: unknown
+Link: not supplied
+Description: styling/lighting-focused rather than primarily physical protection.
+
+4. Tesla door-armrest cushions
+Price: unknown
+Link: https://amzn.to/42mpaOq
+Description: door comfort accessory rather than sill protection.
+
+----------------------------------------------------------------------
+AREA: FRUNK OPENING / CLOSING
+----------------------------------------------------------------------
+
+1. Full power-frunk system
+Price: unknown
+Link: https://shorturl.at/7U3OL
+Why ranked first for functionality: powered opening and closing.
+
+2. Tlyard/Tesery electric soft-close frunk mechanism
+Price: unknown
+Link: not supplied
+Why ranked second: simpler and likely cheaper; solves final latching rather than full powered opening.
+
+----------------------------------------------------------------------
+AREA: FRUNK LIGHTING
+----------------------------------------------------------------------
+
+1. TPARTS frunk LED strip
+Previously checked price: approximately $39
+Link: https://www.tparts.com/products/frunk-led-strip-for-tesla-model-y-2020-2024
+Compatibility: Model Y 2020–2025 pre-Juniper.
+Why ranked first: clear price and fitment.
+
+2. Alternative Tesla/Tesery frunk LED strip
+Price: unknown
+Link: not supplied
+
+----------------------------------------------------------------------
+AREA: FRUNK STORAGE
+----------------------------------------------------------------------
+
+1. Spigen frunk dividers
+Price: unknown
+Link: https://www.spigen.com/products/tesla-series-frunk-divider-to229j
+Compatibility: confirm a pre-Juniper version.
+
+2. Generic frunk organiser/dividers
+Price: unknown
+Link: not supplied
+
+----------------------------------------------------------------------
+AREA: TRUNK REFRIGERATORS
+----------------------------------------------------------------------
+
+1. 16L side-cubby built-in refrigerator
+Creator price: approximately $499
+Link: https://tidd.ly/4e0RjAL
+Why ranked first: uses otherwise awkward side-cubby space and preserves main boot/sub-trunk capacity.
+
+2. Tlyard side-cubby refrigerator/freezer
+Price: unknown
+Discount: 27% off with code JDO
+Link: not supplied
+Why ranked second: similar excellent location and may offer better pricing.
+
+3. 33L sub-trunk refrigerator
+Price: unknown
+Link: https://tidd.ly/43Ye43E
+Why ranked third: much greater capacity but consumes sub-trunk storage.
+
+4. T-Launch trunk refrigerator
+Price: unknown
+Link: https://tinyurl.com/5bs2v63a
+
+----------------------------------------------------------------------
+AREA: CAMPING MATTRESSES
+----------------------------------------------------------------------
+
+1. Snuuzu mattress
+Price: unknown
+Link: https://us.snuuzu.com?bg_ref=fbRiE5j480
+Why ranked first: specialist camping product and likely stronger comfort.
+
+2. Custom-fit inflatable Model Y mattress
+Price: unknown
+Link: https://tidd.ly/4u8zwhQ
+Why ranked second: likely easier to store and potentially cheaper.
+
+----------------------------------------------------------------------
+AREA: TRUNK LIGHTING
+----------------------------------------------------------------------
+
+1. TPARTS dual-mode trunk LED strip
+Previously checked price: approximately $49
+Link: https://www.tparts.com/products/tesla-model-y-premium-trunk-led-strip
+Compatibility: Model Y 2020–2025 pre-Juniper.
+Why ranked first: known fitment and price.
+
+----------------------------------------------------------------------
+AREA: TRUNK / CARGO LINERS
+----------------------------------------------------------------------
+
+1. JOWUA full interior/trunk protection combination
+Previously checked indicative price: approximately £227 for some trunk combinations
+Link: https://tinyurl.com/mr8ba2b4
+Why ranked first for complete coverage: comprehensive coordinated system.
+
+2. Tesla OEM 2020–2024 rear trunk liner
+Previously checked price: approximately £150
+Link: https://shop.tesla.com/en_gb/product/2020-2024-_-model-y-all-weather-rear-trunk-liner
+Why ranked second: guaranteed factory fit.
+
+3. Generic cargo liner
+Price: unknown
+Link: https://amzn.to/44cq8zl
+
+4. EVBase rear trunk protectors
+Price: unknown
+Link: https://www.evbase.com/npvpqp
+Compatibility: select pre-Juniper option.
+
+5. Trunk and rear-seat-back protection mats
+Price: unknown
+Link: not supplied
+
+----------------------------------------------------------------------
+AREA: TRUNK ORGANISATION
+----------------------------------------------------------------------
+
+1. JOWUA Model Y trunk storage-bin bundle
+Previously checked price: approximately £110
+Link: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+Why ranked first: moulded use of Model Y side cavities.
+
+2. Trunk side-pocket organiser
+Price: unknown
+Link: https://amzn.to/4abSwnw
+
+3. Trunk storage organiser
+Price: unknown
+Link: https://amzn.to/3ERjVbX
+
+4. Trunk bins
+Price: unknown
+Link: https://bit.ly/4wXdyA1
+
+5. Grocery-bag hook
+Price: unknown
+Link: https://amzn.to/4ioFULf
+
+----------------------------------------------------------------------
+AREA: TRUNK SILL / REAR BUMPER PROTECTION
+----------------------------------------------------------------------
+
+1. Combined rear-bumper and trunk-sill protector
+Price: unknown
+Link: https://amzn.to/4sfGVdJ
+Why ranked first: covers both high-risk loading surfaces.
+
+2. Trunk-sill cover
+Price: unknown
+Link: https://amzn.to/4dzWtEJ
+
+3. Rear-bumper protector
+Price: unknown
+Link: https://amzn.to/4x2BfqP
+
+4. Generic trunk-sill guard
+Price: unknown
+Link: https://amzn.to/4jinAol
+
+----------------------------------------------------------------------
+AREA: REAR-PASSENGER DISPLAY
+----------------------------------------------------------------------
+
+1. Binize 8.66-inch rear display
+Price: unknown
+Discount: 10% with nmbuilds
+Link: https://www.binize.com/products/tesla-rear-screen
+Description: mounts to the rear of the centre console.
+Why ranked first: adds functionality absent from a stock pre-Juniper Model Y.
+Compatibility: confirm exact centre-console configuration.
+
+----------------------------------------------------------------------
+AREA: OTHER REAR-PASSENGER ACCESSORIES
+----------------------------------------------------------------------
+
+1. Pre-Juniper rear charging/vent expansion dock
+Price: unknown
+Link: https://www.evbase.com/f9ofwn
+Compatibility: confirm a genuine pre-Juniper variant.
+
+2. Rear AC vent cover
+Price: unknown
+Link: https://geni.us/w3cI42i
+
+3. Universal pet barrier
+Price: unknown
+Link: https://amzn.to/4wWekNK
+
+4. Rear-screen protector
+Price: unknown
+Link: https://amzn.to/3POJANN
+Compatibility rule: unnecessary unless an aftermarket rear screen is installed.
+
+----------------------------------------------------------------------
+AREA: FRONT RADIATOR / LOWER-GRILLE PROTECTION
+----------------------------------------------------------------------
+
+1. EVBase front radiator grille mesh
+Price: unknown
+Link: https://www.evbase.com/ecuzv4
+Compatibility: select pre-Juniper Model Y option.
+Why ranked first: purpose-built integrated design.
+
+2. Creator-linked pre-Juniper protective grille mesh
+Price: unknown
+Link: https://shorturl.at/CVVk5
+Compatibility: explicitly described as non-Juniper Model Y.
+
+3. Other Tesla radiator protector
+Price: unknown
+Link: source was a YouTube video rather than a direct product page
+Default status: Needs research.
+
+----------------------------------------------------------------------
+AREA: HVAC / UPPER AIR-INTAKE PROTECTION
+----------------------------------------------------------------------
+
+1. EVBase air-intake vent mesh
+Price: unknown
+Link: https://www.evbase.com/muczmv
+Why ranked first: stops leaves/debris before the HVAC/HEPA area.
+
+2. EVBase air-vent filter cover
+Price: unknown
+Link: https://www.evbase.com/vxmtg8
+
+----------------------------------------------------------------------
+AREA: WHEEL COVERS
+----------------------------------------------------------------------
+
+1. EVBase wheel-cover range
+Price: varies/unknown
+Link: https://www.evbase.com/1wbgh6
+Why ranked first: broad range and generally stronger value.
+
+2. HALOBLK HALODISC 2
+Previously checked starting price: approximately $219
+Link: https://www.haloblk.com/collections/tesla-model-y-wheel-covers-halodisc-2
+Compatibility: choose Model Y 2020–2024 fitment.
+Why ranked second: strong full-rim protection and polished design, but expensive.
+
+3. Tesla logo centre cap
+Creator price: $19
+Link: supplied as an optional add-on to some EVBase covers
+Compatibility: exact cover system dependent.
+
+4. Spigen carbon-look magnetic valve caps
+Price: unknown
+Link: supplied through Spigen storefront
+Description: magnetic convenience during tyre inflation.
+
+----------------------------------------------------------------------
+AREA: ACTUAL REPLACEMENT WHEELS
+----------------------------------------------------------------------
+
+1. The New Aero RAZER 19-inch flow-formed aluminium wheels
+Price: unknown
+Link: https://www.thenewaero.com
+Description: full wheel replacement, not a wheel cover.
+Compatibility: verify UK Model Y load rating, offset and homologation.
+
+----------------------------------------------------------------------
+AREA: RIM PROTECTORS
+----------------------------------------------------------------------
+
+1. EVBase RimCase for applicable 20/21-inch pre-Juniper Model Y wheels
+Previously checked price: approximately $125.10
+Link: https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector
+Why ranked first: model-specific hard-shell protection.
+
+2. MagBak modular rim guards
+Price: unknown
+Link: https://creators.magbak.com/gjeebs2
+Why ranked second: individual damaged sections can be replaced.
+
+3. VION single-piece rim guards
+Price: unknown
+Link: https://bit.ly/4nTKPaP
+Why ranked third: visually continuous, but entire ring may need replacing after damage.
+
+4. EVBase 21-inch rim protectors
+Price: unknown
+Link: https://www.evbase.com/aqkp22
+Compatibility rule: only relevant when 21-inch wheels are selected.
+
+----------------------------------------------------------------------
+AREA: MUD FLAPS
+----------------------------------------------------------------------
+
+1. Tesery hidden mud flaps
+Previously checked price: approximately £28
+Link: https://www.tesery.com/en-gb/products/tesla-model-3-highland-y-hidden-mud-flaps-splash-guards
+Compatibility: select Model Y 2020–2024.
+Why ranked first: subtle appearance with useful protection.
+
+2. Tesery larger OEM-style mud flaps
+Previously checked price: approximately £27
+Link: use the appropriate Tesery Model Y mud-flap collection
+Why ranked second: stronger splash protection but more visually obvious.
+
+3. EVBase pre-Juniper mud flaps
+Previously checked price: approximately $44.99
+Link: https://www.evbase.com/6sriel
+
+4. TPARTS Model Y mud flaps
+Previously seen price: approximately $35–$49 depending listing/promotion
+Link: https://www.tparts.com/collections/model-y-mats-covers-protections-parts/products/tesla-model-y-mud-flaps-splash-guards
+
+5. Amazon Model Y mud flaps
+Price: unknown
+Link: https://amzn.to/4hcXVLA
+
+----------------------------------------------------------------------
+AREA: SPOILERS
+----------------------------------------------------------------------
+
+1. Tesery real carbon-fibre spoiler
+Previously checked price: approximately £157–£179 depending style
+Link: https://www.tesery.com/en-gb/collections/model-y-exterior/spoiler
+Compatibility: choose pre-Juniper Model Y.
+Why ranked first: multiple genuine-carbon options and known model range.
+
+2. Hansshow carbon-fibre spoiler
+Price: unknown
+Link: https://hansshow.biz/4kAM1OE
+
+3. Generic carbon-style spoiler
+Price: unknown
+Link: https://bit.ly/49iEiRa
+
+----------------------------------------------------------------------
+AREA: MIRROR CAPS
+----------------------------------------------------------------------
+
+1. Tesery dry-carbon mirror caps
+Previously checked price: approximately $139
+Link: https://www.tesery.com/products/model-y-3-highland-carbon-fiber-side-mirror-cover
+Compatibility: choose Model Y 2020–2025.03.
+Why ranked first: confirmed pre-Juniper option and genuine dry carbon.
+
+2. Hansshow real-carbon mirror caps
+Price: unknown
+Link: https://www.hansshow.com/oufm8l
+
+----------------------------------------------------------------------
+AREA: INTERIOR / EXTERIOR COSMETIC TRIM
+----------------------------------------------------------------------
+
+1. EVBase Alcantara dashboard cover
+Price: unknown
+Link: https://www.evbase.com/nnxgru
+
+2. T-Launch A-pillar carbon-fibre trims
+Price: unknown
+Link: https://tinyurl.com/enny9vh4
+
+3. T-Launch charge-port carbon-fibre trim
+Price: unknown
+Link: https://tinyurl.com/yyhndpjs
+
+4. T-Launch steering-wheel V-cover
+Price: unknown
+Link: https://tinyurl.com/mspnh8w3
+
+5. T-Launch wireless-charging-area trim
+Price: unknown
+Link: https://tinyurl.com/5cchmz78
+
+6. T-Launch rear-armrest/cupholder cover
+Price: unknown
+Link: https://tinyurl.com/3mc3nzu9
+
+7. Tesla emblem and trim vinyl kits
+Price: unknown
+Link: https://geni.us/tesla-emblems-rr
+
+8. Real carbon-fibre interior upgrade set
+Price: unknown
+Link: https://tinyurl.com/mud38bxj
+
+9. Pedal covers
+Price: unknown
+Link: not supplied
+
+----------------------------------------------------------------------
+AREA: CAMERA PROTECTION / PRIVACY
+----------------------------------------------------------------------
+
+1. EVBase front-camera protector
+Price: unknown
+Link: https://www.evbase.com/hupt1o
+Caution: anything crossing an ADAS camera’s optical field must be treated cautiously.
+
+2. Generic forward-camera lens covers
+Price: unknown
+Link: https://geni.us/tQjBAbY
+
+3. EVBase side-camera covers
+Price: unknown
+Link: https://www.evbase.com/gg7vaz
+Description: predominantly cosmetic.
+
+4. Temai cabin-camera privacy cover
+Price: unknown
+Link: https://tinyurl.com/bdz7u87r
+Description: physical shutter for the interior camera.
+
+----------------------------------------------------------------------
+AREA: VACUUMS
+----------------------------------------------------------------------
+
+1. T-Launch vacuum in 5-in-1 ecosystem
+Kit price: unknown
+Link: https://shorturl.at/AcdK1
+Why ranked first when buying the kit: shared battery with several other tools.
+
+2. Baseus car vacuum
+Price: unknown
+Link: https://geni.us/j0G9
+
+3. Rabigala portable vacuum
+Price: unknown
+Link: not supplied
+
+4. Generic portable vacuum
+Price: unknown
+Link: not supplied
+
+----------------------------------------------------------------------
+AREA: INTERIOR CLEANING / PROTECTION
+----------------------------------------------------------------------
+
+1. Car Guys Super Cleaner
+Price: unknown
+Link: not supplied
+Why ranked first: versatile general interior cleaner.
+
+2. Gyeon interior ceramic protection
+Price: unknown
+Link: https://amzn.to/4b3cz8k
+Why ranked second: actual protection, particularly useful on white seats.
+
+3. Spigen interior cleaner
+Price: unknown
+Link: supplied through Spigen storefront
+
+4. Generic Tesla interior cleaner
+Price: unknown
+Link: https://amzn.to/4enTzC5
+
+5. Spigen two-in-one screen cleaner
+Price: unknown
+Link: supplied through Spigen storefront
+
+6. Compact screen cleaner
+Price: unknown
+Link: https://amzn.to/43yyHTx
+
+7. Amazon Basics microfibre cloths
+Price: unknown
+Link: not supplied
+
+8. Tesla air-freshener adapter
+Price: unknown
+Link: https://amzn.to/3Z5SPYA
+
+----------------------------------------------------------------------
+AREA: EXTERIOR CLEANING
+----------------------------------------------------------------------
+
+1. T-Launch pressure washer and foam cannon
+Price: included in unknown-price 5-in-1 kit
+Link: https://shorturl.at/AcdK1
+Why ranked first for a complete wash: portable powered washing system with shared battery.
+
+2. Meguiar’s Ultimate Waterless Wash & Wax
+Price: unknown
+Link: not supplied
+Why ranked second: convenient maintenance between full washes.
+
+3. Rubbit waterless wash kit
+Price: unknown
+Link: https://amzn.to/4axbBkQ
+
+4. 3D bug-enzyme cleaner
+Price: unknown
+Link: not supplied
+Description: specialist complementary bug remover.
+
+----------------------------------------------------------------------
+AREA: TYRE INFLATORS
+----------------------------------------------------------------------
+
+1. JOWUA 100W air compressor
+Previously checked price: approximately £68
+Link: https://www.jowua-life.com/en-uk/collections/tesla-accessory-collection-uk
+Why ranked first standalone: Tesla-focused supplier and strong power rating.
+
+2. T-Launch tyre inflator
+Price: included in 5-in-1 kit
+Link: https://shorturl.at/AcdK1
+Why ranked second: best when purchasing the whole ecosystem.
+
+3. FLEXTAILGEAR 50W inflator
+Creator price: approximately $28
+Link: not supplied
+Why ranked third: strong budget option.
+
+4. X9 Ultra air compressor
+Price: unknown
+Link: https://amzn.to/4fHt0tS
+
+5. X9 Pro air compressor
+Price: unknown
+Link: https://amzn.to/4uxD90J
+
+6. AstroAI air compressor
+Price: unknown
+Link: not supplied
+
+7. Avid Power air compressor
+Price: unknown
+Link: https://amzn.to/4nXWu90
+
+8. Generic Tesla portable compressor
+Price: unknown
+Link: https://amzn.to/3QTUzCw
+
+----------------------------------------------------------------------
+AREA: T-LAUNCH 5-IN-1 KIT
+----------------------------------------------------------------------
+
+1. T-Launch 5-in-1 car kit
+Price: unknown
+Link: https://shorturl.at/AcdK1
+Includes:
+- wireless phone charger
+- vacuum
+- tyre inflator
+- portable pressure washer
+- foam cannon
+- repair/camping light
+Why ranked first consolidated maintenance package: one swappable battery system can replace several standalone products.
+
+----------------------------------------------------------------------
+AREA: JACKING / INSTALLATION TOOLS
+----------------------------------------------------------------------
+
+1. Tesla jack lift pucks/plugs
+Price: unknown
+Link: https://amzn.to/4ewaBhl
+Why ranked first: Tesla-specific protection during lifting.
+
+2. Spigen jack lift pucks
+Price: unknown
+Link: supplied through Spigen storefront
+
+3. Rhino pry-tool and air-wedge kit
+Price: unknown
+Link: https://amzn.to/43yJ75z
+
+4. Air-wedge bags and pry tools
+Price: unknown
+Link: https://amzn.to/3RbC9RH
+
+5. Socket and wrench set
+Price: unknown
+Link: https://amzn.to/3Rol6M6
+
+----------------------------------------------------------------------
+AREA: EMERGENCY EQUIPMENT
+----------------------------------------------------------------------
+
+1. Seat-belt cutter and window hammer
+Price: unknown
+Link: https://amzn.to/4iS5Mjs
+Why ranked first: direct emergency escape function.
+
+2. Emergency LED road flares
+Price: unknown
+Link: https://amzn.to/4jmAfGg
+
+3. AstroAI jump starter
+Price: unknown
+Link: not supplied
+Description: portable low-voltage jump starter/power source.
+
+4. General car survival/emergency kit
+Price: unknown
+Link: https://amzn.to/4jq6pkg
+
+5. T-Launch repair/camping light
+Price: included in 5-in-1 kit
+Link: https://shorturl.at/AcdK1
+
+----------------------------------------------------------------------
+AREA: UK MOBILE / HOME CHARGING
+----------------------------------------------------------------------
+
+1. Tesla UK Mobile Connector
+Previously checked price: approximately £180
+Link: https://shop.tesla.com/en_gb/product/mobile-connector
+Compatibility: UK domestic socket and Type 2 vehicle connection.
+Why ranked first mobile option: correct market and known compatibility.
+
+2. Tesla UK Wall Connector
+Price: unknown
+Link: use the official UK Tesla charging product page
+Why ranked first home-wall option: Tesla-native integration and UK Type 2 compatibility.
+
+3. UK-compatible Autel home charger
+Price: unknown
+Link: https://amzn.to/3RSh8vb
+Compatibility: verify UK model and Type 2 cable/socket.
+
+4. Taranasa or other “Level 2” charger
+Price: unknown
+Link: not supplied
+Compatibility: keep inactive until an explicit UK Type 2 model is confirmed.
+
+----------------------------------------------------------------------
+AREA: CONNECTIVITY / STARLINK
+----------------------------------------------------------------------
+
+1. Starlink Mini with suitable vehicle power arrangement
+Hardware/subscription price: unknown
+Link: https://starlink.com/residential?referral=RC-DF-9646830-20280-46
+Description: road-trip/camping internet connectivity.
+
+2. JOWUA Starlink Mini USB-C-to-DC cable
+Previously checked price: from approximately £26
+Link: https://www.jowua-life.com/en-uk/collections/explore-all-products
+Compatibility: Model S/3/X/Y according to previous research.
+
+3. Starlink Mini mounting solution
+Price: unknown
+Link: supplied only through a newer Spigen storefront
+Compatibility: source a pre-Juniper/universal mounting solution.
+
+----------------------------------------------------------------------
+AREA: ROOF RACK
+----------------------------------------------------------------------
+
+1. Tesla or reputable Model Y roof rack
+Price: unknown
+Link: https://amzn.to/4a7cgbO
+Compatibility: exact pre-Juniper glass-roof fitment and load rating must be confirmed.
+Recommendation: prioritise OEM or a highly reputable manufacturer because installation interacts with the glass roof.
+
+----------------------------------------------------------------------
+AREA: GARAGE
+----------------------------------------------------------------------
+
+1. Garage wall door protector
+Price: unknown
+Link: not supplied
+Description: foam wall pads protecting door edges in a narrow garage.
+
+----------------------------------------------------------------------
+AREA: MISCELLANEOUS
+----------------------------------------------------------------------
+
+1. Mini REVs miniature Tesla models
+Price: unknown
+Link: https://geni.us/mini-tesla
+Description: collectible rather than a vehicle upgrade.
+
+2. Paint-correction/touch-up pen
+Price: unknown
+Link: https://tinyurl.com/4a2ryf2c
+Compatibility: exact paint colour code required.
+
+======================================================================
+11. EXCLUDED / INCOMPATIBLE INVENTORY
+======================================================================
+
+These products must appear on the Excluded page and must not appear as valid active recommendations for the target vehicle unless a separately confirmed pre-Juniper/UK version is later added.
+
+1. VEEKYS OLED HUD for Model Y Juniper 2025+
+Reason: Juniper-only
+Link: https://veekys.com/products/tesla-model-y-juniper-2025-hud-display-wireless-oled-instrument-cluster-upgraded-smart-mini-screen
+
+2. EVBase full-protection Uberturbine wheel covers supplied for Model Y Juniper
+Reason: Juniper-only
+
+3. Airvolt mud flaps supplied for Model Y Juniper
+Reason: Juniper-only
+
+4. EVBase carbon-fibre mud flaps at:
+https://www.evbase.com/products/model-y-juniper-mud-flaps-abs-splash-guards-all-weather-no-drilling-fender-mudguards-hydro-carbon-fiber-coated
+Reason: Juniper-only
+
+5. Tesstudio electric sunshade with ambient lights at:
+https://www.tesstudio.com/products/tesla-model-y-juniper-sunshade
+Reason: Juniper-only
+
+6. Juniper front logo
+Reason: Juniper-specific body styling
+
+7. Active-cooling phone-mount variant explicitly for Highland/Juniper
+Reason: wrong generation
+
+8. Enhance Commander use of native Highland/Juniper ambient strips
+Reason: requires newer factory ambient-light architecture
+
+9. Leiakendi glovebox USB hub
+Link: https://urlvue.com/r/B0CWGYW4YY-yt-338zo
+Reason: listed for Model 3 Highland, Cybertruck and Model Y Juniper
+
+10. Juniper-specific integrated 1TB SSD hub
+Reason: wrong glovebox/USB architecture unless a distinct 2018–2024 product is selected
+
+11. Juniper/2026 Spigen storage components where no 2020–2024 equivalent has been identified
+Reason: model-specific mouldings
+
+12. Tesery white seat covers explicitly for Model Y Juniper
+Reason: wrong seat/interior generation
+
+13. Model 3 roof sunshade
+Reason: wrong vehicle
+
+14. S3XY Stalks for the target pre-Juniper Model Y
+Reason: the target generation already has physical stalks; product is aimed at stalkless configurations
+
+15. Hansshow CCS1 adapter
+Reason: North-American CCS1; UK vehicle uses CCS2
+
+16. J1772-to-Tesla adapter and J1772 lock ring
+Reason: North-American AC connector
+
+17. NACS extension cable
+Reason: North-American charging connector as supplied
+
+18. Generic US “Level 2 Tesla charger”
+Reason: not confirmed as UK Type 2 hardware
+
+19. Rear-screen protector when no aftermarket rear screen is installed
+Reason: no stock rear touchscreen on a pre-Juniper Model Y
+
+20. Twenty-one-inch rim protectors when the vehicle profile does not use 21-inch wheels
+Reason: wrong wheel size
+
+======================================================================
+12. INITIAL RECOMMENDED “FIRST WAVE”
+======================================================================
+
+Show this only as an editable recommendation, not a purchase decision:
+
+- S3XY Dash + Commander
+- S3XY Knob
+- JOWUA 1TB SSD + USB hub
+- JOWUA RHD all-weather liners
+- one lower radiator grille mesh
+- one upper HVAC intake mesh
+- Tesery hidden mud flaps
+- jack pucks
+- emergency escape tool
+- Hansshow swivel mount
+- JOWUA active-cooling phone mount
+- Hansshow door warning lights
+- TPARTS frunk LED strip
+- TPARTS trunk LED strip
+- JOWUA 100W compressor or T-Launch 5-in-1 kit
+- one pre-Juniper panoramic-roof shade
+- personalised puddle lights once a satisfactory supplier is selected
+
+Later/optional:
+
+- 16L side-cubby fridge
+- Binize rear display
+- full power frunk
+- rim-protection system
+- spoiler/mirror caps
+- Screenmate
+- Powermate after exact vehicle compatibility is confirmed
+
+======================================================================
+13. FINAL IMPLEMENTATION REQUIREMENTS
+======================================================================
+
+Before finishing:
+
+1. Verify every supplied active item appears exactly once in the active inventory.
+2. Verify every excluded item appears on the Excluded page.
+3. Verify rankings can be changed by the user.
+4. Verify all supplied links are clickable.
+5. Verify unknown prices remain unknown.
+6. Verify creator quotes are labelled.
+7. Verify pre-Juniper UK compatibility remains the default.
+8. Verify Juniper and North-American charging items are not active.
+9. Verify user decisions persist through page refresh.
+10. Verify import/export works.
+11. Verify the Puddle-Light Studio works without uploading data anywhere.
+12. Verify the build planner warns about duplicated functions.
+13. Verify the exact localhost launch script works.
+14. Run lint, tests and build.
+15. Start the local server.
+
+Create a polished README containing:
+
+- exact project path,
+- exact local URL,
+- installation command,
+- start command,
+- production build command,
+- test command,
+- browser support,
+- local-data explanation,
+- and how to reset the dashboard.
+
+Create DESIGN_RATIONALE.md containing:
+
+- at least three design concepts considered,
+- the concept selected,
+- reasons for the selected palette and layout,
+- novel interaction ideas implemented,
+- accessibility decisions,
+- and deliberate decisions to avoid generic dashboard design.
+
+Create DATA_NOTES.md containing:
+
+- which prices were supplied,
+- which were previously verified,
+- which are creator/video quotes,
+- which are unknown,
+- compatibility assumptions,
+- items needing exact vehicle checks,
+- and the excluded-product logic.
+
+======================================================================
+14. YOUR FINAL RESPONSE TO ME
+======================================================================
+
+After actually completing the work, report:
+
+1. Agent identity
+2. Project folder
+3. Localhost URL
+4. Exact launch command
+5. Whether the server is currently running
+6. Design concept and application name
+7. Major features implemented
+8. Novel ideas implemented
+9. Number of active products and excluded products loaded
+10. Lint result
+11. Test result
+12. Production-build result
+13. Any unresolved missing-price or compatibility entries
+14. Any technical compromise you made
+
+Do not finish with a plan or say that the application could be built later. Build it now, validate it, and start it locally.

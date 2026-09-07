@@ -1,0 +1,17 @@
+[
+  [
+    "front-base-v2",
+    "E:/Otis Projects/Tesla/vehicle-art/front-base.png",
+    "Precise object edit: correct ONLY the steering wheel visible through windshield. This UK right-hand-drive Tesla is viewed from OUTSIDE straight on FRONT, so steering wheel must appear on IMAGE LEFT behind windshield. Remove current steering wheel on image right and place equivalent on image left. Keep every other feature exactly unchanged: centered fullcar framing, paint, exterior geometry, original separate headlights, studio background and lighting. Same dimensions."
+  ],
+  [
+    "interior-knob-v2",
+    "E:/Otis Projects/Tesla/vehicle-art/interior-base.png",
+    "Precise object edit: add ONLY a small black S3XY-like circular rotary controller on HARD centre console tray AHEAD of padded armrest. Center knob at pixel836,640 in this1672x941 image (50%width,68%height). This is directly below slanted charging pad, on hard sliding console lid. MUST NOT put on padded armrest which starts at y735px. Small discreet cylinder 60pxwide, realistic perspective/contact shadow. Keep all other pixels as unchanged as possible, EXACT camera/stock geometry/lighting. No other accessories, no text."
+  ],
+  [
+    "interior-mats",
+    "E:/Otis Projects/Tesla/vehicle-art/interior-base.png",
+    "Precise object edit: add ONLY black fitted ribbed allweather floor liners in the two visible front footwells. Exact contour fit within floor surfaces, realistic moulded texture, no logos. Keep every other pixel as unchanged as possible; same1672x941 camera geometry and lighting, stock seats console dashboard and RHD wheel IMAGE RIGHT unchanged. No knob, phone mount, driver display or ambient lights."
+  ]
+]
