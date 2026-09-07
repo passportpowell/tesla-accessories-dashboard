@@ -1,4 +1,5 @@
 import { fittingIssue } from './ProductFittings';
+import { Car3D } from './Car3D';
 import { useEffect, useState, type CSSProperties } from 'react';
 
 import {
@@ -114,7 +115,9 @@ const interior: Point[] = [
   ['Roof', 50, 12],
 ];
 
-export function Car({
+export function Car(props: Props) { return <Car3D {...props} />; }
+
+export function PhotoCar({
   area,
 
   setArea,

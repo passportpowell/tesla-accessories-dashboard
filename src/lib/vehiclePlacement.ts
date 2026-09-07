@@ -51,6 +51,9 @@ export function sceneForView(view: string): VehicleScene {
   );
 }
 export function fittingView(p: Product): string {
+  if(p.id==='interior-exterior-cosmetic-trim--2')return 'Exterior side';
+  if(p.id==='hidden-cabin-storage--3')return 'Open storage';
+  if(p.id==='hidden-cabin-storage--9')return 'Dashboard/centre screen';
   const c = p.category,
     n = p.name;
   if (c === 'GARAGE') return 'Exterior side';

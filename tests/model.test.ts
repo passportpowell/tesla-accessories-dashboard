@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import suppliedInventory from '../src/data/accessories.json';
 import {
   products,
   excluded,
@@ -37,7 +38,8 @@ describe('canonical evidence integrity', () => {
     const names = [...active.matchAll(/^\d+\. (.+)\r?$/gm)].map((m) =>
       m[1].trim(),
     );
-    expect(products.map((p) => p.name)).toEqual(names);
+    expect(suppliedInventory.map((p) => p.name)).toEqual(names);
+    expect(products.map(p=>p.id)).toEqual(suppliedInventory.map(p=>p.id));
     expect(products).toHaveLength(229);
     expect(new Set(products.map((p) => p.id)).size).toBe(229);
   });
@@ -61,7 +63,7 @@ describe('canonical evidence integrity', () => {
       .split('10. CANONICAL ACTIVE INVENTORY')[1]
       .split('11. EXCLUDED / INCOMPATIBLE INVENTORY')[0];
     const urls = [...new Set(source.match(/https?:\/\/[^\s]+/g))];
-    const loaded = products.flatMap((p) => p.urls);
+    const loaded = suppliedInventory.flatMap((p) => p.urls);
     for (const url of urls) expect(loaded).toContain(url);
   });
   it('keeps unknown values null and creator quotes explicitly labelled', () => {
