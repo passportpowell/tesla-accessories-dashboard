@@ -1,5 +1,6 @@
 import { competingSelections, selectionSlots } from './selectionRules';
 import inventory from '../data/accessories.json';
+import replacementData from '../data/catalogue-replacements.json';
 import exclusions from '../data/excluded.json';
 import { z } from 'zod';
 export type Product = Omit<
@@ -16,7 +17,8 @@ export type Product = Omit<
   replaces: string[];
   complements: string[];
 };
-export const products: Product[] = inventory;
+const replacementPatches=replacementData as Record<string,{patch:Partial<Product>}>;
+export const products: Product[] = inventory.map(p=>({...p,...replacementPatches[p.id]?.patch}));
 export const excluded = exclusions;
 export const byId = Object.fromEntries(products.map((p) => [p.id, p]));
 export const categories = [...new Set(products.map((p) => p.category))];
@@ -820,7 +822,7 @@ export function download(
   a.click();
   setTimeout(() => URL.revokeObjectURL(u), 1000);
 }
-export const firstWaveNames = [
+const suppliedFirstWaveNames = [
   'S3XY Dash + Commander',
   'S3XY Knob + Commander',
   'JOWUA 1TB SSD + 4-Port Hub for applicable Model Y 2018–2024',
@@ -839,3 +841,7 @@ export const firstWaveNames = [
   'Motorised pre-Juniper Model Y roof sunshade',
   'Marketplace custom replacement option',
 ];
+export const firstWaveNames=suppliedFirstWaveNames.map(name=>{
+  const source=inventory.find(p=>p.name===name);
+  return source?byId[source.id].name:name;
+});

@@ -1,0 +1,490 @@
+{
+  "interior-exterior-cosmetic-trim--9": {
+    "previousName": "Pedal covers",
+    "previousProductUrl": null,
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Spigen TO200 stainless-steel pedal covers (ACP04510)",
+      "brand": "Spigen",
+      "description": "Stainless-steel pair with round rubber grip dots, corner fasteners and a carbon-pattern brake accent.",
+      "productUrl": "https://www.spigen.com/products/tesla-series-pedal-cover-to200?variant=44551196770351",
+      "urls": [
+        "https://www.spigen.com/products/tesla-series-pedal-cover-to200?variant=44551196770351"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Model Y 2021–2024 variant; convex pedals only, excluding factory Performance metal pedals. Confirm the pedal shape for the actual RHD car.",
+      "sourceNote": "Model Y 2021–2024 variant; convex pedals only, excluding factory Performance metal pedals. Confirm the pedal shape for the actual RHD car.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a verified supplier photograph; compare its fitment notes."
+    }
+  },
+  "hidden-cabin-storage--4": {
+    "previousName": "Glovebox organiser",
+    "previousProductUrl": "https://amzn.to/3t2AdMC",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL0753 glovebox organiser — legacy Model Y",
+      "brand": "Tesery",
+      "description": "Removable black ABS partitions dividing the glovebox into four storage sections.",
+      "productUrl": "https://www.tesery.com/products/glove-box-organizer?variant=42473539764456",
+      "urls": [
+        "https://www.tesery.com/products/glove-box-organizer?variant=42473539764456"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Manufacturer lists Model Y 2020–2025 legacy variant TSL0753. Confirm RHD glovebox contour before ordering.",
+      "sourceNote": "Manufacturer lists Model Y 2020–2025 legacy variant TSL0753. Confirm RHD glovebox contour before ordering.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a verified supplier photograph; compare its fitment notes."
+    }
+  },
+  "door-warning-lights--1": {
+    "previousName": "Hansshow LED door warning lights",
+    "previousProductUrl": "https://www.hansshow.com/hm0emq",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TLA025-2 LED door warning lights (pair)",
+      "brand": "Tesery",
+      "description": "Compact red warning lenses mounted at the trailing door trim; the selected preview flashes while the doors are open.",
+      "productUrl": "https://www.tesery.com/products/led-door-warning-light-tesla-model-3-y?variant=48679850017000",
+      "urls": [
+        "https://www.tesery.com/products/led-door-warning-light-tesla-model-3-y?variant=48679850017000"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Manufacturer explicitly lists original Model Y 2020–2025.03. Two-piece set; uses the door-light wiring connection.",
+      "sourceNote": "Manufacturer explicitly lists original Model Y 2020–2025.03. Two-piece set; uses the door-light wiring connection.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a verified supplier photograph; compare its fitment notes."
+    }
+  },
+  "frunk-storage--1": {
+    "previousName": "Spigen frunk dividers",
+    "previousProductUrl": "https://www.spigen.com/products/tesla-series-frunk-divider-to229j",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Teslarati legacy Model Y frunk organiser (TR-MY-FRNKORG)",
+      "brand": "Teslarati",
+      "description": "One-piece black ABS organiser: a large centre compartment, two left sections and three right sections. Supplier image specifies 33.7 × 15 × 6.5 inches.",
+      "productUrl": "https://shop.teslarati.com/products/tesla-model-y-front-trunk-frunk-organizer?variant=49009157865665",
+      "urls": [
+        "https://shop.teslarati.com/products/tesla-model-y-front-trunk-frunk-organizer?variant=49009157865665"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Legacy 2021–2025 variant, not the separately listed Juniper version. Sold out at source when checked on 7 September 2026.",
+      "sourceNote": "Legacy 2021–2025 variant, not the separately listed Juniper version. Sold out at source when checked on 7 September 2026.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "Currently sold out — legacy variant",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a verified supplier photograph; compare its fitment notes."
+    }
+  },
+  "infotainment-carplay-data--9": {
+    "previousName": "Generic dedicated Tesla dashcam",
+    "previousProductUrl": "https://amzn.to/4cRcC5t",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "VIOFO A119 Mini 2 front dashcam",
+      "brand": "VIOFO",
+      "description": "Compact wedge-shaped front camera with rear LCD, four control keys and a separate event button.",
+      "productUrl": "https://www.viofo.com/products/viofo-a119-mini-2-voice-control-2k-60fps-5ghz-wifi-dash-camera-with-sony-starvis-2-image-sensor-hdr-super-night-sensibility",
+      "urls": [
+        "https://www.viofo.com/products/viofo-a119-mini-2-voice-control-2k-60fps-5ghz-wifi-dash-camera-with-sony-starvis-2-image-sensor-hdr-super-night-sensibility"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Universal adhesive windshield mount with included 12/24 V socket adapter. Keep clear of the Tesla camera housing and driver sightline; power routing needs an installation check. Not a Tesla-integrated housing or Sentry replacement.",
+      "sourceNote": "Universal adhesive windshield mount with included 12/24 V socket adapter. Keep clear of the Tesla camera housing and driver sightline; power routing needs an installation check. Not a Tesla-integrated housing or Sentry replacement.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a verified supplier photograph; compare its fitment notes."
+    }
+  },
+  "under-screen-storage--3": {
+    "previousName": "Generic under-screen storage tray",
+    "previousProductUrl": "https://amzn.to/3XOr898",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL6001 two-level screen storage station — black",
+      "brand": "Tesery",
+      "description": "Upper ribbed tray and clear lower bin with a black liner, joined by two support posts.",
+      "productUrl": "https://www.tesery.com/products/center-console-organizer-under-screen-storage-for-tesla-model-3-y?variant=44707942957288",
+      "urls": [
+        "https://www.tesery.com/products/center-console-organizer-under-screen-storage-for-tesla-model-3-y?variant=44707942957288"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/center-console-organizer-under-screen-storage-for-tesla-model-3-y?variant=44707942957288",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Black【For Tesla Model 3 2021-2023.10 & Model Y 2021-2025】. Select the legacy variant TSL6001-black; not a Juniper substitute. Check clearance with swivel mounts and other screen-mounted accessories.",
+      "sourceNote": "Supplier variant: Black【For Tesla Model 3 2021-2023.10 & Model Y 2021-2025】. Select the legacy variant TSL6001-black; not a Juniper substitute. Check clearance with swivel mounts and other screen-mounted accessories.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "hidden-cabin-storage--3": {
+    "previousName": "Generic secret storage box under armrest",
+    "previousProductUrl": "https://amzn.to/3iibFtR",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL0737-B sliding hidden armrest box",
+      "brand": "Tesery",
+      "description": "Shallow rectangular underside storage box with a sliding lid and raised finger pull.",
+      "productUrl": "https://www.tesery.com/products/model-3-y-center-console-organizer-hidden?variant=44043718066408",
+      "urls": [
+        "https://www.tesery.com/products/model-3-y-center-console-organizer-hidden?variant=44043718066408"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/model-3-y-center-console-organizer-hidden?variant=44043718066408",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model 3 2017-2023 & Model Y 2020-2025.03 / Push-Pull. Select the legacy variant TSL0737-B; not a Juniper substitute.",
+      "sourceNote": "Supplier variant: Model 3 2017-2023 & Model Y 2020-2025.03 / Push-Pull. Select the legacy variant TSL0737-B; not a Juniper substitute.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "hidden-cabin-storage--5": {
+    "previousName": "Door-pocket organiser",
+    "previousProductUrl": "https://amzn.to/42iZjab",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL0728 door-pocket liner set",
+      "brand": "Tesery",
+      "description": "Four fitted black TPE inserts with separate bottle recesses and ribbed flat storage channels.",
+      "productUrl": "https://www.tesery.com/products/under-the-door-armrest-storage-box-umbrella-box-for-tesla-model-y?variant=46539724980456",
+      "urls": [
+        "https://www.tesery.com/products/under-the-door-armrest-storage-box-umbrella-box-for-tesla-model-y?variant=46539724980456"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/under-the-door-armrest-storage-box-umbrella-box-for-tesla-model-y?variant=46539724980456",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model Y 2021-2025.03. Select the legacy variant TSL0728; not a Juniper substitute.",
+      "sourceNote": "Supplier variant: Model Y 2021-2025.03. Select the legacy variant TSL0728; not a Juniper substitute.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "hidden-cabin-storage--7": {
+    "previousName": "T-Launch raised armrest",
+    "previousProductUrl": "https://tinyurl.com/556x6dfd",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL3315 armrest protective cover — black",
+      "brand": "Tesery",
+      "description": "Plain rounded protective cap for the original centre armrest; not the previous raised-extension product.",
+      "productUrl": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583608552",
+      "urls": [
+        "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583608552"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583608552",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model 3 2017-2023 / Model Y 2020-2025.03 / Black. Select the legacy variant TSL3315-black; not a Juniper substitute. This replaces the former raised armrest entry with a protective cover.",
+      "sourceNote": "Supplier variant: Model 3 2017-2023 / Model Y 2020-2025.03 / Black. Select the legacy variant TSL3315-black; not a Juniper substitute. This replaces the former raised armrest entry with a protective cover.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "hidden-cabin-storage--9": {
+    "previousName": "EVBase sunglasses holder",
+    "previousProductUrl": "https://www.evbase.com/388igs",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL3910 screen-mounted sunglasses case — black",
+      "brand": "Tesery",
+      "description": "Rounded flip-open sunglasses case that mounts to the support behind the centre screen.",
+      "productUrl": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480920808",
+      "urls": [
+        "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480920808"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480920808",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model 3 2017-2023 & Model Y 2020-2025.03 / Black. Select the legacy variant TSL3910-black; not a Juniper substitute. Check clearance with swivel mounts and other screen-mounted accessories.",
+      "sourceNote": "Supplier variant: Model 3 2017-2023 & Model Y 2020-2025.03 / Black. Select the legacy variant TSL3910-black; not a Juniper substitute. Check clearance with swivel mounts and other screen-mounted accessories.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "Currently unavailable at supplier",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "trunk-organisation--2": {
+    "previousName": "Trunk side-pocket organiser",
+    "previousProductUrl": "https://amzn.to/4abSwnw",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL0229-Y rear side-pocket dividers — pair",
+      "brand": "Tesery",
+      "description": "Two carpet-covered upright partitions close the inner edges of the rear side pockets.",
+      "productUrl": "https://www.tesery.com/products/tesla-model-3-y-organizer-side-divider?variant=47621153521896",
+      "urls": [
+        "https://www.tesery.com/products/tesla-model-3-y-organizer-side-divider?variant=47621153521896"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/tesla-model-3-y-organizer-side-divider?variant=47621153521896",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model Y 2020-2024 (2 PCS). Select the legacy variant TSL0229-Y; not a Juniper substitute. Five-seat Model Y only; excludes seven-seat vehicles.",
+      "sourceNote": "Supplier variant: Model Y 2020-2024 (2 PCS). Select the legacy variant TSL0229-Y; not a Juniper substitute. Five-seat Model Y only; excludes seven-seat vehicles.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "trunk-sill-rear-bumper-protection--2": {
+    "previousName": "Trunk-sill cover",
+    "previousProductUrl": "https://amzn.to/4dzWtEJ",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL0237-B two-piece trunk-sill protector — black",
+      "brand": "Tesery",
+      "description": "Two ribbed black stainless-steel sill plates with a central latch gap and circular access details.",
+      "productUrl": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995504360",
+      "urls": [
+        "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995504360"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995504360",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Black. Select the legacy variant TSL0237-B; not a Juniper substitute. Manufacturer excludes Austin-built vehicles; check the existing sill shape and factory.",
+      "sourceNote": "Supplier variant: Black. Select the legacy variant TSL0237-B; not a Juniper substitute. Manufacturer excludes Austin-built vehicles; check the existing sill shape and factory.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "spoilers--3": {
+    "previousName": "Generic carbon-style spoiler",
+    "previousProductUrl": "https://bit.ly/49iEiRa",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL8306 sport-style dry-carbon spoiler — gloss",
+      "brand": "Tesery",
+      "description": "Raised centre profile with swept, extended tips; a different shape from the narrow Performance-style lip.",
+      "productUrl": "https://www.tesery.com/products/tesla-model-y-carbon-fiber-spoiler?variant=42828477595880",
+      "urls": [
+        "https://www.tesery.com/products/tesla-model-y-carbon-fiber-spoiler?variant=42828477595880"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/tesla-model-y-carbon-fiber-spoiler?variant=42828477595880",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model Y 2020-2025.03 / Glossy Carbon Fiber. Select the legacy variant TSL8306-B; not a Juniper substitute.",
+      "sourceNote": "Supplier variant: Model Y 2020-2025.03 / Glossy Carbon Fiber. Select the legacy variant TSL8306-B; not a Juniper substitute.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "main-screen-protection--4": {
+    "previousName": "Generic Tesla screen protector",
+    "previousProductUrl": "https://amzn.to/4fbw3rs",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL0216-upgrade-A matte screen protector",
+      "brand": "Tesery",
+      "description": "Matte tempered-glass sheet with a removable alignment installation frame.",
+      "productUrl": "https://www.tesery.com/products/model-3-y-center-screen-protector?variant=44392881193192",
+      "urls": [
+        "https://www.tesery.com/products/model-3-y-center-screen-protector?variant=44392881193192"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/model-3-y-center-screen-protector?variant=44392881193192",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model 3 2017-2023.10 & Model Y 2020-2024 (15.6\" screen) / Matte. Select the legacy variant TSL0216-upgrade-A; not a Juniper substitute.",
+      "sourceNote": "Supplier variant: Model 3 2017-2023.10 & Model Y 2020-2024 (15.6\" screen) / Matte. Select the legacy variant TSL0216-upgrade-A; not a Juniper substitute.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "door-sill-protection-lighting--2": {
+    "previousName": "EVBase sill-door protectors",
+    "previousProductUrl": null,
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL6101 four-piece door-sill protector set",
+      "brand": "Tesery",
+      "description": "Carbon-pattern ABS covers: long front scuff plates and wider shaped rear kick sections.",
+      "productUrl": "https://www.tesery.com/products/tesla-model-3-model-y-door-sill-protectors?variant=46653196959976",
+      "urls": [
+        "https://www.tesery.com/products/tesla-model-3-model-y-door-sill-protectors?variant=46653196959976"
+      ],
+      "suppliedLink": "https://www.tesery.com/products/tesla-model-3-model-y-door-sill-protectors?variant=46653196959976",
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier variant: Model Y 2020-2024 (5 Seater). Select the legacy variant TSL6101; not a Juniper substitute. Five-seat Model Y only; excludes seven-seat vehicles.",
+      "sourceNote": "Supplier variant: Model Y 2020-2024 (5 Seater). Select the legacy variant TSL6101; not a Juniper substitute. Five-seat Model Y only; excludes seven-seat vehicles.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "currency": "Unknown",
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named legacy-model product with a reviewed supplier photograph; compare the fitment notes."
+    }
+  },
+  "interior-exterior-cosmetic-trim--2": {
+    "previousName": "T-Launch A-pillar carbon-fibre trims",
+    "previousProductUrl": "https://tinyurl.com/enny9vh4",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL3627-A dry-carbon A-pillar triangle trims — gloss",
+      "brand": "Tesery",
+      "description": "Pair of woven dry-carbon covers for the exterior triangles beside the wing mirrors.",
+      "productUrl": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571466984",
+      "urls": [
+        "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571466984"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier lists Model Y 2020–2025.02, including LHD and RHD. Select the legacy Model Y mold; the Juniper option has a different SKU.",
+      "sourceNote": "Supplier lists Model Y 2020–2025.02, including LHD and RHD. Select the legacy Model Y mold; the Juniper option has a different SKU.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a reviewed supplier photograph; compare its fitment notes."
+    }
+  },
+  "interior-exterior-cosmetic-trim--4": {
+    "previousName": "T-Launch steering-wheel V-cover",
+    "previousProductUrl": "https://tinyurl.com/mspnh8w3",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL3617-B steering-wheel spoke trims — matte carbon",
+      "brand": "Tesery",
+      "description": "Three molded woven-carbon pieces covering the lower spoke and both button surrounds of the original round steering wheel.",
+      "productUrl": "https://www.tesery.com/products/real-carbon-fiber-steering-wheel-protective?variant=46624562184424",
+      "urls": [
+        "https://www.tesery.com/products/real-carbon-fiber-steering-wheel-protective?variant=46624562184424"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier lists Model Y 2020–2024 with the original round steering wheel. Not a replacement steering wheel or an airbag cover.",
+      "sourceNote": "Supplier lists Model Y 2020–2024 with the original round steering wheel. Not a replacement steering wheel or an airbag cover.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a reviewed supplier photograph; compare its fitment notes."
+    }
+  },
+  "mirror-caps--2": {
+    "previousName": "Hansshow real-carbon mirror caps",
+    "previousProductUrl": "https://www.hansshow.com/oufm8l",
+    "reason": "User authorised replacing vague or incompatible entries with named legacy Model Y products.",
+    "checkedAt": "2026-09-07",
+    "patch": {
+      "name": "Tesery TSL3412 sport mirror caps — gloss dry carbon",
+      "brand": "Tesery",
+      "description": "Pair of shaped carbon overlays with a raised pointed outer profile, distinct from the smooth OEM-style mirror caps.",
+      "productUrl": "https://www.tesery.com/products/mirror-cap-for-tesla-model-3-model-y-sporty-style?variant=42448199385320",
+      "urls": [
+        "https://www.tesery.com/products/mirror-cap-for-tesla-model-3-model-y-sporty-style?variant=42448199385320"
+      ],
+      "compatibility": "Conditional",
+      "compatibilityNotes": "Supplier lists a dedicated Model Y 2020–2025.03 mold. Check the shell outline and folding clearance; do not select the Juniper/YL variant.",
+      "sourceNote": "Supplier lists a dedicated Model Y 2020–2025.03 mold. Check the shell outline and folding clearance; do not select the Juniper/YL variant.",
+      "lastChecked": "2026-09-07",
+      "priceDisplay": "See supplier for current price",
+      "numericPrice": null,
+      "discountPrice": null,
+      "discountCode": "",
+      "discountNote": "Not supplied",
+      "priceConfidence": "Supplier price not imported",
+      "rankReason": "Named product replacement with a reviewed supplier photograph; compare its fitment notes."
+    }
+  }
+}
