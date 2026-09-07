@@ -1,0 +1,296 @@
+{
+  "generator": "built-in imagegen",
+  "promptFile": "prompts.json",
+  "note": "Full-frame independently generated edits. Percentage bounding boxes are x/y/width/height; use soft-edged masks to isolate accessories from small generative texture drift. Every image is 1672x941.",
+  "assets": [
+    {
+      "name": "open-door-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/open-door-base.png"
+    },
+    {
+      "name": "open-door-warning-leds",
+      "base": "open-door-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/open-door-warning-leds.png",
+      "bounds": [
+        77,
+        33,
+        7,
+        44
+      ],
+      "regions": [
+        [
+          80.5,
+          34,
+          3,
+          7
+        ],
+        [
+          78,
+          67,
+          4.5,
+          10
+        ]
+      ]
+    },
+    {
+      "name": "open-door-puddle-light",
+      "base": "open-door-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/open-door-puddle-light.png",
+      "bounds": [
+        58,
+        76,
+        18,
+        24
+      ],
+      "regions": [
+        [
+          65.5,
+          77,
+          3,
+          5
+        ],
+        [
+          58,
+          84,
+          18,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "roof-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/roof-base.png"
+    },
+    {
+      "name": "roof-oem-mesh",
+      "base": "roof-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/roof-oem-mesh.png",
+      "bounds": [
+        3,
+        2,
+        95,
+        78
+      ],
+      "polygon": [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          94,
+          3
+        ],
+        [
+          98,
+          8
+        ],
+        [
+          71.5,
+          79
+        ],
+        [
+          28.5,
+          79
+        ]
+      ]
+    },
+    {
+      "name": "roof-retractable-closed",
+      "base": "roof-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/roof-retractable-closed.png",
+      "bounds": [
+        3,
+        2,
+        95,
+        78
+      ],
+      "polygon": [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          94,
+          3
+        ],
+        [
+          98,
+          8
+        ],
+        [
+          71.5,
+          79
+        ],
+        [
+          28.5,
+          79
+        ]
+      ]
+    },
+    {
+      "name": "roof-motorised-half-open",
+      "base": "roof-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/roof-motorised-half-open.png",
+      "bounds": [
+        3,
+        2,
+        95,
+        78
+      ],
+      "polygon": [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          94,
+          3
+        ],
+        [
+          98,
+          8
+        ],
+        [
+          71.5,
+          79
+        ],
+        [
+          28.5,
+          79
+        ]
+      ],
+      "note": "Motorised leading bar at y43%; lower half original glass."
+    },
+    {
+      "name": "interior-s3xy-knob-v3",
+      "base": "existing interior-base.webp",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/interior-s3xy-knob-v3.png",
+      "bounds": [
+        45,
+        74,
+        9,
+        5
+      ],
+      "reference": "physical-controls-s3xy-ecosystem--1"
+    },
+    {
+      "name": "interior-four-s3xy-buttons-v3",
+      "base": "existing interior-base.webp",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/interior-four-s3xy-buttons-v3.png",
+      "bounds": [
+        46.5,
+        46,
+        34.5,
+        33
+      ],
+      "regions": [
+        [
+          65,
+          46,
+          3.5,
+          4
+        ],
+        [
+          77.5,
+          46.5,
+          3.5,
+          4
+        ],
+        [
+          47,
+          75.7,
+          2.5,
+          3
+        ],
+        [
+          50,
+          75.7,
+          2.5,
+          3
+        ]
+      ],
+      "reference": "physical-controls-s3xy-ecosystem--2",
+      "note": "Exactly four: two wheel buttons at lower edge of horizontal spokes, two on console, no knob."
+    },
+    {
+      "name": "vion-door-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/vion-door-base.png"
+    },
+    {
+      "name": "vion-door-mount",
+      "base": "vion-door-base",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/vion-door-mount.png",
+      "bounds": [
+        32,
+        28,
+        9,
+        25
+      ],
+      "reference": "phone-mounts--4",
+      "note": "Clamp and articulated arm attach to door pull beside release button; circular disc above handle. Generation used --4 supplier photo; --7 was separately inspected and shows same VION Premium Alloy Door Handle Mount from same product URL, different photograph.",
+      "targetProduct": "phone-mounts--7"
+    },
+    {
+      "name": "interior-screen-clean",
+      "base": "existing interior-base.webp",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/interior-screen-clean.png",
+      "bounds": [
+        39,
+        28,
+        21,
+        26
+      ],
+      "note": "Only touchscreen removed. Reconstructed continuous dash and wood behind it; use as locally masked clean plate for screen swivel."
+    },
+    {
+      "name": "interior-four-s3xy-buttons-v4",
+      "base": "existing interior-base.webp",
+      "path": "E:/Otis Projects/Tesla/vehicle-art/v3-cabin/interior-four-s3xy-buttons-v4.png",
+      "bounds": [
+        43,
+        46,
+        38,
+        19
+      ],
+      "regions": [
+        [
+          65,
+          46,
+          3.5,
+          4
+        ],
+        [
+          77.5,
+          46.5,
+          3.5,
+          4
+        ],
+        [
+          43,
+          60.5,
+          2,
+          3.5
+        ],
+        [
+          54.5,
+          60.5,
+          2,
+          3.5
+        ]
+      ],
+      "note": "Preferred buttons version. Use ONLY four tight regions over original base. Charging tray rail buttons leave knob bbox clear. Full generated frame has unrelated factory wheel control drift outside masks, so do not replace full base."
+    }
+  ]
+}

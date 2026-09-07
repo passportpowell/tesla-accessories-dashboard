@@ -1,0 +1,188 @@
+[
+  {
+    "id": "excluded-1",
+    "name": "VEEKYS OLED HUD for Model Y Juniper 2025+",
+    "reason": "Juniper-only",
+    "productUrl": "https://veekys.com/products/tesla-model-y-juniper-2025-hud-display-wireless-oled-instrument-cluster-upgraded-smart-mini-screen",
+    "urls": [
+      "https://veekys.com/products/tesla-model-y-juniper-2025-hud-display-wireless-oled-instrument-cluster-upgraded-smart-mini-screen"
+    ],
+    "sourceNote": "Reason: Juniper-only\nLink: https://veekys.com/products/tesla-model-y-juniper-2025-hud-display-wireless-oled-instrument-cluster-upgraded-smart-mini-screen",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-2",
+    "name": "EVBase full-protection Uberturbine wheel covers supplied for Model Y Juniper",
+    "reason": "Juniper-only",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: Juniper-only",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-3",
+    "name": "Airvolt mud flaps supplied for Model Y Juniper",
+    "reason": "Juniper-only",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: Juniper-only",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-4",
+    "name": "EVBase carbon-fibre mud flaps at:",
+    "reason": "Juniper-only",
+    "productUrl": "https://www.evbase.com/products/model-y-juniper-mud-flaps-abs-splash-guards-all-weather-no-drilling-fender-mudguards-hydro-carbon-fiber-coated",
+    "urls": [
+      "https://www.evbase.com/products/model-y-juniper-mud-flaps-abs-splash-guards-all-weather-no-drilling-fender-mudguards-hydro-carbon-fiber-coated"
+    ],
+    "sourceNote": "https://www.evbase.com/products/model-y-juniper-mud-flaps-abs-splash-guards-all-weather-no-drilling-fender-mudguards-hydro-carbon-fiber-coated\nReason: Juniper-only",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-5",
+    "name": "Tesstudio electric sunshade with ambient lights at:",
+    "reason": "Juniper-only",
+    "productUrl": "https://www.tesstudio.com/products/tesla-model-y-juniper-sunshade",
+    "urls": [
+      "https://www.tesstudio.com/products/tesla-model-y-juniper-sunshade"
+    ],
+    "sourceNote": "https://www.tesstudio.com/products/tesla-model-y-juniper-sunshade\nReason: Juniper-only",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-6",
+    "name": "Juniper front logo",
+    "reason": "Juniper-specific body styling",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: Juniper-specific body styling",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-7",
+    "name": "Active-cooling phone-mount variant explicitly for Highland/Juniper",
+    "reason": "wrong generation",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: wrong generation",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-8",
+    "name": "Enhance Commander use of native Highland/Juniper ambient strips",
+    "reason": "requires newer factory ambient-light architecture",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: requires newer factory ambient-light architecture",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-9",
+    "name": "Leiakendi glovebox USB hub",
+    "reason": "listed for Model 3 Highland, Cybertruck and Model Y Juniper",
+    "productUrl": "https://urlvue.com/r/B0CWGYW4YY-yt-338zo",
+    "urls": ["https://urlvue.com/r/B0CWGYW4YY-yt-338zo"],
+    "sourceNote": "Link: https://urlvue.com/r/B0CWGYW4YY-yt-338zo\nReason: listed for Model 3 Highland, Cybertruck and Model Y Juniper",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-10",
+    "name": "Juniper-specific integrated 1TB SSD hub",
+    "reason": "wrong glovebox/USB architecture unless a distinct 2018–2024 product is selected",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: wrong glovebox/USB architecture unless a distinct 2018–2024 product is selected",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-11",
+    "name": "Juniper/2026 Spigen storage components where no 2020–2024 equivalent has been identified",
+    "reason": "model-specific mouldings",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: model-specific mouldings",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-12",
+    "name": "Tesery white seat covers explicitly for Model Y Juniper",
+    "reason": "wrong seat/interior generation",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: wrong seat/interior generation",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-13",
+    "name": "Model 3 roof sunshade",
+    "reason": "wrong vehicle",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: wrong vehicle",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-14",
+    "name": "S3XY Stalks for the target pre-Juniper Model Y",
+    "reason": "the target generation already has physical stalks; product is aimed at stalkless configurations",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: the target generation already has physical stalks; product is aimed at stalkless configurations",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-15",
+    "name": "Hansshow CCS1 adapter",
+    "reason": "North-American CCS1; UK vehicle uses CCS2",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: North-American CCS1; UK vehicle uses CCS2",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-16",
+    "name": "J1772-to-Tesla adapter and J1772 lock ring",
+    "reason": "North-American AC connector",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: North-American AC connector",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-17",
+    "name": "NACS extension cable",
+    "reason": "North-American charging connector as supplied",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: North-American charging connector as supplied",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-18",
+    "name": "Generic US “Level 2 Tesla charger”",
+    "reason": "not confirmed as UK Type 2 hardware",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: not confirmed as UK Type 2 hardware",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-19",
+    "name": "Rear-screen protector when no aftermarket rear screen is installed",
+    "reason": "no stock rear touchscreen on a pre-Juniper Model Y",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: no stock rear touchscreen on a pre-Juniper Model Y",
+    "activeOrExcluded": "excluded"
+  },
+  {
+    "id": "excluded-20",
+    "name": "Twenty-one-inch rim protectors when the vehicle profile does not use 21-inch wheels",
+    "reason": "wrong wheel size",
+    "productUrl": null,
+    "urls": [],
+    "sourceNote": "Reason: wrong wheel size\n\n======================================================================",
+    "activeOrExcluded": "excluded"
+  }
+]

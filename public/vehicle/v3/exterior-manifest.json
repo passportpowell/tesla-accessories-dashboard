@@ -1,0 +1,73 @@
+{
+  "source": "Built-in imagegen precise edits of exterior-base.webp and supplier reference images; illustrative simulation assets, not supplier product photographs",
+  "baseSize": [
+    1672,
+    941
+  ],
+  "exterior": [
+    {
+      "name": "mirror-cap",
+      "file": "mirror-cap.png",
+      "boundsPercent": [
+        50.5,
+        35.5,
+        58,
+        43
+      ],
+      "note": "Verified black carbon weave on visible mirror cap. Small region should be composited over original base to preserve geometry elsewhere."
+    },
+    {
+      "name": "roof-rack",
+      "file": "roof-rack.png",
+      "boundsPercent": [
+        42.5,
+        18,
+        75,
+        26
+      ],
+      "note": "Two separate transverse crossbars with mounting feet. Composite only roof region."
+    },
+    {
+      "name": "mudflaps",
+      "file": "mudflaps.png",
+      "boundsPercent": [
+        [
+          45,
+          63,
+          49,
+          80
+        ],
+        [
+          88,
+          59,
+          92,
+          74
+        ]
+      ],
+      "note": "Both visible flaps are behind the tyres. Generated image is1671x941; align to1672x941 before region composition."
+    }
+  ],
+  "wheels": [
+    {
+      "id": "wheel-covers--1",
+      "file": "wheel-uberturbine.png",
+      "design": "EVBase Uberturbine",
+      "match": "product-family",
+      "note": "Generated wheel-face simulation matched to catalogue supplier photo. Matte black turbine spokes."
+    },
+    {
+      "id": "wheel-covers--2",
+      "file": "wheel-halodisc.png",
+      "design": "HALODISC2 RTP black",
+      "match": "product-family",
+      "note": "Generated wheel-face simulation matched to catalogue supplier photo. Solid black aero disc; genuinely distinct design."
+    },
+    {
+      "id": "actual-replacement-wheels--1",
+      "file": "wheel-razor.png",
+      "design": "The New Aero RAZOR V2 Onyx Black",
+      "match": "product-family",
+      "note": "Generated straight-on wheel-face simulation based on official1300px supplier product photograph. Large central aero disc with narrow radial perimeter spokes, unlike Uberturbine and HALODISC."
+    }
+  ]
+}
