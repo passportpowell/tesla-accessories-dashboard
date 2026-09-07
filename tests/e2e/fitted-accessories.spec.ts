@@ -170,6 +170,13 @@ test('rear seat cover uses separate supplier finishes and a clipped rear install
   await page.goto('/#Car%20map');
   await view(page, 'Rear seats');
   await row(page, 'full-seat-protection--1').locator('.map-select').click();
+  await expect(page.getByTestId('vehicle-stage')).toHaveAttribute(
+    'data-mode',
+    'vehicle',
+  );
+  await page
+    .getByRole('button', { name: 'Actual product photo', exact: true })
+    .click();
   const crop = page.locator('.actual-photo-panel .supplier-photo-crop');
   await expect(crop).toHaveAttribute('viewBox', '420 409 363 378');
   const finish = page.getByLabel('Product finish');

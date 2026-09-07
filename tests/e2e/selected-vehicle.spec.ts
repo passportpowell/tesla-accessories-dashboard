@@ -57,6 +57,11 @@ test('each mattress shows its actual design and comparisons do not add products'
   const stage = page.getByTestId('vehicle-stage');
   for (const id of ['camping-mattresses--1', 'camping-mattresses--2']) {
     await row(page, id).locator('.map-select').click();
+    await expect(stage).toHaveAttribute('data-mode', 'vehicle');
+    await expect(stage.locator(`[data-fitted-product="${id}"]`)).toHaveCount(1);
+    await page
+      .getByRole('button', { name: 'Actual product photo', exact: true })
+      .click();
     const photo = (
       photos as Record<
         string,
@@ -116,7 +121,7 @@ test('unverified sill never borrows another product image; clean boot stays cohe
       '[data-location-product="trunk-sill-rear-bumper-protection--1"]',
     ),
   ).toBeVisible();
-  await expect(page.locator('.fitting-location-summary')).toContainText(
+  await expect(page.locator('.fitting-location-summary').first()).toContainText(
     'Exact design unresolved',
   );
   await expect(stage.locator('.actual-photo-panel img')).toHaveCount(0);
@@ -136,7 +141,9 @@ test('mixing wheels keeps axle selections and exact photographs distinct', async
   await page.getByLabel('Apply wheel design to').selectOption('rear');
   await row(page, 'wheel-covers--2').locator('.map-select').click();
   await expect(
-    page.getByTestId('vehicle-stage').locator('.actual-photo-panel'),
+    page
+      .getByTestId('vehicle-stage')
+      .locator('[data-fitted-product][data-axle]'),
   ).toHaveCount(2);
   await expect(page.locator('.selection-chip')).toHaveCount(2);
   await page.reload();

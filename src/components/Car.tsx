@@ -1,3 +1,4 @@
+import { fittingIssue } from './ProductFittings';
 import { useEffect, useState, type CSSProperties } from 'react';
 
 import {
@@ -18,7 +19,7 @@ import { ProductPhoto, productImages, productImageAudit } from './ProductPhoto';
 
 import {
   FittedAccessories,
-  hasOperatingPreview,
+  hasFittedPreview,
   hasAnimatedPreview,
 } from './FittedAccessories';
 
@@ -190,18 +191,10 @@ export function Car({
     setMode('vehicle');
   }, [view]);
 
+  // Selection keeps the vehicle canvas; photos are opened explicitly.
   useEffect(() => {
-    if (focusedProduct) {
-      const p = byId[focusedProduct];
-      setMode(
-        mixed
-          ? 'photo'
-          : p && (hasOperatingPreview(p) || !productImages[p.id])
-            ? 'vehicle'
-            : 'photo',
-      );
-    }
-  }, [focusedProduct, focusRequest, mixed]);
+    setMode('vehicle');
+  }, [focusedProduct, focusRequest]);
 
   const camera: [number, number, number] =
     mode !== 'vehicle'
@@ -568,7 +561,7 @@ export function Car({
 
             {focused &&
               visible.some((p) => p.id === focused.id) &&
-              !hasOperatingPreview(focused) &&
+              !hasFittedPreview(focused, scene) &&
               (() => {
                 const l = productLocation(focused, scene);
                 return (
@@ -645,7 +638,7 @@ export function Car({
       <div className="scene-caption">
         <span>
           {mode === 'vehicle'
-            ? 'Vehicle map · actual product pixels with illustrative motion'
+            ? 'Vehicle preview · fitted product photos; placement is illustrative'
             : mode === 'compare'
               ? 'Actual product designs · comparison does not change selections'
               : actual
@@ -680,7 +673,11 @@ export function Car({
                   Rotate left
                 </button>
 
-                <span>{inside?'Front seats · Doors · Rear seats · Roof · Storage':'Front · Side · Rear'}</span>
+                <span>
+                  {inside
+                    ? 'Front seats · Doors · Rear seats · Roof · Storage'
+                    : 'Front · Side · Rear'}
+                </span>
 
                 <button
                   aria-label="Rotate camera right"
@@ -822,6 +819,18 @@ export function Car({
           </div>
         )}
 
+      {visible.some((p) => !hasFittedPreview(p, scene)) && (
+        <div className="fitting-location-summary" role="status">
+          <strong>Selected, but not rendered</strong>
+          {visible
+            .filter((p) => !hasFittedPreview(p, scene))
+            .map((p) => (
+              <p key={p.id} data-unrendered-product={p.id}>
+                {p.name}: {fittingIssue(p.id)}
+              </p>
+            ))}
+        </div>
+      )}
       <div className="selection-dock" data-testid="selected-vehicle-products">
         <div className="selection-dock-heading">
           <strong>
@@ -860,9 +869,9 @@ export function Car({
                 {p.name}
 
                 <small>
-                  {productImages[p.id]
-                    ? 'Actual product photo'
-                    : 'Exact photo unavailable'}
+                  {hasFittedPreview(p, scene)
+                    ? 'Shown on vehicle'
+                    : 'Preview unavailable'}
                 </small>
               </button>
 

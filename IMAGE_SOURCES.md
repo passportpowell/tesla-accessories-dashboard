@@ -248,3 +248,11 @@ Photos are cached as WebP for local/offline use. Their source, identity and audi
 | Paint-correction/touch-up pen | Supplied link is a Juniper touch-up paint range. Paint code and exact pen formulation are unselected; no actual colour-specific item can be depicted. |
 
 Full source evidence is retained outside the checkout in E:/Otis Projects/Tesla/image-research-v4 and image-research-v5. Superseded image files remain on disk but are absent from the application manifest.
+
+## 7 September 2026 — vehicle canvas sources
+
+- HALOBLK HALODISC 2 RTP Black: official product JSON now identifies an original Model Y variant image. The wheel face is composited independently onto each selected axle: https://www.haloblk.com/products/halodisc-2-wheel-covers-for-tesla-rtp-black
+- Tesery's previously broad spoiler collection entry now explicitly displays the Performance Style dry-carbon design for original Model Y. The shown identity is visible in the sidebar: https://www.tesery.com/products/model-3-model-y-performance-spoiler
+- Spigen TO229J: actual image added for identification, with a prominent Juniper-only mismatch; no false fitted overlay: https://www.spigen.com/products/tesla-series-frunk-divider-to229j
+
+All projection masks retain the source product's pixels; shape and perspective are illustrative. Original supplier images are retained for explicit photo viewing. Missing masks are labelled as unavailable rather than borrowing another product's appearance.

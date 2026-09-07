@@ -1630,5 +1630,47 @@
     "followupVersion": 5,
     "note": "The original supplied links for the Qi2 and active-cooling entries identify the same hardware. A distinct installed gallery photograph is used here; these are not different physical designs.",
     "checkedAt": "2026-09-07"
+  },
+  "spoilers--1": {
+    "src": "/product-images/v6/spoilers--1.jpg",
+    "width": 1000,
+    "height": 1300,
+    "sourceUrl": "https://www.tesery.com/products/model-3-model-y-performance-spoiler",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/tesery-dry-carbon-fiber-spoiler-performance-style-for-tesla-model-3-highland-model-y-537369.jpg?v=1751958439",
+    "sourceTitle": "TESERY Performance Style dry-carbon spoiler — original Model Y",
+    "productIdentity": "TESERY Performance Style dry-carbon spoiler — original Model Y",
+    "match": "exact-product",
+    "auditVersion": 4,
+    "note": "The previous collection-level entry is now explicitly resolved to the supplier Performance Style design for Model Y 2020–2025.02.",
+    "checkedAt": "2026-09-07",
+    "pixelHash": "75bfee3b505c28d844a788458fe65ff958e927805c487e2b49e01439b6f2ac63"
+  },
+  "wheel-covers--2": {
+    "src": "/product-images/v6/wheel-covers--2.jpg",
+    "width": 1000,
+    "height": 1000,
+    "sourceUrl": "https://www.haloblk.com/products/halodisc-2-wheel-covers-for-tesla-rtp-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0607/9437/2318/files/SKU-ModelY-RTP-BL.jpg?v=1774256899",
+    "sourceTitle": "HALOBLK HALODISC 2 RTP Black — original Model Y",
+    "productIdentity": "HALOBLK HALODISC 2 RTP Black — original Model Y",
+    "match": "exact-product",
+    "auditVersion": 4,
+    "note": "Official original Model Y variant image; distinct solid-disc design.",
+    "checkedAt": "2026-09-07",
+    "pixelHash": "e5d83ad1a3446b53791ec16e0a75df71f509938dfe212289377efe02a5dd039a"
+  },
+  "frunk-storage--1": {
+    "src": "/product-images/v6/frunk-storage--1.jpg",
+    "width": 1200,
+    "height": 1200,
+    "sourceUrl": "https://www.spigen.com/products/tesla-series-frunk-divider-to229j",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0808/0067/files/detail_to229j_tesla_frunk_divider_01.jpg?v=1769121582",
+    "sourceTitle": "Spigen TO229J frunk divider — Juniper only",
+    "productIdentity": "Spigen TO229J frunk divider — Juniper only",
+    "match": "exact-product",
+    "auditVersion": 4,
+    "note": "Official product is Juniper 2025+, not compatible with the pre-Juniper vehicle. Not rendered as a fitted accessory.",
+    "checkedAt": "2026-09-07",
+    "pixelHash": "2d33763d5534027fdc21df5fdbb9e8e675686984d86ec8309c4a3f3fe418ea20"
   }
 }
