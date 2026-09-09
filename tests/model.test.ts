@@ -40,8 +40,8 @@ describe('canonical evidence integrity', () => {
     );
     expect(suppliedInventory.map((p) => p.name)).toEqual(names);
     expect(products.map(p=>p.id)).toEqual(suppliedInventory.map(p=>p.id));
-    expect(products).toHaveLength(229);
-    expect(new Set(products.map((p) => p.id)).size).toBe(229);
+    expect(products).toHaveLength(230);
+    expect(new Set(products.map((p) => p.id)).size).toBe(230);
   });
   it('preserves all 20 explicit excluded entries and their URLs', () => {
     const source = fs.readFileSync('canonical-brief.txt', 'utf8');
@@ -94,6 +94,15 @@ describe('vehicle and decision rules', () => {
     expect(s.profile.factoryRear).toBe(false);
     expect(s.profile.aftermarketRear).toBe(false);
   });
+  it('shows the supplied Highland/Juniper dashboard display but blocks it for the target car', () => {
+    const display = named('Tesla Dashboard Display');
+    expect(display.description).toContain('Android Auto');
+    expect(display.description).toContain('tyre PSI');
+    expect(display.description).toContain('rainbow road');
+    expect(assessment(display, initialState().profile).state).toBe(
+      'Incompatible/excluded',
+    );
+  });
   it('enforces AMD, wheel and rear-screen requirements dynamically', () => {
     const v = initialState().profile;
     expect(assessment(named('Circular BSM indicators'), v).state).toBe(
@@ -138,7 +147,7 @@ describe('vehicle and decision rules', () => {
     const s = moveRank(initialState(), p.id, -1);
     expect(ranked(p.category, s)[0].id).toBe(p.id);
     expect(ranked(p.category, initialState())[0].id).toBe(products[0].id);
-    expect(ranked(p.category, s)).toHaveLength(6);
+    expect(ranked(p.category, s)).toHaveLength(7);
   });
   it('maintains exactly one personal winner and preserves rejected alternatives', () => {
     let s = selectWinner(initialState(), products[0].id);
@@ -147,7 +156,7 @@ describe('vehicle and decision rules', () => {
     expect(statusOf(products[0], s)).toBe('Considering');
     s = setStatus(s, products[0].id, 'Rejected');
     expect(statusOf(products[0], s)).toBe('Rejected');
-    expect(products).toHaveLength(229);
+    expect(products).toHaveLength(230);
   });
   it('lenses score temporarily without overwriting personal ranking', () => {
     const s = selectWinner(initialState(), products[1].id);
