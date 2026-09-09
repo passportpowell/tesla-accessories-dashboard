@@ -453,6 +453,11 @@ export function assessment(
   p: Product,
   v: Profile,
 ): { state: string; note: string } {
+  if (p.requiredVehicleAttributes.includes('Highland/Juniper'))
+    return {
+      state: 'Incompatible/excluded',
+      note: 'Stated fitment is Model 3 Highland and Model Y Juniper, not this garage’s target pre-Juniper Model Y.',
+    };
   if (p.name.startsWith('Taranasa'))
     return {
       state: 'Incompatible/excluded',

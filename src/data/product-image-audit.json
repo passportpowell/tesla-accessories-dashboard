@@ -1,4 +1,14 @@
 {
+  "driver-display-instrument-cluster--7": {
+    "id": "driver-display-instrument-cluster--7",
+    "status": "unresolved",
+    "sourceUrl": null,
+    "imageUrl": null,
+    "productIdentity": "Tesla Dashboard Display for Model 3 Highland / Model Y Juniper",
+    "note": "No product link or exact product photograph was supplied. The catalogue must show its unavailable-image placeholder rather than reuse or invent an image.",
+    "reasonCode": "source-not-supplied",
+    "checkedAt": "2026-09-09"
+  },
   "driver-display-instrument-cluster--1": {
     "id": "driver-display-instrument-cluster--1",
     "status": "verified",

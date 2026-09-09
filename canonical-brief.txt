@@ -895,6 +895,14 @@ Link: not supplied
 Description: standalone display supporting wireless CarPlay, Android Auto and vehicle information.
 Compatibility: needs pre-Juniper confirmation.
 
+7. Tesla Dashboard Display
+Price: unknown
+Link: not supplied
+Area of car: dashboard / steering-column area
+Compatibility: Model 3 Highland and Model Y Juniper; incompatible with the target pre-Juniper Model Y.
+Description: supports Android Auto (video 2:17-2:25), multiple user-interface styles (video 0:45-1:40), vehicle metrics including tyre PSI and regenerative-braking/acceleration data, and Autopilot visualisations including "rainbow road" (video 2:55-3:03).
+Source: user-supplied item notes on 2026-09-09; product brand, price and link were not supplied.
+
 ----------------------------------------------------------------------
 AREA: PHYSICAL CONTROLS / S3XY ECOSYSTEM
 ----------------------------------------------------------------------

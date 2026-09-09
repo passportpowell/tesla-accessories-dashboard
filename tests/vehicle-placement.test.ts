@@ -60,8 +60,8 @@ describe('physical placement and complete imagery', () => {
         .flatMap((v) => productsForView(products, v))
         .map((p) => p.id),
     );
-    expect(ids.size).toBe(229);
-    expect(Object.keys(audit)).toHaveLength(229);
+    expect(ids.size).toBe(230);
+    expect(Object.keys(audit)).toHaveLength(230);
     const hashes = Object.values(photos).map((p) => p.pixelHash);
     expect(new Set(hashes).size).toBe(hashes.length);
     for (const [id, record] of Object.entries(photos)) {
