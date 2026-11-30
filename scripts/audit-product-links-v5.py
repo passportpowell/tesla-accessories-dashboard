@@ -2,7 +2,8 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8",errors="replace")
 import json,requests,pathlib,re,time
 from urllib.parse import urlparse
-root=pathlib.Path('E:/Otis Projects/Tesla/image-research-v5');root.mkdir(exist_ok=True)
+root = pathlib.Path(__file__).resolve().parents[2] / 'image-research-v5'
+root.mkdir(exist_ok=True)
 p=json.load(open('src/data/accessories.json',encoding='utf8'));a=json.load(open('src/data/product-image-audit.json',encoding='utf8'));out=json.loads((root/'second-pass-sources.json').read_text()) if (root/'second-pass-sources.json').exists() else {}
 s=requests.Session();s.headers['User-Agent']='Mozilla/5.0'
 for q in p:

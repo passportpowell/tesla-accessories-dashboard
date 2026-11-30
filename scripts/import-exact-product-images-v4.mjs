@@ -1,9 +1,19 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-const root = 'E:/Otis Projects/Tesla/image-research-v4';
+const root = '../image-research-v4';
+const fixPath = (p) =>
+  p ? p.replace(/^[A-Za-z]:[\\/]Otis Projects[\\/]Tesla[\\/]/i, '../') : p;
 const records = ['cabin', 'exterior', 'storage'].flatMap((s) =>
-  JSON.parse(fs.readFileSync(`${root}/${s}-audit-results.json`, 'utf8')),
+  JSON.parse(fs.readFileSync(`${root}/${s}-audit-results.json`, 'utf8')).map(
+    (r) => ({
+      ...r,
+      localFile: fixPath(r.localFile),
+      installationImage: r.installationImage
+        ? { ...r.installationImage, localFile: fixPath(r.installationImage.localFile) }
+        : undefined,
+    }),
+  ),
 );
 if (records.length !== 229 || new Set(records.map((r) => r.id)).size !== 229)
   throw Error('Incomplete audit');

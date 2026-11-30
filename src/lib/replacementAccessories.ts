@@ -1,8 +1,8 @@
+import { replacementGeometryProducts } from './geometryProductIds';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type {VehicleStudio} from './vehicle3d';
 
-export const replacementGeometryProducts=new Set(['frunk-storage--1','interior-exterior-cosmetic-trim--9','hidden-cabin-storage--4','door-warning-lights--1','infotainment-carplay-data--9']);
 const black=()=>new T.MeshStandardMaterial({color:'#151a1d',roughness:.76});
 function box(w:number,h:number,d:number,m:T.Material,r=.004){return new T.Mesh(new RoundedBoxGeometry(w,h,d,4,r),m);}
 function at(g:T.Object3D,o:T.Object3D,x:number,y:number,z:number){o.position.set(x,y,z);g.add(o);return o;}
@@ -75,3 +75,5 @@ export function replacementAccessory(studio:VehicleStudio,id:string):{object:T.O
     return{object:g,animate:t=>{const pulse=.5+.5*Math.sin(t*7);m.emissiveIntensity=.5+3*pulse;studio.host.dataset.doorLightPhase=pulse.toFixed(3);for(const f of followers){f.hinge.updateWorldMatrix(true,false);f.object.matrix.copy(f.hinge.matrixWorld).multiply(f.inverse);f.object.visible=Math.abs(f.hinge.rotation.y)>.1;}}};
   }
 }
+
+export { replacementGeometryProducts };

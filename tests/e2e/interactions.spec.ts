@@ -35,7 +35,7 @@ test('reordering, duplicate limits, dependencies, dragging and installation chec
       .selectOption('Day 1 essentials');
     await page.getByRole('button', { name: 'Close dialogue' }).click();
   }
-  await page.getByRole('button', { name: 'My build', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'My build', exact: true }).click();
   await expect(page.locator('.plan-card')).toHaveCount(1);
   await expect(page.locator('.plan-card')).toContainText('S3XY Dash standalone');
   await expect(page.locator('.plan-card').first()).toContainText(
@@ -77,7 +77,7 @@ test('four-product comparison limit, keyboard map, and excluded variants stay bl
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Catalogue', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Catalogue', exact: true }).click();
   await page
     .getByLabel('Filter category')
     .selectOption('DRIVER DISPLAY / INSTRUMENT CLUSTER');
@@ -93,17 +93,17 @@ test('four-product comparison limit, keyboard map, and excluded variants stay bl
     .getByRole('button', { name: 'Vehicle profile', exact: true })
     .click();
   await page.getByLabel('Infotainment processor').selectOption('Intel');
-  await page.getByRole('button', { name: 'Catalogue', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Catalogue', exact: true }).click();
   await page.getByLabel('Search catalogue').fill('Circular BSM');
   await expect(
     page.getByRole('button', { name: 'Choose winner', exact: true }),
   ).toBeDisabled();
   await page.getByRole('button', { name: 'Car map', exact: true }).click();
-  const hotspot = page.getByRole('button', {
-    name: 'Explore Roof rack',
+  const preset = page.locator('.view-switch').getByRole('button', {
+    name: 'Roof rack',
     exact: true,
   });
-  await hotspot.focus();
+  await preset.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.focus-panel h2')).toHaveText('Roof rack');
 });
@@ -127,7 +127,9 @@ test('import rejects unsafe data and studio strips SVG network content', async (
   await page
     .getByRole('button', { name: 'Puddle studio', exact: true })
     .click();
-  await page.locator('input[type=file]').setInputFiles({
+  const artworkChooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Upload PNG, JPG or SVG' }).click();
+  await (await artworkChooser).setFiles({
     name: 'unsafe.svg',
     mimeType: 'image/svg+xml',
     buffer: Buffer.from(

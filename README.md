@@ -32,7 +32,7 @@
 
 ## 🏛️ Executive Overview
 
-**Vesper Garage** is a purpose-built, high-precision desktop atelier for curating, comparing, and scheduling modifications on a UK Right-Hand Drive Tesla Model Y. Built with React 19, strict TypeScript, and Vite, it structures **229 verified accessory candidates across 56 distinct decision groups**, eliminating fitment ambiguity and buyer regret.
+**Vesper Garage** is a purpose-built, high-precision desktop atelier for curating, comparing, and scheduling modifications on a UK Right-Hand Drive Tesla Model Y. Built with React 19, strict TypeScript, and Vite, it structures **230 accessory candidates across 56 decision groups**, plus **20 original exclusions**, and keeps every unresolved price or fitment question visible until it is checked.
 
 ### Why Vesper Garage?
 Standard aftermarket catalogs present endless unverified parts with generic photos and universal claims that often fail on UK right-hand-drive vehicles. Vesper Garage was engineered to solve this through:
@@ -46,12 +46,12 @@ Standard aftermarket catalogs present endless unverified parts with generic phot
 
 | Atelier Module | Description | Technical Details |
 |---|---|---|
-| **🗺️ Interactive Car Map** | Hotspot-driven vehicle zones (Frunk, Cabin, Center Console, Boot, Underbody, Lighting). | SVG vector projection, multi-angle camera perspectives (Exterior, Cabin, Trunk). |
+| **🗺️ Interactive Car Map** | Opens in the 360° Interactive Studio, with camera presets for areas such as the frunk, cabin and boot. | Selected accessories appear on the 3D vehicle where a fitted preview is available. |
 | **⚖️ Head-to-Head Arena** | Direct side-by-side comparison of up to 4 shortlisted alternatives per category. | Parametric spec comparison: Price (GBP/USD/EUR), OEM match, tool complexity, reversibility. |
 | **🛠️ My Build & Phasing** | Visual drag-and-drop roadmap dividing modifications into Phase 1 (Immediate), Phase 2 (Touring), Phase 3 (Cosmetic). | Backed by `dnd-kit` with full keyboard accessible reordering and dependency alerts. |
 | **📅 Install Weekend** | Work order planner grouping tasks by required tools (pry tools, Torx, 12V disconnect) and estimated installation hours. | Risk and irreversibility scoring; step-by-step procedural checklists. |
 | **💡 Puddle Studio** | Integrated canvas projection simulator for custom puddle light lenses. | Real-time ground projection simulation with SVG cleanup and PNG export. |
-| **💾 Sovereign Backup** | Complete cryptographic export and import of user decisions, notes, and rankings. | Sanitized JSON export with formula-injection mitigation for CSV tables. |
+| **💾 Portable Backup** | Plain JSON export and import of decisions, notes and rankings. Older backups are reconciled with the current catalogue on import. | Not encrypted or signed. CSV exports guard against spreadsheet formula injection. |
 
 ---
 
@@ -90,7 +90,7 @@ The custom **Puddle Studio** allows vehicle owners to design, test, and preview 
 flowchart TD
     subgraph UI ["React 19 User Interface (Vite)"]
         CarMap["Interactive Car Map (Zones)"]
-        Catalog["56 Decision Groups (229 Parts)"]
+        Catalog["56 Decision Groups (230 Parts)"]
         Builder["My Build Roadmap (dnd-kit)"]
         Studio["Puddle Light Studio (Canvas)"]
     end
@@ -166,13 +166,23 @@ npm ci
 npm run dev
 
 # 3. Execute quality assurance tests
-npm run lint          # Strict ESLint & TypeScript validation
+npm run lint          # Oxlint & strict TypeScript validation
 npm run test          # Vitest unit & component test suite
 npm run test:e2e      # Playwright end-to-end browser verification
 
 # 4. Build production bundle
 npm run build
 ```
+
+> Run builds and tests from a local drive. Over a Windows network share, Vite and Vitest can fail to resolve packages or stall.
+
+### Moving your garage between addresses
+Each address (a localhost port, a Tailscale address or the Vercel site) has its own browser storage. To move your decisions, go to **Settings & backup → Export all data to JSON** on the old address, then use **Import JSON backup** on the new one. Older backups are reconciled with the current catalogue, and anything that changed is listed before you confirm.
+
+If a saved garage cannot be read, automatic saving pauses and the original data is kept. A banner lets you download it, and you can then restore a backup or start fresh.
+
+### Release gate
+`.github/workflows/ci.yml` runs lint, unit tests, the production build and the product-image check on every push and pull request. The footer shows the commit each build came from.
 
 ---
 

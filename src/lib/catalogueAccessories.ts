@@ -1,19 +1,19 @@
+import { catalogueGeometryProducts } from './geometryProductIds';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type {VehicleStudio} from './vehicle3d';
 
-export const catalogueGeometryProducts=new Set(['under-screen-storage--3','hidden-cabin-storage--3','hidden-cabin-storage--5','hidden-cabin-storage--7','hidden-cabin-storage--9','trunk-organisation--2','trunk-sill-rear-bumper-protection--2','main-screen-protection--4']);
 const plastic=()=>new T.MeshStandardMaterial({color:'#171b1f',roughness:.74});
 function box(g:T.Object3D,w:number,h:number,d:number,x:number,y:number,z:number,m:T.Material,r=.003){const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,4,r));o.material=m;o.position.set(x,y,z);g.add(o);return o;}
 function tray(w:number,d:number,h:number,m:T.Material){const g=new T.Group();box(g,w,.004,d,0,0,0,m);for(const x of [-w/2,w/2])box(g,.004,h,d,x,h/2,0,m);for(const z of [-d/2,d/2])box(g,w,h,.004,0,h/2,z,m);return g;}
 function follows(part:T.Object3D,parent:T.Object3D,offset:T.Matrix4){part.matrixAutoUpdate=false;return()=>{parent.updateWorldMatrix(true,false);part.matrix.copy(parent.matrixWorld).multiply(offset);};}
 
-export function catalogueAccessory(studio:VehicleStudio,id:string):{object:T.Object3D;animate?: (seconds:number)=>void}|undefined{
+export function catalogueAccessory(studio:VehicleStudio,id:string,colour?:string):{object:T.Object3D;animate?: (seconds:number)=>void}|undefined{
   if(!catalogueGeometryProducts.has(id))return;
   const g=new T.Group(),m=plastic();
   if(id==='hidden-cabin-storage--7'){
     const armrest=studio.vehicle.getObjectByName('stock-armrest');if(!armrest)return;
-    const cap=box(g,.273,.092,.35,0,0,0,new T.MeshStandardMaterial({color:'#303338',roughness:.86}),.044);
+    const cap=box(g,.273,.092,.35,0,0,0,new T.MeshStandardMaterial({color:colour ?? '#303338',roughness:.86}),.044);
     return{object:g,animate:follows(cap,armrest,new T.Matrix4().makeTranslation(0,.008,0))};
   }
   if(id==='hidden-cabin-storage--3'){
@@ -33,7 +33,9 @@ export function catalogueAccessory(studio:VehicleStudio,id:string):{object:T.Obj
   }
   if(id==='hidden-cabin-storage--9'){
     // Rear screen-bracket case, not an overhead visor case.
-    box(g,.205,.044,.058,0,1.0,.568,m,.021);box(g,.17,.002,.002,0,.985,.537,m,.0005);
+    const shell = colour ? m.clone() : m;
+    if (colour) shell.color.set(colour);
+    box(g,.205,.044,.058,0,1.0,.568,shell,.021);box(g,.17,.002,.002,0,.985,.537,m,.0005);
     box(g,.05,.05,.028,0,.965,.57,m,.009);
   }
   if(id==='main-screen-protection--4'){
@@ -42,7 +44,7 @@ export function catalogueAccessory(studio:VehicleStudio,id:string):{object:T.Obj
     return{object:g,animate:follows(film,lcd,new T.Matrix4().makeTranslation(0,0,-.001))};
   }
   if(id==='trunk-sill-rear-bumper-protection--2'){
-    const metal=new T.MeshStandardMaterial({color:'#242a30',metalness:.75,roughness:.31});
+    const metal=new T.MeshStandardMaterial({color:colour ?? '#242a30',metalness:.75,roughness:.31});
     for(const side of [-1,1]){
       box(g,.51,.008,.087,side*.275,.551,-2.211,metal,.01);
       for(let i=0;i<20;i++)box(g,.006,.003,.060,side*(.038+i*.024),.556,-2.211,metal,.001);
@@ -70,3 +72,5 @@ export function catalogueAccessory(studio:VehicleStudio,id:string):{object:T.Obj
   }
   return g.children.length?{object:g}:undefined;
 }
+
+export { catalogueGeometryProducts };

@@ -1,5 +1,7 @@
 import { useState, useId } from 'react';
 import { useGarage } from '../lib/store';
+import { selectedFinish } from '../lib/accessoryFinishes';
+import type { State } from '../lib/model';
 import { ImageOff, ExternalLink, ZoomIn, ZoomOut } from 'lucide-react';
 import { Modal } from './UI';
 import imageData from '../data/product-images.json';
@@ -18,6 +20,7 @@ export type ProductImageRecord = {
       sourceUrl: string;
       imageUrl: string;
       label: string;
+      checkedAt?: string;
     }
   >;
   defaultVariant?: string;
@@ -48,6 +51,20 @@ export const productImages = Object.fromEntries(
     ([, p]) => p.match === 'exact-product' && p.auditVersion === 4,
   ),
 ) as Record<string, ProductImageRecord>;
+export function productPhotoForFinish(productId: string, state: State) {
+  const base = productImages[productId];
+  if (!base) return undefined;
+  const finish = selectedFinish(productId, state);
+  const variant = base.variants?.[
+    finish?.id ?? state.decisions[productId]?.previewVariant ?? base.defaultVariant ?? ''
+  ];
+  return variant ? {
+    ...base,
+    ...variant,
+    productIdentity: variant.label,
+    installationImage: undefined,
+  } : base;
+}
 export function ProductPhoto({
   product,
   variant = 'card',
@@ -63,19 +80,7 @@ export function ProductPhoto({
 }) {
   const { state } = useGarage();
   const clipId = useId();
-  const base = productImages[product.id];
-  const selectedVariant =
-    base?.variants?.[
-      state.decisions[product.id]?.previewVariant || base.defaultVariant || ''
-    ];
-  const record = selectedVariant
-    ? {
-        ...base,
-        ...selectedVariant,
-        productIdentity: `${base.productIdentity?.split('—')[0]}— ${selectedVariant.label}`,
-        installationImage: undefined,
-      }
-    : base;
+  const record = productPhotoForFinish(product.id, state);
   const crop = scene && installation ? record?.sceneCrops?.[scene] : undefined;
   const photo =
     record && installation && record.installationImage
@@ -107,8 +112,8 @@ export function ProductPhoto({
     ) : available ? (
       <img
         src={photo.src}
-        alt={`${product.name} — ${photo.match === 'product-family' ? 'product-family reference' : 'supplier product photograph'}`}
-        loading={variant === 'detail' || variant === 'thumb' ? 'eager' : 'lazy'}
+        alt={`${photo.productIdentity || product.name} — ${photo.match === 'product-family' ? 'product-family reference' : 'supplier product photograph'}`}
+        loading={variant === 'detail' ? 'eager' : 'lazy'}
         decoding="async"
         width={photo.width}
         height={photo.height}

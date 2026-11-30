@@ -1,41 +1,16 @@
 import { test, expect } from '@playwright/test';
-test('empty vehicle photos, zoom and keyboard hotspots', async ({ page }) => {
-  await page.goto('/#Car%20map');
-  const stage = page.getByTestId('vehicle-stage');
-  await expect
-    .poll(() =>
-      stage
-        .locator('img')
-        .first()
-        .evaluate((e: HTMLImageElement) => e.naturalWidth),
-    )
-    .toBeGreaterThan(0);
-  await page
-    .getByRole('button', { name: 'Explore Roof rack', exact: true })
-    .focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('.focus-panel h2')).toHaveText('Roof rack');
-  await page.getByRole('slider', { name: 'Vehicle zoom' }).fill('1.5');
-  await expect(stage.locator('.vehicle-scene')).toHaveAttribute(
-    'style',
-    /scale\(2\.325/,
-  );
-  await page.screenshot({ path: '.logs/vehicle-exterior.png' });
-  await page
-    .getByRole('button', { name: 'Cabin/interior', exact: true })
-    .click();
-  await expect(stage.locator('img').first()).toHaveAttribute(
-    'src',
-    '/vehicle/interior-base.webp',
-  );
-  await expect(page.locator('.focus-panel h2')).toHaveText('Cabin');
-  await page.screenshot({ path: '.logs/vehicle-interior.png' });
+test('mobile studio canvas and keyboard-accessible camera presets', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
+  await page.goto('/#Car%20map');
+  const studio = page.getByTestId('vehicle-3d');
+  await expect(studio.locator('canvas')).toBeVisible();
+  const preset = page.locator('.view-switch').getByRole('button', { name: 'Roof rack', exact: true });
+  await preset.focus();
+  await page.keyboard.press('Enter');
+  await expect(studio).toHaveAttribute('data-view', 'Roof rack');
+  await expect(page.locator('.focus-panel h2')).toHaveText('Roof rack');
+  await expect(page.getByRole('button', { name: 'Full vehicle', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 test('image lightbox zoom, Escape and nested detail image', async ({
   page,

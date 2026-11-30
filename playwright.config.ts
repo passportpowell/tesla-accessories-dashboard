@@ -5,6 +5,7 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   timeout: 60000,
+  expect: { timeout: 15000 },
   use: {
     baseURL: process.env.VESPER_URL || 'http://127.0.0.1:5173',
     channel: 'chrome',

@@ -13,7 +13,7 @@ test('supplier photos load locally, open details and survive offline navigation'
       remoteImages.push(r.url());
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Catalogue', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Catalogue', exact: true }).click();
   await page.getByLabel('Search catalogue').fill('Carlinkit');
   const card = page.getByTestId('product-card').first();
   const photo = card.locator('img');

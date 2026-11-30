@@ -1,6 +1,7 @@
-import { useRef, useEffect, type ReactNode } from 'react';
+import { useRef, useLayoutEffect, useId, type ReactNode } from 'react';
 import { X, ExternalLink, Copy } from 'lucide-react';
 import { useGarage } from '../lib/store';
+import { selectedFinish } from '../lib/accessoryFinishes';
 import { safeUrl, type Product } from '../lib/model';
 export function Modal({
   title,
@@ -14,15 +15,23 @@ export function Modal({
   wide?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  const titleId = useId();
+  useLayoutEffect(() => {
     const d = ref.current;
+    const opener = document.activeElement;
     d?.showModal();
-    return () => d?.close();
+    return () => {
+      d?.close();
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
+    };
   }, []);
   return (
     <dialog
       className={wide ? 'modal wide' : 'modal'}
       ref={ref}
+      aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -30,7 +39,7 @@ export function Modal({
       }}
     >
       <div className="modal-heading">
-        <h2>{title}</h2>
+        <h2 id={titleId}>{title}</h2>
         <button aria-label="Close dialogue" onClick={onClose}>
           <X size={20} />
         </button>
@@ -66,10 +75,12 @@ export function CopyButton({
   );
 }
 export function ProductLink({ p }: { p: Product }) {
-  return p.productUrl && safeUrl(p.productUrl) ? (
+  const { state } = useGarage();
+  const url = selectedFinish(p.id, state)?.url || p.productUrl;
+  return url && safeUrl(url) ? (
     <a
       className="external"
-      href={p.productUrl}
+      href={url}
       target="_blank"
       rel="noopener noreferrer"
     >

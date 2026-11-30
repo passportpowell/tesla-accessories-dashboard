@@ -1,0 +1,615 @@
+{
+  "wheel-covers--2": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "RTP black",
+            "colour": "#252829",
+            "url": "https://www.haloblk.com/products/halodisc-2-wheel-covers-for-tesla-rtp-black"
+          },
+          {
+            "id": "white",
+            "label": "RTP white",
+            "colour": "#e7e8e1",
+            "url": "https://www.haloblk.com/products/halodisc-2-wheel-covers-for-tesla-rtp-white",
+            "photo": true
+          }
+        ],
+        "note": "Choose the original Model Y and match your factory wheel design with HALOBLK before ordering."
+      },
+      {
+        "id": "centre-cap",
+        "label": "Centre cap",
+        "note": "Extra caps are sold separately. Their cost is outside the build estimate.",
+        "options": [
+          {
+            "id": "included",
+            "label": "Included cap",
+            "url": ""
+          },
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#252829",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "colour": "#e7e8e1",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          },
+          {
+            "id": "metallic-red",
+            "label": "Metallic red",
+            "colour": "#ac2b37",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          },
+          {
+            "id": "metallic-blue",
+            "label": "Metallic blue",
+            "colour": "#385d9c",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          },
+          {
+            "id": "metallic-grey",
+            "label": "Metallic grey",
+            "colour": "#70777d",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          },
+          {
+            "id": "metallic-green",
+            "label": "Metallic green",
+            "colour": "#377557",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          },
+          {
+            "id": "metallic-orange",
+            "label": "Metallic orange",
+            "colour": "#c45c2e",
+            "url": "https://www.haloblk.com/collections/halodisc-hubcap"
+          }
+        ]
+      }
+    ]
+  },
+  "full-seat-protection--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Nappa black",
+            "colour": "#252829",
+            "url": "https://www.tesstudio.com/products/tesstudio-luxury-seat-covers-for-tesla-model-3-3-highland-y-y-juniper?variant=51863161078049",
+            "photo": true
+          },
+          {
+            "id": "white",
+            "label": "Nappa white",
+            "colour": "#e7e8e1",
+            "url": "https://www.tesstudio.com/products/tesstudio-luxury-seat-covers-for-tesla-model-3-3-highland-y-y-juniper?variant=51863161110817",
+            "photo": true
+          },
+          {
+            "id": "red",
+            "label": "Nappa red",
+            "colour": "#9a2b36",
+            "url": "https://www.tesstudio.com/products/tesstudio-luxury-seat-covers-for-tesla-model-3-3-highland-y-y-juniper?variant=51863161143585",
+            "photo": true
+          }
+        ],
+        "note": "Confirm seat layout and airbag compatibility before ordering."
+      }
+    ]
+  },
+  "centre-console-organisation--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "grey",
+            "label": "Grey, three compartments",
+            "colour": "#73787a",
+            "url": "https://www.jowua-life.com/en-uk/products/center-console-tray-organizer?variant=43752839741667",
+            "photo": true
+          },
+          {
+            "id": "translucent-white",
+            "label": "Translucent white, three compartments",
+            "colour": "#e7e8e1",
+            "url": "https://www.jowua-life.com/en-uk/products/center-console-tray-organizer?variant=43752839676131",
+            "photo": true
+          },
+          {
+            "id": "grey-two",
+            "label": "Grey, two compartments",
+            "colour": "#73787a",
+            "url": "https://www.jowua-life.com/en-uk/products/center-console-tray-organizer?variant=43752839807203",
+            "photo": true
+          }
+        ],
+        "note": "Confirm the centre-console generation."
+      }
+    ]
+  },
+  "hidden-cabin-storage--7": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#252829",
+            "url": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583608552",
+            "photo": true
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "colour": "#e7e8e1",
+            "url": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583575784",
+            "photo": true
+          },
+          {
+            "id": "grey",
+            "label": "Grey",
+            "colour": "#73787a",
+            "url": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583641320",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  },
+  "hidden-cabin-storage--9": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#252829",
+            "url": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480920808",
+            "photo": true
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "colour": "#e7e8e1",
+            "url": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480363752",
+            "photo": true
+          },
+          {
+            "id": "grey-black",
+            "label": "Grey and black",
+            "colour": "#73787a",
+            "url": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480396520",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  },
+  "trunk-sill-rear-bumper-protection--2": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#252829",
+            "url": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995504360",
+            "photo": true
+          },
+          {
+            "id": "silver",
+            "label": "Silver",
+            "colour": "#aeb6ba",
+            "url": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995537128",
+            "photo": true
+          },
+          {
+            "id": "carbon-fibre",
+            "label": "Carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995471592",
+            "photo": true
+          }
+        ],
+        "note": "Supplier excludes Austin-built cars. Confirm the build plant."
+      }
+    ]
+  },
+  "rim-protectors--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "20-black",
+            "label": "20-inch Original Tesla Black",
+            "colour": "#252829",
+            "url": "https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector?variant=44066533998835",
+            "wheels": "20",
+            "photo": true
+          },
+          {
+            "id": "21-black",
+            "label": "21-inch Original Tesla Black",
+            "colour": "#252829",
+            "url": "https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector?variant=44181772435699",
+            "wheels": "21",
+            "photo": true
+          },
+          {
+            "id": "21-carbon",
+            "label": "21-inch carbon-fibre texture",
+            "colour": "#35393b",
+            "url": "https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector?variant=44181772468467",
+            "wheels": "21",
+            "photo": true
+          }
+        ],
+        "note": "Match the factory wheel design as well as the diameter."
+      }
+    ]
+  },
+  "mirror-caps--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "gloss",
+            "label": "Gloss carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/model-y-3-highland-carbon-fiber-side-mirror-cover?variant=45522475352296"
+          },
+          {
+            "id": "matte",
+            "label": "Matte carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/model-y-3-highland-carbon-fiber-side-mirror-cover?variant=45522475385064"
+          }
+        ]
+      }
+    ]
+  },
+  "interior-exterior-cosmetic-trim--2": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "gloss",
+            "label": "Gloss carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571466984",
+            "photo": true
+          },
+          {
+            "id": "matte",
+            "label": "Matte carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571499752",
+            "photo": true
+          },
+          {
+            "id": "forged",
+            "label": "Forged carbon fibre",
+            "colour": "#73787a",
+            "url": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571532520",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  },
+  "interior-exterior-cosmetic-trim--4": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "matte",
+            "label": "Matte carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/real-carbon-fiber-steering-wheel-protective?variant=46624562184424"
+          },
+          {
+            "id": "gloss",
+            "label": "Gloss carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/real-carbon-fiber-steering-wheel-protective?variant=46624562413800"
+          },
+          {
+            "id": "forged",
+            "label": "Forged carbon fibre",
+            "colour": "#73787a",
+            "url": "https://www.tesery.com/products/real-carbon-fiber-steering-wheel-protective?variant=46624562479336"
+          }
+        ]
+      }
+    ]
+  },
+  "camera-protection-privacy--3": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "matte",
+            "label": "Matte black",
+            "colour": "#252829",
+            "url": "https://www.evbase.com/products/side-camera-cover-for-model-y-y-juniper-3-highland-thunder-style-turn-signal-camera-protective-trim-cover-2-0?variant=47883089379571",
+            "photo": true
+          },
+          {
+            "id": "gloss",
+            "label": "Gloss black",
+            "colour": "#252829",
+            "url": "https://www.evbase.com/products/side-camera-cover-for-model-y-y-juniper-3-highland-thunder-style-turn-signal-camera-protective-trim-cover-2-0?variant=47883089412339",
+            "photo": true
+          }
+        ],
+        "note": "Supplier lists Model Y from June 2023. Confirm exact camera housing."
+      }
+    ]
+  },
+  "neck-pillows--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "grey",
+            "label": "Shadow Grey",
+            "colour": "#73787a",
+            "url": "https://www.jowua-life.com/products/tesla-neck-pillow?variant=46990890074339",
+            "photo": true
+          },
+          {
+            "id": "white",
+            "label": "Lunar White",
+            "colour": "#e7e8e1",
+            "url": "https://www.jowua-life.com/products/tesla-neck-pillow?variant=46990890008803",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  },
+  "neck-pillows--3": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Phantom Black",
+            "colour": "#252829",
+            "url": "https://www.teslaneckpillows.com/product-page/tesla-neck-pillow"
+          },
+          {
+            "id": "white",
+            "label": "Ghost White",
+            "colour": "#e7e8e1",
+            "url": "https://www.teslaneckpillows.com/product-page/tesla-neck-pillow"
+          }
+        ]
+      }
+    ]
+  },
+  "spoilers--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "gloss",
+            "label": "Gloss carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/model-3-model-y-performance-spoiler?variant=47643126202600"
+          },
+          {
+            "id": "matte",
+            "label": "Matte carbon fibre",
+            "colour": "#35393b",
+            "url": "https://www.tesery.com/products/model-3-model-y-performance-spoiler?variant=47643126169832"
+          },
+          {
+            "id": "forged",
+            "label": "Gloss forged carbon fibre",
+            "colour": "#5c6264",
+            "url": "https://www.tesery.com/products/model-3-model-y-performance-spoiler?variant=47643126235368"
+          }
+        ]
+      }
+    ]
+  },
+  "infotainment-carplay-data--5": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "carbon-fibre",
+            "label": "Carbon fibre",
+            "colour": "#272a2c",
+            "url": "https://www.jowua-life.com/products/multi-device-wireless-controller?variant=45399822172387",
+            "photo": true
+          },
+          {
+            "id": "woven-white",
+            "label": "Woven white",
+            "colour": "#e8e6dc",
+            "url": "https://www.jowua-life.com/products/multi-device-wireless-controller?variant=45399832101091",
+            "photo": true
+          },
+          {
+            "id": "wood",
+            "label": "Wood optic",
+            "colour": "#967152",
+            "url": "https://www.jowua-life.com/products/multi-device-wireless-controller?variant=45399822139619",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  },
+  "neck-pillows--2": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#272a2c",
+            "url": "https://www.tesery.com/products/soft-memory-car-neck-for-tesla?variant=40793716523159",
+            "photo": true
+          },
+          {
+            "id": "white",
+            "label": "White",
+            "colour": "#e8e6dc",
+            "url": "https://www.tesery.com/products/soft-memory-car-neck-for-tesla?variant=40793716490391",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  },
+  "hidden-cabin-storage--10": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#272a2c",
+            "url": "https://www.spigen.com/products/sunglass-holder-sh100?variant=43331069706287",
+            "photo": true
+          },
+          {
+            "id": "grey",
+            "label": "Grey",
+            "colour": "#777d81",
+            "url": "https://www.spigen.com/products/sunglass-holder-sh100?variant=43331072098351",
+            "photo": true
+          }
+        ],
+        "note": "Both finishes were listed as out of stock at the supplier check."
+      }
+    ]
+  },
+  "seat-cooling--1": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "black",
+            "label": "Black",
+            "colour": "#272a2c",
+            "url": "https://www.tesstudio.com/products/tesstudio-ultimate-comfort-tesla-front-seat-cooling-seat-cover-with-16-fans-and-massage?variant=51047411482913",
+            "photo": true
+          },
+          {
+            "id": "blue",
+            "label": "Blue",
+            "colour": "#405d78",
+            "url": "https://www.tesstudio.com/products/tesstudio-ultimate-comfort-tesla-front-seat-cooling-seat-cover-with-16-fans-and-massage?variant=51047411417377",
+            "photo": true
+          },
+          {
+            "id": "brown",
+            "label": "Brown",
+            "colour": "#80573e",
+            "url": "https://www.tesstudio.com/products/tesstudio-ultimate-comfort-tesla-front-seat-cooling-seat-cover-with-16-fans-and-massage?variant=51047411548449",
+            "photo": true
+          }
+        ],
+        "note": "Supplier links point to one seat cover. Confirm seat and airbag fit."
+      }
+    ]
+  },
+  "front-radiator-lower-grille-protection--2": {
+    "checkedAt": "2026-11-30",
+    "groups": [
+      {
+        "id": "finish",
+        "label": "Finish",
+        "options": [
+          {
+            "id": "honeycomb",
+            "label": "Honeycomb",
+            "colour": "#272a2c",
+            "url": "https://teslaunch.net/products/tesla-model-y-radiator-protective-mesh-grill-panel-2020-2022?variant=44312564039903",
+            "photo": true
+          },
+          {
+            "id": "diamond-matte",
+            "label": "Diamond, matte black",
+            "colour": "#272a2c",
+            "url": "https://teslaunch.net/products/tesla-model-y-radiator-protective-mesh-grill-panel-2020-2022?variant=46162971787487",
+            "photo": true
+          },
+          {
+            "id": "diamond-gloss",
+            "label": "Diamond, gloss black",
+            "colour": "#272a2c",
+            "url": "https://teslaunch.net/products/tesla-model-y-radiator-protective-mesh-grill-panel-2020-2022?variant=44312564007135",
+            "photo": true
+          }
+        ]
+      }
+    ]
+  }
+}

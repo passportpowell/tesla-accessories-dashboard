@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Download, Save, Upload, Trash2 } from 'lucide-react';
+import { Download, Save, Upload, Trash2, RotateCcw } from 'lucide-react';
 import { useGarage } from '../lib/store';
 import { defaultDesign, type StudioDesign } from '../lib/model';
 import { Field, CopyButton } from '../components/UI';
@@ -10,6 +10,64 @@ const fonts = {
   'Modern sans': 'Arial, sans-serif',
   Monospace: 'Consolas, monospace',
 };
+
+function starterEmblemPng(kind: 'crest' | 'silhouette' | 'compass'): string {
+  const c = document.createElement('canvas');
+  c.width = 240;
+  c.height = 240;
+  const ctx = c.getContext('2d');
+  if (!ctx) return '';
+  ctx.clearRect(0, 0, 240, 240);
+  ctx.strokeStyle = '#f5dfb8';
+  ctx.fillStyle = '#f5dfb8';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(120, 120, 96, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(120, 120, 86, 0, Math.PI * 2);
+  ctx.stroke();
+  if (kind === 'crest') {
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(82, 76);
+    ctx.lineTo(120, 166);
+    ctx.lineTo(158, 76);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(96, 76);
+    ctx.lineTo(120, 134);
+    ctx.lineTo(144, 76);
+    ctx.stroke();
+  } else if (kind === 'silhouette') {
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(52, 134);
+    ctx.bezierCurveTo(72, 92, 114, 86, 152, 98);
+    ctx.bezierCurveTo(176, 106, 190, 118, 192, 134);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(82, 138, 13, 0, Math.PI * 2);
+    ctx.arc(162, 138, 13, 0, Math.PI * 2);
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const r = i % 2 === 0 ? 58 : 18;
+      const px = 120 + Math.cos(a) * r;
+      const py = 120 + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+  return c.toDataURL('image/png');
+}
 export async function localArtwork(file: File): Promise<string> {
   if (file.size > 3000000) throw new Error('Use an image smaller than 3 MB.');
   let source = '';
@@ -321,6 +379,35 @@ export function Studio() {
             >
               <Save size={16} /> Save design
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setD({ ...defaultDesign });
+                notice('Studio reset to default');
+              }}
+            >
+              <RotateCcw size={16} /> Reset studio
+            </button>
+          </div>
+          <div className="lens-etching-preview" aria-label="Optical lens mask preview">
+            <div className="lens-etching-circle">
+              {d.image ? (
+                <img
+                  src={d.image}
+                  alt="Optical wafer emblem"
+                  style={{ width: '74%', height: '74%', objectFit: 'contain' }}
+                />
+              ) : (
+                <span>{(d.text || 'VESPER').slice(0, 8)}</span>
+              )}
+            </div>
+            <div>
+              <strong>Circular lens mask preview</strong>
+              <p className="muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
+                High-contrast mono silhouettes and crisp vectors etch cleanest
+                onto aftermarket projection slides.
+              </p>
+            </div>
           </div>
           <p className="muted">
             A visual simulation, not proof of manufacturability. Actual optics,
@@ -380,6 +467,29 @@ export function Studio() {
           <button onClick={() => file.current?.click()}>
             <Upload size={16} /> Upload PNG, JPG or SVG
           </button>
+          <div className="starter-emblems" aria-label="Built-in vector starter emblems">
+            {(
+              [
+                ['crest', 'Vesper Crest'],
+                ['silhouette', 'Crossover Profile'],
+                ['compass', 'Compass Rose'],
+              ] as const
+            ).map(([kind, label]) => (
+              <button
+                key={kind}
+                type="button"
+                onClick={() => {
+                  const png = starterEmblemPng(kind);
+                  if (png) {
+                    setD((v) => ({ ...v, image: png, text: '' }));
+                    notice(`${label} emblem loaded`);
+                  }
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           {d.image && (
             <button onClick={() => set('image', '')}>Remove artwork</button>
           )}
