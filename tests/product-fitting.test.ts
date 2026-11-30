@@ -45,7 +45,7 @@ it('projects actual source corners to their four vehicle fitting points', () => 
     ),
   ).toThrow();
 });
-it('all 229 catalogue entries have bounded fitting locations in their intended view', () => {
+it('all catalogue entries have bounded fitting locations in their intended view', () => {
   for (const p of products) {
     const l = productLocation(p, sceneForView(fittingView(p)));
     expect(l.label.length).toBeGreaterThan(8);

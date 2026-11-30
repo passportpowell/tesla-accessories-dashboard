@@ -41,6 +41,17 @@ export class VehicleStudio {
   private effectTime=0;
   paused = false;
   private interiorColour = new InteriorColour();
+  private bodyMaterial: THREE.MeshPhysicalMaterial | null = null;
+  bindBodyMaterial(material: THREE.MeshPhysicalMaterial) {
+    this.bodyMaterial = material;
+  }
+  setExteriorColour(hex: string, roughness = 0.24, metalness = 0.35) {
+    if (!this.bodyMaterial) return;
+    this.bodyMaterial.color.set(hex);
+    this.bodyMaterial.roughness = roughness;
+    this.bodyMaterial.metalness = metalness;
+    this.bodyMaterial.needsUpdate = true;
+  }
   setInteriorColour(value:string) {this.interiorColour.set(value);this.host.dataset.interiorColour=this.interiorColour.value;}
   compartments:{doors:boolean|null;subtrunk:boolean;seats:boolean;armrest:boolean}={doors:null,subtrunk:false,seats:false,armrest:false};
   onPick?: (object:THREE.Object3D)=>void;
@@ -130,10 +141,11 @@ export class VehicleStudio {
 
   private resize() {
     const { width, height } = this.host.getBoundingClientRect();
-    this.camera.aspect = width / Math.max(height, 1);
+    if (width < 2 || height < 2) return;
+    this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
-    this.composer.setSize(width,height);
+    this.composer.setSize(width, height);
   }
 
   async load(url: string, rotation: Vec3 = [0, 0, 0], length = 4.75): Promise<ModelPart[]> {

@@ -1,5 +1,6 @@
 import { InstallPrint } from '../components/InstallPrint';
 import { useState } from 'react';
+import { finishGroups } from '../lib/accessoryFinishes';
 import {
   DndContext,
   PointerSensor,
@@ -111,6 +112,8 @@ function PlanCard({
   openProduct: (id: string) => void;
 }) {
   const { state, update } = useGarage();
+  const finishes = finishGroups(p.id, state)
+    .flatMap(({ selected }) => selected && selected.id !== 'included' ? [selected.label] : []);
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({ id: p.id });
   return (
@@ -139,6 +142,7 @@ function PlanCard({
         </button>
       </div>
       <p className="small">{p.priceDisplay.split('\n')[0]}</p>
+      {finishes.length > 0 && <p className="small">{finishes.join(' · ')}</p>}
       {dependencies(p, state).length > 0 && (
         <p className="danger small">Dependency still needed</p>
       )}
@@ -489,6 +493,20 @@ export function Relationships({
   const [id, setId] = useState(products[0].id);
   const p = byId[id];
   const [relation, setRelation] = useState('Competes');
+  const relationCounts = {
+    Competes: p.overlapsWith.filter((rid) => Boolean(byId[rid])).length,
+    Requires: p.dependencies.filter((rid) => Boolean(byId[rid])).length,
+    Replaces: p.replaces.filter((rid) => Boolean(byId[rid])).length,
+    Complements: p.complements.filter((rid) => Boolean(byId[rid])).length,
+  } as const;
+  const ecosystems = [
+    { label: 'S3XY ecosystem', match: (x: Product) => /s3xy/i.test(x.name) || /enhance/i.test(x.brand) },
+    { label: 'T-Launch 5-in-1', match: (x: Product) => /t-launch/i.test(x.name) },
+    { label: 'Carlinkit T2C', match: (x: Product) => /t2c/i.test(x.name) || /carlinkit/i.test(x.brand) },
+    { label: 'Blind-spot monitor', match: (x: Product) => /blind-spot/i.test(x.name) },
+  ]
+    .map((preset) => ({ label: preset.label, item: products.find(preset.match) }))
+    .filter((entry): entry is { label: string; item: Product } => Boolean(entry.item));
   const ids =
     relation === 'Competes'
       ? p.overlapsWith
@@ -497,16 +515,16 @@ export function Relationships({
         : relation === 'Replaces'
           ? p.replaces
           : p.complements;
-  const targets = ids.map((id) => byId[id]).filter(Boolean);
+  const targets = ids.map((rid) => byId[rid]).filter(Boolean);
   return (
     <>
       <ConflictWarnings />
       <div className="decision-controls">
         <Field label="Focus accessory">
           <select value={id} onChange={(e) => setId(e.target.value)}>
-            {products.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
+            {products.map((prod) => (
+              <option key={prod.id} value={prod.id}>
+                {prod.name}
               </option>
             ))}
           </select>
@@ -522,6 +540,35 @@ export function Relationships({
             </button>
           ))}
         </div>
+      </div>
+      {ecosystems.length > 0 && (
+        <div className="relation-presets" aria-label="Quick ecosystem presets">
+          <span className="muted">Quick ecosystems:</span>
+          {ecosystems.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              className={id === preset.item.id ? 'active' : ''}
+              onClick={() => setId(preset.item.id)}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="relation-summary" aria-label="Relationship counts for focused product">
+        {(Object.entries(relationCounts) as Array<[string, number]>).map(
+          ([label, count]) => (
+            <button
+              key={label}
+              type="button"
+              className={`badge ${relation === label ? 'good' : ''}`}
+              onClick={() => setRelation(label)}
+            >
+              {label}: {count}
+            </button>
+          ),
+        )}
       </div>
       <div className="relationship-view">
         <div className="relationship-centre">

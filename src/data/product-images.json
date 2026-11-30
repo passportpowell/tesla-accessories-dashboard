@@ -216,7 +216,37 @@
     "auditVersion": 4,
     "note": "Exact supplier product name and gallery design checked; selected genuine supplier product photo. Colour shown is illustrative only where the supplied record does not select a colour.",
     "checkedAt": "2026-09-06",
-    "pixelHash": "016b728e76c194847ce847e9cca8f3a143a5dbf6abfcc70f9d4f9379a7b0d58d"
+    "pixelHash": "016b728e76c194847ce847e9cca8f3a143a5dbf6abfcc70f9d4f9379a7b0d58d",
+    "variants": {
+      "carbon-fibre": {
+        "src": "/product-images/finishes/infotainment-carplay-data--5--carbon-fibre.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Carbon fibre",
+        "sourceUrl": "https://www.jowua-life.com/products/multi-device-wireless-controller?variant=45399822172387",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-wireless-charging-wireless-controllers-black_2.png?v=1758044408",
+        "checkedAt": "2026-11-30"
+      },
+      "woven-white": {
+        "src": "/product-images/finishes/infotainment-carplay-data--5--woven-white.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Woven white",
+        "sourceUrl": "https://www.jowua-life.com/products/multi-device-wireless-controller?variant=45399832101091",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-wireless-charging-wireless-controllers-white_2.png?v=1768809193",
+        "checkedAt": "2026-11-30"
+      },
+      "wood": {
+        "src": "/product-images/finishes/infotainment-carplay-data--5--wood.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Wood optic",
+        "sourceUrl": "https://www.jowua-life.com/products/multi-device-wireless-controller?variant=45399822139619",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-wireless-charging-wireless-controllers-wood_2.png?v=1768809193",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "carbon-fibre"
   },
   "infotainment-carplay-data--6": {
     "src": "/product-images/v4/infotainment-carplay-data--6.webp",
@@ -417,7 +447,28 @@
     "auditVersion": 4,
     "note": "Exact supplier product name and gallery design checked; selected genuine supplier product photo. Colour shown is illustrative only where the supplied record does not select a colour.",
     "checkedAt": "2026-09-06",
-    "pixelHash": "0205d840f97d5357c140444a92e2ddc9e8488c40aec4e33c9e006be401429b37"
+    "pixelHash": "0205d840f97d5357c140444a92e2ddc9e8488c40aec4e33c9e006be401429b37",
+    "variants": {
+      "grey": {
+        "src": "/product-images/finishes/neck-pillows--1--grey.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Shadow Grey",
+        "sourceUrl": "https://www.jowua-life.com/products/tesla-neck-pillow?variant=46990890074339",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-car-neck-pillow_2f3798b0-1d11-4a14-8b4f-cce768394d45.png?v=1758044297",
+        "checkedAt": "2026-11-30"
+      },
+      "white": {
+        "src": "/product-images/finishes/neck-pillows--1--white.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Lunar White",
+        "sourceUrl": "https://www.jowua-life.com/products/tesla-neck-pillow?variant=46990890008803",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-car-neck-pillow-lunar-white-1_aa3e247f-8e7f-44f9-8a79-76cfa96d5a6a.png?v=1758044297",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "grey"
   },
   "neck-pillows--2": {
     "src": "/product-images/v4/neck-pillows--2.webp",
@@ -431,7 +482,28 @@
     "auditVersion": 4,
     "note": "Exact supplier product name and gallery design checked; selected genuine supplier product photo. Colour shown is illustrative only where the supplied record does not select a colour.",
     "checkedAt": "2026-09-06",
-    "pixelHash": "ef645fabefd01eda7fbe362876ad1c17697c78ccd15b4cbd4aa2ae6db4fe2ed7"
+    "pixelHash": "ef645fabefd01eda7fbe362876ad1c17697c78ccd15b4cbd4aa2ae6db4fe2ed7",
+    "variants": {
+      "black": {
+        "src": "/product-images/finishes/neck-pillows--2--black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Black",
+        "sourceUrl": "https://www.tesery.com/products/soft-memory-car-neck-for-tesla?variant=40793716523159",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/velvet-neck-pillow-for-tesla-model-3-model-y-model-s-model-x-945415.jpg?v=1704511417",
+        "checkedAt": "2026-11-30"
+      },
+      "white": {
+        "src": "/product-images/finishes/neck-pillows--2--white.webp",
+        "width": 760,
+        "height": 760,
+        "label": "White",
+        "sourceUrl": "https://www.tesery.com/products/soft-memory-car-neck-for-tesla?variant=40793716490391",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/velvet-neck-pillow-for-tesla-model-3-model-y-model-s-model-x-976749.jpg?v=1704511417",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "full-seat-protection--3": {
     "src": "/product-images/v4/full-seat-protection--3.webp",
@@ -496,7 +568,37 @@
     "auditVersion": 4,
     "note": "Original supplied JOWUA URL confirms 2021-2024 refreshed console and explicitly excludes Highland/Juniper. Correct original-linked tray shown. The old pre-2021 console tray image was a different product; catalogue pre-refresh vehicle wording should not be confused with pre-2021 console.",
     "checkedAt": "2026-09-06",
-    "pixelHash": "c024acabe5d7e1310194ccd8e32da5a3773d140a7cf9f92173446dab4b120d30"
+    "pixelHash": "c024acabe5d7e1310194ccd8e32da5a3773d140a7cf9f92173446dab4b120d30",
+    "variants": {
+      "grey": {
+        "src": "/product-images/finishes/centre-console-organisation--1--grey.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Grey, three compartments",
+        "sourceUrl": "https://www.jowua-life.com/en-uk/products/center-console-tray-organizer?variant=43752839741667",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua_Centerconsoletrayorganizer_2compartments_grey.png?v=1763536695",
+        "checkedAt": "2026-11-30"
+      },
+      "translucent-white": {
+        "src": "/product-images/finishes/centre-console-organisation--1--translucent-white.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Translucent white, three compartments",
+        "sourceUrl": "https://www.jowua-life.com/en-uk/products/center-console-tray-organizer?variant=43752839676131",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua_Centerconsoletrayorganizer_3compartments_translucent_white.png?v=1763536695",
+        "checkedAt": "2026-11-30"
+      },
+      "grey-two": {
+        "src": "/product-images/finishes/centre-console-organisation--1--grey-two.webp",
+        "width": 760,
+        "height": 507,
+        "label": "Grey, two compartments",
+        "sourceUrl": "https://www.jowua-life.com/en-uk/products/center-console-tray-organizer?variant=43752839807203",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua_Centerconsoletrayorganizer_3compartments_grey2.png?v=1763536695",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "grey"
   },
   "centre-console-organisation--7": {
     "src": "/product-images/v4/centre-console-organisation--7.webp",
@@ -552,7 +654,28 @@
     "auditVersion": 4,
     "note": "Exact supplier product name and gallery design checked; selected genuine supplier product photo. Colour shown is illustrative only where the supplied record does not select a colour.",
     "checkedAt": "2026-09-06",
-    "pixelHash": "e8cb6461e6f8f5d9f1985f12b98db3303938b993a0809d72012d658615b02127"
+    "pixelHash": "e8cb6461e6f8f5d9f1985f12b98db3303938b993a0809d72012d658615b02127",
+    "variants": {
+      "black": {
+        "src": "/product-images/finishes/hidden-cabin-storage--10--black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Black",
+        "sourceUrl": "https://www.spigen.com/products/sunglass-holder-sh100?variant=43331069706287",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0808/0067/files/detail_web_sh100_black_09.jpg?v=1730325935",
+        "checkedAt": "2026-11-30"
+      },
+      "grey": {
+        "src": "/product-images/finishes/hidden-cabin-storage--10--grey.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Grey",
+        "sourceUrl": "https://www.spigen.com/products/sunglass-holder-sh100?variant=43331072098351",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0808/0067/files/detail_web_sh100_gray_09.jpg?v=1770848809",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "work-food-trays--1": {
     "src": "/product-images/v4/work-food-trays--1.webp",
@@ -803,7 +926,28 @@
     "auditVersion": 4,
     "note": "Supplied link resolves to EVBASE Thunder Style ABS side-camera cover 2.0. Matte black fitted photograph. Supplier specifies Model Y 2023.06+; earlier original Model Y hardware is not confirmed.",
     "checkedAt": "2026-09-06",
-    "pixelHash": "4b5722af1f4a5038efe4b850f6402a41d7b1566ad5d8b4f291632363355b8474"
+    "pixelHash": "4b5722af1f4a5038efe4b850f6402a41d7b1566ad5d8b4f291632363355b8474",
+    "variants": {
+      "matte": {
+        "src": "/product-images/finishes/camera-protection-privacy--3--matte.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Matte black",
+        "sourceUrl": "https://www.evbase.com/products/side-camera-cover-for-model-y-y-juniper-3-highland-thunder-style-turn-signal-camera-protective-trim-cover-2-0?variant=47883089379571",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0641/8861/2851/files/Side-Camera-Cover-for-Model-Y-Y-Juniper--3-Highland-Thunder-Style-Turn-Signal-Camera-Protective-Trim-Cover-2_6.png?v=1760166074",
+        "checkedAt": "2026-11-30"
+      },
+      "gloss": {
+        "src": "/product-images/finishes/camera-protection-privacy--3--gloss.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Gloss black",
+        "sourceUrl": "https://www.evbase.com/products/side-camera-cover-for-model-y-y-juniper-3-highland-thunder-style-turn-signal-camera-protective-trim-cover-2-0?variant=47883089412339",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0641/8861/2851/files/Side-Camera-Cover-for-Model-Y-Y-Juniper--3-Highland-Thunder-Style-Turn-Signal-Camera-Protective-Trim-Cover-2_12.png?v=1771987164",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "matte"
   },
   "vacuums--1": {
     "src": "/product-images/v4/vacuums--1.webp",
@@ -1531,7 +1675,37 @@
     "auditVersion": 4,
     "followupVersion": 5,
     "note": "This supplier image is explicitly assigned to the original Model Y 20-inch original-black variant 44066533998835.",
-    "checkedAt": "2026-09-07"
+    "checkedAt": "2026-09-07",
+    "variants": {
+      "20-black": {
+        "src": "/product-images/finishes/rim-protectors--1--20-black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "20-inch Original Tesla Black",
+        "sourceUrl": "https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector?variant=44066533998835",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0641/8861/2851/files/1_67d97c43-50a4-41a0-99e8-4662de56bd6c.jpg?v=1704940281",
+        "checkedAt": "2026-11-30"
+      },
+      "21-black": {
+        "src": "/product-images/finishes/rim-protectors--1--21-black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "21-inch Original Tesla Black",
+        "sourceUrl": "https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector?variant=44181772435699",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0641/8861/2851/files/90e0eff99ef5a1feb35be6f1d3dcbea7_dbb935ac-4cb3-413b-b1f5-68528fb1694b.jpg?v=1724219268",
+        "checkedAt": "2026-11-30"
+      },
+      "21-carbon": {
+        "src": "/product-images/finishes/rim-protectors--1--21-carbon.webp",
+        "width": 760,
+        "height": 760,
+        "label": "21-inch carbon-fibre texture",
+        "sourceUrl": "https://www.evbase.com/products/evbase-tesla-rim-protector-model-3-y-rimcase-for-20-inch-wheels-rim-protector?variant=44181772468467",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0641/8861/2851/files/913e6d95de3e38b955db88d80e9ee83d_0b8d53a9-d5b8-4344-88e7-93784627f237.jpg?v=1724219268",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "20-black"
   },
   "blind-spot-monitoring--6": {
     "src": "/product-images/v5/blind-spot-monitoring--6.webp",
@@ -1585,7 +1759,37 @@
     "auditVersion": 4,
     "followupVersion": 5,
     "note": "Original short link recovered. Tesstudio breathable massaging seat cover is offered for Model Y. Blue finish is shown; design and colour are taken directly from this supplier gallery.",
-    "checkedAt": "2026-09-07"
+    "checkedAt": "2026-09-07",
+    "variants": {
+      "black": {
+        "src": "/product-images/finishes/seat-cooling--1--black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Black",
+        "sourceUrl": "https://www.tesstudio.com/products/tesstudio-ultimate-comfort-tesla-front-seat-cooling-seat-cover-with-16-fans-and-massage?variant=51047411482913",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0879/8928/9249/files/img_v3_02129_6761ec6e-da5c-4bcd-aa1f-c09fb3c6654g.jpg?v=1780380596",
+        "checkedAt": "2026-11-30"
+      },
+      "blue": {
+        "src": "/product-images/finishes/seat-cooling--1--blue.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Blue",
+        "sourceUrl": "https://www.tesstudio.com/products/tesstudio-ultimate-comfort-tesla-front-seat-cooling-seat-cover-with-16-fans-and-massage?variant=51047411417377",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0879/8928/9249/files/img_v3_02129_ea852158-ba2a-40c4-8698-cffef432e9ag.jpg?v=1780380596",
+        "checkedAt": "2026-11-30"
+      },
+      "brown": {
+        "src": "/product-images/finishes/seat-cooling--1--brown.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Brown",
+        "sourceUrl": "https://www.tesstudio.com/products/tesstudio-ultimate-comfort-tesla-front-seat-cooling-seat-cover-with-16-fans-and-massage?variant=51047411548449",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0879/8928/9249/files/img_v3_02129_f662b88a-0837-4ab6-941f-5f59aad5f7fg.jpg?v=1780380595",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "panoramic-roof-sunshades--1": {
     "src": "/product-images/v5/panoramic-roof-sunshades--1.webp",
@@ -1615,7 +1819,37 @@
     "auditVersion": 4,
     "followupVersion": 5,
     "note": "Original short link recovered to TESLAUNCH original Model Y 2020–2024 protective grille. Honeycomb variant is shown, not the separate diamond variants.",
-    "checkedAt": "2026-09-07"
+    "checkedAt": "2026-09-07",
+    "variants": {
+      "honeycomb": {
+        "src": "/product-images/finishes/front-radiator-lower-grille-protection--2--honeycomb.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Honeycomb",
+        "sourceUrl": "https://teslaunch.net/products/tesla-model-y-radiator-protective-mesh-grill-panel-2020-2022?variant=44312564039903",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0645/2199/4463/files/model-y-radiator-protective-mesh-grill-panel-for-tesla2020-2024-6837344.jpg?v=1787053725",
+        "checkedAt": "2026-11-30"
+      },
+      "diamond-matte": {
+        "src": "/product-images/finishes/front-radiator-lower-grille-protection--2--diamond-matte.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Diamond, matte black",
+        "sourceUrl": "https://teslaunch.net/products/tesla-model-y-radiator-protective-mesh-grill-panel-2020-2022?variant=46162971787487",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0645/2199/4463/files/model-y-radiator-protective-mesh-grill-panel-for-tesla2020-2024-8891819.webp?v=1787053725",
+        "checkedAt": "2026-11-30"
+      },
+      "diamond-gloss": {
+        "src": "/product-images/finishes/front-radiator-lower-grille-protection--2--diamond-gloss.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Diamond, gloss black",
+        "sourceUrl": "https://teslaunch.net/products/tesla-model-y-radiator-protective-mesh-grill-panel-2020-2022?variant=44312564007135",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0645/2199/4463/files/model-y-radiator-protective-mesh-grill-panel-for-tesla2020-2024-2510018.webp?v=1787053725",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "honeycomb"
   },
   "phone-mounts--3": {
     "src": "/product-images/v5/phone-mounts--3.webp",
@@ -1658,7 +1892,19 @@
     "auditVersion": 4,
     "note": "Official original Model Y variant image; distinct solid-disc design.",
     "checkedAt": "2026-09-07",
-    "pixelHash": "e5d83ad1a3446b53791ec16e0a75df71f509938dfe212289377efe02a5dd039a"
+    "pixelHash": "e5d83ad1a3446b53791ec16e0a75df71f509938dfe212289377efe02a5dd039a",
+    "variants": {
+      "white": {
+        "src": "/product-images/finishes/wheel-covers--2--white.webp",
+        "width": 760,
+        "height": 760,
+        "label": "RTP white",
+        "sourceUrl": "https://www.haloblk.com/products/halodisc-2-wheel-covers-for-tesla-rtp-white",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0607/9437/2318/files/1_RTP.jpg?v=1784689790",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "frunk-storage--1": {
     "src": "/product-images/v7/frunk-storage--1.webp",
@@ -1778,7 +2024,37 @@
     "followupVersion": 7,
     "note": "Supplier variant: Model 3 2017-2023 / Model Y 2020-2025.03 / Black. Select the legacy variant TSL3315-black; not a Juniper substitute. This replaces the former raised armrest entry with a protective cover.",
     "checkedAt": "2026-09-07",
-    "pixelHash": "377fc6a790cdb7b5ab990b746eb4e643695b6735aec99eeb36873f79b3a0417e"
+    "pixelHash": "377fc6a790cdb7b5ab990b746eb4e643695b6735aec99eeb36873f79b3a0417e",
+    "variants": {
+      "black": {
+        "src": "/product-images/finishes/hidden-cabin-storage--7--black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Black",
+        "sourceUrl": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583608552",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/car-armrest-cover-for-model-3y-435075.jpg?v=1741091878",
+        "checkedAt": "2026-11-30"
+      },
+      "white": {
+        "src": "/product-images/finishes/hidden-cabin-storage--7--white.webp",
+        "width": 760,
+        "height": 760,
+        "label": "White",
+        "sourceUrl": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583575784",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/car-armrest-cover-for-model-3y-662347.jpg?v=1741091878",
+        "checkedAt": "2026-11-30"
+      },
+      "grey": {
+        "src": "/product-images/finishes/hidden-cabin-storage--7--grey.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Grey",
+        "sourceUrl": "https://www.tesery.com/products/car-armrest-cover-for-model-3-y?variant=44732583641320",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/car-armrest-cover-for-model-3y-981491.jpg?v=1741091879",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "hidden-cabin-storage--9": {
     "src": "/product-images/v7/hidden-cabin-storage--9.webp",
@@ -1793,7 +2069,37 @@
     "followupVersion": 7,
     "note": "Supplier variant: Model 3 2017-2023 & Model Y 2020-2025.03 / Black. Select the legacy variant TSL3910-black; not a Juniper substitute. Check clearance with swivel mounts and other screen-mounted accessories.",
     "checkedAt": "2026-09-07",
-    "pixelHash": "682c4d6c82ae75bb45129e973db626a8b6694ba6db1aa15c1f11b9d803e839bd"
+    "pixelHash": "682c4d6c82ae75bb45129e973db626a8b6694ba6db1aa15c1f11b9d803e839bd",
+    "variants": {
+      "black": {
+        "src": "/product-images/finishes/hidden-cabin-storage--9--black.webp",
+        "width": 693,
+        "height": 693,
+        "label": "Black",
+        "sourceUrl": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480920808",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/silicone-sunglasses-holder-for-tesla-model-3y-999376.jpg?v=1721188247",
+        "checkedAt": "2026-11-30"
+      },
+      "white": {
+        "src": "/product-images/finishes/hidden-cabin-storage--9--white.webp",
+        "width": 693,
+        "height": 693,
+        "label": "White",
+        "sourceUrl": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480363752",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/silicone-sunglasses-holder-for-tesla-model-3y-741975.jpg?v=1721188247",
+        "checkedAt": "2026-11-30"
+      },
+      "grey-black": {
+        "src": "/product-images/finishes/hidden-cabin-storage--9--grey-black.webp",
+        "width": 693,
+        "height": 693,
+        "label": "Grey and black",
+        "sourceUrl": "https://www.tesery.com/products/tesla-model-3-y-sunglass-holder?variant=46534480396520",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/silicone-sunglasses-holder-for-tesla-model-3y-122777.jpg?v=1721188247",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "trunk-organisation--2": {
     "src": "/product-images/v7/trunk-organisation--2.webp",
@@ -1823,7 +2129,37 @@
     "followupVersion": 7,
     "note": "Supplier variant: Black. Select the legacy variant TSL0237-B; not a Juniper substitute. Manufacturer excludes Austin-built vehicles; check the existing sill shape and factory.",
     "checkedAt": "2026-09-07",
-    "pixelHash": "2a0ec397181a639b969083ed8034b95432df2ae376bfca6a93ac4363c2435d78"
+    "pixelHash": "2a0ec397181a639b969083ed8034b95432df2ae376bfca6a93ac4363c2435d78",
+    "variants": {
+      "black": {
+        "src": "/product-images/finishes/trunk-sill-rear-bumper-protection--2--black.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Black",
+        "sourceUrl": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995504360",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/stainless-steel-trunk-sill-protector-for-tesla-model-y-2020-mar-2025-8836809.jpg?v=1789643888",
+        "checkedAt": "2026-11-30"
+      },
+      "silver": {
+        "src": "/product-images/finishes/trunk-sill-rear-bumper-protection--2--silver.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Silver",
+        "sourceUrl": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995537128",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/stainless-steel-trunk-sill-protector-for-tesla-model-y-2020-mar-2025-5963386.jpg?v=1789643888",
+        "checkedAt": "2026-11-30"
+      },
+      "carbon-fibre": {
+        "src": "/product-images/finishes/trunk-sill-rear-bumper-protection--2--carbon-fibre.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Carbon fibre",
+        "sourceUrl": "https://www.tesery.com/products/anti-scratch-trunk-cover?variant=44168995471592",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/stainless-steel-trunk-sill-protector-for-tesla-model-y-2020-mar-2025-1820132.jpg?v=1789643833",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "black"
   },
   "spoilers--3": {
     "src": "/product-images/v7/spoilers--3.webp",
@@ -1883,7 +2219,37 @@
     "followupVersion": 7,
     "note": "Supplier lists Model Y 2020–2025.02, including LHD and RHD. Select the legacy Model Y mold; the Juniper option has a different SKU.",
     "checkedAt": "2026-09-07",
-    "pixelHash": "510cc3726fc3b6b51ea14c3b3fac60402cf93e25e8b96928193669539c5be3eb"
+    "pixelHash": "510cc3726fc3b6b51ea14c3b3fac60402cf93e25e8b96928193669539c5be3eb",
+    "variants": {
+      "gloss": {
+        "src": "/product-images/finishes/interior-exterior-cosmetic-trim--2--gloss.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Gloss carbon fibre",
+        "sourceUrl": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571466984",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/a-pillar-glass-trim-for-tesla-model-y-3-dry-carbon-fiber-exterior-mods-904073.jpg?v=1704510524",
+        "checkedAt": "2026-11-30"
+      },
+      "matte": {
+        "src": "/product-images/finishes/interior-exterior-cosmetic-trim--2--matte.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Matte carbon fibre",
+        "sourceUrl": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571499752",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/a-pillar-glass-trim-for-tesla-model-y-3-dry-carbon-fiber-exterior-mods-878060.jpg?v=1704510524",
+        "checkedAt": "2026-11-30"
+      },
+      "forged": {
+        "src": "/product-images/finishes/interior-exterior-cosmetic-trim--2--forged.webp",
+        "width": 760,
+        "height": 760,
+        "label": "Forged carbon fibre",
+        "sourceUrl": "https://www.tesery.com/products/real-carbon-fiber-a-pillar-windows-for-tesla-model-y?variant=44534571532520",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0588/3825/3719/products/a-pillar-glass-trim-for-tesla-model-y-3-dry-carbon-fiber-exterior-mods-443201.jpg?v=1704510524",
+        "checkedAt": "2026-11-30"
+      }
+    },
+    "defaultVariant": "gloss"
   },
   "interior-exterior-cosmetic-trim--4": {
     "src": "/product-images/v7/interior-exterior-cosmetic-trim--4.webp",

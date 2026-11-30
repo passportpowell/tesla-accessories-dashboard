@@ -4,6 +4,14 @@ const manifest = JSON.parse(
   fs.readFileSync('src/data/product-images.json', 'utf8'),
 );
 const rows = Object.entries(manifest);
+const finishes = rows.flatMap(([id, product]) =>
+  Object.entries(product.variants ?? {}).map(([finish, photo]) => [id, finish, photo]),
+);
+await Promise.all(finishes.map(async ([id, finish, photo]) => {
+  const { width, height } = await sharp('public' + photo.src).metadata();
+  if (width !== photo.width || height !== photo.height)
+    throw new Error(id + ' ' + finish + ' finish photo dimensions mismatch');
+}));
 const tiles = await Promise.all(
   rows.map(async ([id, p], i) => {
     const file = 'public' + p.src;
@@ -28,6 +36,7 @@ const tiles = await Promise.all(
     };
   }),
 );
+fs.mkdirSync('.logs', { recursive: true });
 await sharp({
   create: {
     width: 960,
@@ -40,5 +49,5 @@ await sharp({
   .png()
   .toFile('.logs/images-contact.png');
 console.log(
-  `Verified ${rows.length} local images and generated contact sheet.`,
+  `Verified ${rows.length} local images and ${finishes.length} finish photos, and generated contact sheet.`,
 );

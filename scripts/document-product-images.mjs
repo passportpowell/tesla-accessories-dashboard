@@ -43,7 +43,7 @@ fs.writeFileSync(
       .filter((p) => !images[p.id])
       .map((p) => `| ${clean(p.name)} | ${clean(audit[p.id]?.note)} |`),
     '',
-    'Full source evidence is retained outside the checkout in E:/Otis Projects/Tesla/image-research-v4 and image-research-v5. Superseded image files remain on disk but are absent from the application manifest.',
+    'Full source evidence is retained outside the checkout in ../image-research-v4 and ../image-research-v5. Superseded image files remain on disk but are absent from the application manifest.',
     '',
   ].join('\n'),
 );

@@ -15,7 +15,9 @@ import {
   assessment,
   researchFlags,
   initialState,
-  importBackup,
+  migrateBackup,
+  chosen,
+  type MigratedBackup,
   exportBackup,
   download,
   csv,
@@ -183,8 +185,21 @@ export function Research({
 }) {
   const { state } = useGarage();
   const [filter, setFilter] = useState('All');
+  const [areaFilter, setAreaFilter] = useState('');
   const [q, setQ] = useState('');
-  const rows = products.filter(
+  const areas = [...new Set(products.map((p) => p.carArea))];
+  const areaScoped = areaFilter
+    ? products.filter((p) => p.carArea === areaFilter)
+    : products;
+  const verifiedCount = areaScoped.filter(
+    (p) => p.priceConfidence === 'Previously verified',
+  ).length;
+  const quotedCount = areaScoped.filter(
+    (p) => p.priceConfidence === 'Creator/video quote',
+  ).length;
+  const unknownCount = areaScoped.length - verifiedCount - quotedCount;
+  const rows = areaScoped
+    .filter(
     (p) =>
       researchFlags(p, state).length &&
       p.name.toLowerCase().includes(q.toLowerCase()) &&
@@ -192,10 +207,14 @@ export function Research({
         (filter === 'Missing price' && p.numericPrice === null) ||
         (filter === 'Missing link' && !p.productUrl) ||
         (filter === 'Has research note' && Boolean(state.research[p.id])) ||
+        (filter === 'My shortlist' && chosen(p, state)) ||
         (filter === 'Needs fitment' &&
           assessment(p, state.profile).state !==
             'Confirmed from supplied information')),
-  );
+    )
+    // Shortlisted items first: they are the ones about to be bought.
+    .sort((a, b) => Number(chosen(b, state)) - Number(chosen(a, state)));
+  const shortlistGaps = rows.filter((p) => chosen(p, state)).length;
   return (
     <>
       <div className="toolbar">
@@ -212,6 +231,7 @@ export function Research({
         >
           {[
             'All',
+            'My shortlist',
             'Missing price',
             'Missing link',
             'Needs fitment',
@@ -220,7 +240,27 @@ export function Research({
             <option key={x}>{x}</option>
           ))}
         </select>
-        <span className="muted">{rows.length} research records</span>
+        <select
+          aria-label="Research area filter"
+          value={areaFilter}
+          onChange={(e) => setAreaFilter(e.target.value)}
+        >
+          <option value="">Every vehicle area</option>
+          {areas.map((a) => (
+            <option key={a} value={a}>
+              {a}
+            </option>
+          ))}
+        </select>
+        <span className="muted">
+          {rows.length} research records
+          {shortlistGaps > 0 && ` · ${shortlistGaps} on your shortlist, listed first`}
+        </span>
+      </div>
+      <div className="research-summary" aria-label="Confidence breakdown">
+        <span className="badge good">Verified: {verifiedCount}</span>
+        <span className="badge accent">Quoted: {quotedCount}</span>
+        <span className="badge">Unknown: {unknownCount}</span>
       </div>
       <p className="muted">
         Original source information is immutable. Enter separate findings in
@@ -228,9 +268,9 @@ export function Research({
         replaces supplied totals.
       </p>
       <div className="heatmap" aria-label="Research confidence by product">
-        {products.map((p) => (
+        {areaScoped.map((p) => (
           <button
-            title={`${p.name}: ${p.priceConfidence}`}
+            title={`${p.name} (${p.carArea}): ${p.priceConfidence}`}
             aria-label={`Research ${p.name}`}
             className={
               p.priceConfidence === 'Previously verified'
@@ -259,6 +299,9 @@ export function Research({
               >
                 {p.name}
               </button>
+              {chosen(p, state) && (
+                <span className="badge accent">On your shortlist</span>
+              )}
               <p className="small">{researchFlags(p, state).join(' · ')}</p>
               {state.research[p.id] && (
                 <p className="research-note">
@@ -336,11 +379,9 @@ export function ExcludedView({
   );
 }
 export function Settings() {
-  const { state, update, notice } = useGarage();
+  const { state, update, notice, resumeSaves } = useGarage();
   const [reset, setReset] = useState<'decisions' | 'factory' | null>(null);
-  const [staged, setStaged] = useState<ReturnType<typeof importBackup> | null>(
-    null,
-  );
+  const [staged, setStaged] = useState<MigratedBackup | null>(null);
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
@@ -395,15 +436,35 @@ export function Settings() {
             Original prices, currencies and price-confidence labels always
             remain visible.
           </p>
+          <h3>Browser assistant access</h3>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={Boolean(state.assistantAccess)}
+              onChange={(e) =>
+                update((s) => ({ ...s, assistantAccess: e.target.checked }))
+              }
+            />
+            Let a browser assistant read my build
+          </label>
+          <p className="small">
+            Off by default. When on, and only in browsers that support WebMCP,
+            the page offers one read-only tool that shares your vehicle profile
+            (including registration and notes), the names of selected
+            accessories and your totals. Nothing is sent anywhere unless an
+            assistant in your browser calls it.
+          </p>
         </section>
         <section className="panel">
           <p className="eyebrow">LOCAL DATA / YOUR CONTROL</p>
           <h2>A private, portable garage.</h2>
           <p className="muted">
             Your decisions, vehicle profile, research and designs live in this
-            browser’s localStorage on this exact localhost origin. Other
-            browsers or ports have separate storage. Export a backup before
-            clearing browser data.
+            browser’s localStorage for this exact address. Localhost ports,
+            Tailscale addresses and the Vercel site each keep separate
+            storage: export a JSON backup here and import it on the other
+            address to move your garage. Export a backup before clearing
+            browser data.
           </p>
           <div className="settings-actions">
             <button
@@ -442,7 +503,7 @@ export function Settings() {
               try {
                 if (file.size > 40000000)
                   throw new Error('Backup exceeds 40 MB');
-                setStaged(importBackup(await file.text()));
+                setStaged(migrateBackup(await file.text()));
               } catch (err) {
                 notice(
                   `Import rejected: ${err instanceof Error ? err.message : 'invalid JSON'}`,
@@ -452,8 +513,11 @@ export function Settings() {
             }}
           />
           <p className="small">
-            Backup imports validate IDs, rankings, winners, profile, rates and
-            image formats. The bundled canonical inventory stays intact.
+            Backup imports validate the profile, rates and image formats, and
+            reconcile older backups with the current catalogue: your rankings
+            are kept, new products are added and anything retired is listed
+            before you restore. The bundled canonical inventory stays intact.
+            Backups are plain JSON, not encrypted or signed.
           </p>
           <div className="reset-actions">
             <button onClick={() => setReset('decisions')}>
@@ -468,10 +532,17 @@ export function Settings() {
       {staged && (
         <Modal title="Restore this backup?" onClose={() => setStaged(null)}>
           <p>
-            {Object.keys(staged.decisions).length} decisions ·{' '}
-            {Object.keys(staged.winners).length} winners ·{' '}
-            {staged.designs.length} saved designs.
+            {Object.keys(staged.state.decisions).length} decisions ·{' '}
+            {Object.keys(staged.state.winners).length} winners ·{' '}
+            {staged.state.designs.length} saved designs.
           </p>
+          {staged.notes.length > 0 && (
+            <ul className="small">
+              {staged.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
           <p>
             This replaces current local decisions and settings. Download your
             current backup first if you want to keep both.
@@ -486,7 +557,8 @@ export function Settings() {
           <button
             className="primary"
             onClick={() => {
-              update(() => staged);
+              update(() => ({ ...staged.state, appearanceVersion: 1 }));
+              resumeSaves();
               setStaged(null);
               notice('Backup restored');
             }}
@@ -525,6 +597,7 @@ export function Settings() {
                       allowDuplicates: false,
                     },
               );
+              if (reset === 'factory') resumeSaves();
               setReset(null);
               notice('Reset complete');
             }}

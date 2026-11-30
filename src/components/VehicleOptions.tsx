@@ -1,4 +1,6 @@
-import { geometryProducts } from '../lib/accessoryGeometry';
+import { geometryProducts } from '../lib/geometryProductIds';
+import { AccessoryFinishes } from './AccessoryFinishes';
+import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { useGarage } from '../lib/store';
 import {
@@ -17,7 +19,7 @@ import {
 } from '../lib/model';
 import { productsForView, categoryLabel } from '../lib/vehiclePlacement';
 import { recommendedIds } from '../lib/recommendations';
-import { ProductPhoto, productImages, productImageAudit } from './ProductPhoto';
+import { ProductPhoto, productPhotoForFinish, productImageAudit } from './ProductPhoto';
 
 export function VehicleOptions({
   area,
@@ -168,15 +170,15 @@ export function VehicleOptions({
           </p>
         )}
         {groups.map((g) => (
-          <section
-            className="option-group"
-            key={g.category}
-            aria-label={categoryLabel(g.category)}
-          >
-            <h3>
-              {categoryLabel(g.category)} <span>{g.items.length}</span>
-            </h3>
-            {g.items.map((p) => (
+          <details className="option-group" key={g.category}>
+            <summary>
+              <span>{categoryLabel(g.category)}</span>
+              <span className="option-group-count">{g.items.length}</span>
+              <ChevronDown size={15} aria-hidden="true" />
+            </summary>
+            {g.items.map((p) => {
+              const photo = productPhotoForFinish(p.id, state);
+              return (
               <article
                 className={`vehicle-option ${focusedId === p.id ? 'focused' : ''}`}
                 key={p.id}
@@ -196,7 +198,7 @@ export function VehicleOptions({
                   </button>
                   <div className="option-badges">
                     <span title={productImageAudit[p.id]?.note}>
-                      {productImages[p.id]
+                      {photo
                         ? 'Verified product photo'
                         : 'Exact photo unavailable'}
                     </span>
@@ -223,12 +225,12 @@ export function VehicleOptions({
                       </span>
                     )}
                   </div>
-                  {productImages[p.id]?.productIdentity && (
+                  {photo?.productIdentity && (
                     <small
                       className="shown-product-identity"
-                      title={productImages[p.id].note}
+                      title={photo.note}
                     >
-                      Shown: {productImages[p.id].productIdentity}
+                      Shown: {photo.productIdentity}
                     </small>
                   )}
                   {p.id === 'main-screen-swivel--1' && (
@@ -238,6 +240,7 @@ export function VehicleOptions({
                     </small>
                   )}
                   <p>{p.priceDisplay.split('\n')[0]}</p>
+                  <AccessoryFinishes product={p} />
                   <div className="option-actions">
                     <button
                       className="map-select"
@@ -254,17 +257,18 @@ export function VehicleOptions({
                           : 'Select'}
                     </button>
                     <button
-                      aria-label={`Preview ${p.name}`}
+                      aria-label={`View location for ${p.name}`}
                       onClick={() => focusProduct(p)}
                     >
-                      Preview
+                      View location
                     </button>
                     <button onClick={() => openProduct(p.id)}>Details</button>
                   </div>
                 </div>
               </article>
-            ))}
-          </section>
+              );
+            })}
+          </details>
         ))}
       </div>
       {scope === 'recommended' && (

@@ -11,7 +11,7 @@ test('profile → compare → winner → build → persistence → backup', asyn
   await page.getByLabel('Infotainment processor').selectOption('AMD Ryzen');
   await page.getByLabel('Autopilot hardware').selectOption('HW4');
   await page.getByLabel('Wheel size (inches)').selectOption('19');
-  await page.getByRole('button', { name: 'Catalogue', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Catalogue', exact: true }).click();
   await page.getByLabel('Search catalogue').fill('S3XY Dash');
   await page
     .getByRole('button', { name: 'Compare S3XY Dash + Commander', exact: true })
@@ -39,7 +39,7 @@ test('profile → compare → winner → build → persistence → backup', asyn
     .getByLabel('Private notes')
     .fill('Check exact connector before ordering.');
   await page.getByRole('button', { name: 'Close dialogue' }).click();
-  await page.getByRole('button', { name: 'My build', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'My build', exact: true }).click();
   await expect(page.getByLabel('Phase for S3XY Dash + Commander')).toHaveValue(
     'Technology phase',
   );
@@ -62,7 +62,7 @@ test('profile → compare → winner → build → persistence → backup', asyn
   await page
     .getByRole('button', { name: 'Restore backup', exact: true })
     .click();
-  await page.getByRole('button', { name: 'My build', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'My build', exact: true }).click();
   await expect(page.getByLabel('Phase for S3XY Dash + Commander')).toHaveValue(
     'Technology phase',
   );
@@ -133,13 +133,14 @@ test('studio is local, saves designs and exports PNG; every section renders', as
   expect(errors).toEqual([]);
   expect(remote).toEqual([]);
 });
-test('responsive themes and schematic hotspots', async ({ page }) => {
+test('responsive themes and studio camera presets', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main h1')).toHaveText('Your next chapter.');
   await page.screenshot({ path: 'qa/garage-1920.png', fullPage: true });
   await page.getByRole('button', { name: 'Car map', exact: true }).click();
   await page
-    .getByRole('button', { name: 'Explore Doors', exact: true })
+    .locator('.view-switch')
+    .getByRole('button', { name: 'Doors', exact: true })
     .click();
   await expect(page.locator('.focus-panel h2')).toHaveText('Doors');
   await page
@@ -147,7 +148,7 @@ test('responsive themes and schematic hotspots', async ({ page }) => {
     .click();
   await page.screenshot({ path: 'qa/cabin-1920.png', fullPage: true });
   await page.getByLabel('Select theme').selectOption('Pearl Studio');
-  await page.getByRole('button', { name: 'Garage', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Garage', exact: true }).click();
   await page.setViewportSize({ width: 2560, height: 1440 });
   await page.screenshot({ path: 'qa/pearl-2560.png', fullPage: true });
   await page.getByLabel('Select theme').selectOption('Electric Touring');
@@ -158,7 +159,7 @@ test('responsive themes and schematic hotspots', async ({ page }) => {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole('button', { name: 'Catalogue', exact: true }).click();
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Catalogue', exact: true }).click();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

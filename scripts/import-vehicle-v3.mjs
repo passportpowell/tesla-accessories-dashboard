@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 const dest = 'public/vehicle/v3';
 fs.mkdirSync(dest, { recursive: true });
+const artRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../vehicle-art');
 for (const group of ['storage', 'cabin', 'exterior', 'exterior-extras']) {
-  const source = path.resolve('../vehicle-art/v3-' + group);
+  const source = path.resolve(artRoot + '/v3-' + group);
   if (!fs.existsSync(source)) continue;
   for (const name of fs.readdirSync(source)) {
     if (name.endsWith('.png')) {

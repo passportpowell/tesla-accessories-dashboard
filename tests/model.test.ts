@@ -243,7 +243,8 @@ describe('honest arithmetic and durable storage', () => {
     expect(importBackup(exportBackup(s))).toEqual(s);
     const b = JSON.parse(exportBackup(s));
     b.state.decisions['unknown-id'] = { status: 'Bought', notes: '' };
-    expect(() => importBackup(JSON.stringify(b))).toThrow();
+    // Retired IDs are set aside rather than blocking the whole restore.
+    expect(importBackup(JSON.stringify(b)).decisions['unknown-id']).toBeUndefined();
     delete b.state.decisions['unknown-id'];
     b.state.rates.USD = -1;
     expect(() => importBackup(JSON.stringify(b))).toThrow();

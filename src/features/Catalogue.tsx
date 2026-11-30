@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { ProductPhoto } from '../components/ProductPhoto';
+import { useState, useDeferredValue } from 'react';
+import { ProductPhoto, productImages } from '../components/ProductPhoto';
+import { AccessoryFinishes } from '../components/AccessoryFinishes';
 import {
   Search,
   SlidersHorizontal,
@@ -9,6 +10,7 @@ import {
   Plus,
   Check,
   GitCompareArrows,
+  X,
 } from 'lucide-react';
 import {
   products,
@@ -17,6 +19,7 @@ import {
   statuses,
   statusOf,
   assessment,
+  fitmentGaps,
   ranked,
   moveRank,
   selectWinner,
@@ -50,6 +53,7 @@ export function ProductCard({
   const fit = assessment(p, state.profile);
   const rank = ranked(p.category, state).findIndex((q) => q.id === p.id) + 1;
   const blocked = fit.state === 'Incompatible/excluded';
+  const gaps = blocked ? [] : fitmentGaps(p, state.profile);
   const winner = state.winners[p.category] === p.id;
   return (
     <article
@@ -88,6 +92,9 @@ export function ProductCard({
         )}
       </div>
       <p className={`fit-note ${blocked ? 'danger' : ''}`}>{fit.state}</p>
+      {gaps.length > 0 && (
+        <p className="fit-gaps">To confirm: {gaps.join(' · ')}</p>
+      )}
       <p className="rank-reason">{p.rankReason}</p>
       <details className="card-evidence">
         <summary>Function, dependencies & notes</summary>
@@ -168,9 +175,14 @@ export function Catalogue({
 }: Actions & { initialArea?: string }) {
   const { state } = useGarage();
   const [q, setQ] = useState('');
+  const deferredQ = useDeferredValue(q);
+  const [sort, setSort] = useState('lens');
   const [advanced, setAdvanced] = useState(false);
   const [f, setF] = useState<Record<string, string>>({ area: initialArea });
   const filter = (key: string, value: string) => setF({ ...f, [key]: value });
+  const toggleChip = (key: string, val: string) =>
+    setF((cur) => ({ ...cur, [key]: cur[key] === val ? '' : val }));
+  const searchLower = deferredQ.trim().toLowerCase();
   const list = products
     .filter((p) => {
       const fit = assessment(p, state.profile);
@@ -180,11 +192,12 @@ export function Catalogue({
         : p.tags.includes('Technology')
           ? 'Technical'
           : 'Physical';
+      const hasPhoto = Boolean(productImages[p.id]?.src);
       return (
-        (!q ||
+        (!searchLower ||
           `${p.name} ${p.brand} ${p.category} ${p.description} ${p.sourceNote} ${state.decisions[p.id]?.notes || ''}`
             .toLowerCase()
-            .includes(q.toLowerCase())) &&
+            .includes(searchLower)) &&
         (!f.area || p.carArea === f.area) &&
         (!f.category || p.category === f.category) &&
         (!f.brand || p.brand === f.brand) &&
@@ -198,6 +211,7 @@ export function Catalogue({
         (!f.rank ||
           ranked(p.category, state)[Number(f.rank) - 1]?.id === p.id) &&
         (!f.discount || Boolean(p.discountCode || p.discountPrice)) &&
+        (!f.photo || hasPhoto) &&
         (!f.dependency || p.dependencies.length > 0) &&
         (!f.kind || kind === f.kind) &&
         (!f.install ||
@@ -211,22 +225,45 @@ export function Catalogue({
         (!f.lens || modeScore(p, state.mode) >= 15)
       );
     })
-    .sort((a, b) => modeScore(b, state.mode) - modeScore(a, state.mode));
+    .sort((a, b) => {
+      if (sort === 'rank') return a.rank - b.rank;
+      if (sort === 'price-asc') {
+        const pa = a.numericPrice ?? Number.POSITIVE_INFINITY;
+        const pb = b.numericPrice ?? Number.POSITIVE_INFINITY;
+        return pa - pb || a.rank - b.rank;
+      }
+      if (sort === 'photo') {
+        const ha = Number(Boolean(productImages[b.id]?.src)) - Number(Boolean(productImages[a.id]?.src));
+        return ha || modeScore(b, state.mode) - modeScore(a, state.mode);
+      }
+      return modeScore(b, state.mode) - modeScore(a, state.mode);
+    });
+  const activeFilters = Object.entries(f).filter(([, v]) => Boolean(v));
   return (
     <>
       <div className="toolbar">
         <label className="search">
-          <Search size={19} />
+          <Search size={19} aria-hidden="true" />
           <input
             placeholder="Search every detail, brand or function…"
             aria-label="Search catalogue"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
+          {q && (
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Clear catalogue search"
+              onClick={() => setQ('')}
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          )}
         </label>
         <button onClick={() => setAdvanced(!advanced)} aria-expanded={advanced}>
           <SlidersHorizontal size={17} /> Filters{' '}
-          {Object.values(f).filter(Boolean).length || ''}
+          {activeFilters.length || ''}
         </button>
         <button
           onClick={() =>
@@ -271,9 +308,68 @@ export function Catalogue({
             <option key={s}>{s}</option>
           ))}
         </select>
+        <select
+          aria-label="Sort catalogue"
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+        >
+          <option value="lens">Sort: {state.mode} lens</option>
+          <option value="rank">Sort: Default rank</option>
+          <option value="price-asc">Sort: Price low to high</option>
+          <option value="photo">Sort: Verified photo first</option>
+        </select>
         <span className="muted">
           {list.length} options · {state.mode} lens
         </span>
+      </div>
+      <div className="quick-chips" aria-label="Quick catalogue filters">
+        <button
+          type="button"
+          className={f.photo ? 'active' : ''}
+          aria-pressed={Boolean(f.photo)}
+          onClick={() => toggleChip('photo', 'Verified')}
+        >
+          Verified photo
+        </button>
+        <button
+          type="button"
+          className={
+            f.fit === 'Confirmed from supplied information' ? 'active' : ''
+          }
+          aria-pressed={f.fit === 'Confirmed from supplied information'}
+          onClick={() =>
+            toggleChip('fit', 'Confirmed from supplied information')
+          }
+        >
+          Confirmed fitment
+        </button>
+        <button
+          type="button"
+          className={f.discount ? 'active' : ''}
+          aria-pressed={Boolean(f.discount)}
+          onClick={() => toggleChip('discount', 'Available')}
+        >
+          Has discount
+        </button>
+        <button
+          type="button"
+          className={f.currency === 'GBP' ? 'active' : ''}
+          aria-pressed={f.currency === 'GBP'}
+          onClick={() => toggleChip('currency', 'GBP')}
+        >
+          UK GBP priced
+        </button>
+        {(activeFilters.length > 0 || q) && (
+          <button
+            type="button"
+            onClick={() => {
+              setF({});
+              setQ('');
+            }}
+          >
+            Reset ({activeFilters.length + (q ? 1 : 0)})
+          </button>
+        )}
       </div>
       {advanced && (
         <div className="filter-panel">
@@ -357,17 +453,63 @@ export function Catalogue({
 export function Decisions({ compare, toggleCompare, openProduct }: Actions) {
   const { state, update } = useGarage();
   const [category, setCategory] = useState(categories[0]);
+  const [decisionFilter, setDecisionFilter] = useState<'all' | 'undecided' | 'winner'>('all');
+  const decidedCount = categories.filter((c) => Boolean(state.winners[c])).length;
+  const visibleCategories = categories.filter((c) =>
+    decisionFilter === 'all'
+      ? true
+      : decisionFilter === 'undecided'
+        ? !state.winners[c]
+        : Boolean(state.winners[c]),
+  );
+  const nextUndecided = categories.find((c) => !state.winners[c] && c !== category)
+    || categories.find((c) => !state.winners[c]);
   const list = ranked(category, state);
   return (
     <>
+      <div className="decisions-progress">
+        <span className="decisions-progress-meta">
+          <strong>{decidedCount}</strong> / {categories.length} decision groups have a winner
+        </span>
+        <div className="decisions-progress-bar" aria-hidden="true">
+          <span style={{ width: `${Math.round((decidedCount / Math.max(1, categories.length)) * 100)}%` }} />
+        </div>
+        <div className="quick-chips" style={{ margin: 0 }}>
+          {(['all', 'undecided', 'winner'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              className={decisionFilter === mode ? 'active' : ''}
+              onClick={() => {
+                setDecisionFilter(mode);
+                const nextList = categories.filter((c) =>
+                  mode === 'all' ? true : mode === 'undecided' ? !state.winners[c] : Boolean(state.winners[c]),
+                );
+                if (nextList.length && !nextList.includes(category)) {
+                  setCategory(nextList[0]);
+                }
+              }}
+            >
+              {mode === 'all' ? 'All groups' : mode === 'undecided' ? 'Undecided' : 'Winner chosen'}
+            </button>
+          ))}
+        </div>
+        {nextUndecided && (
+          <button type="button" onClick={() => setCategory(nextUndecided)}>
+            Next undecided
+          </button>
+        )}
+      </div>
       <div className="decision-controls">
         <Field label="Decision group">
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
-            {categories.map((c) => (
-              <option key={c}>{c}</option>
+            {(visibleCategories.length ? visibleCategories : categories).map((c) => (
+              <option key={c} value={c}>
+                {state.winners[c] ? `★ ${c}` : c}
+              </option>
             ))}
           </select>
         </Field>
@@ -459,6 +601,7 @@ export function ProductDetail({
       <div className="detail-grid">
         <section>
           <ProductPhoto product={p} variant="detail" />
+          <AccessoryFinishes product={p} />
           <p className="eyebrow">
             {p.brand} / {p.carArea}
           </p>
@@ -489,6 +632,12 @@ export function ProductDetail({
             <div>
               <h3>{fit.state}</h3>
               <p>{fit.note}</p>
+              {fitmentGaps(p, state.profile).length > 0 && (
+                <p className="fit-gaps">
+                  Still unknown in your vehicle profile:{' '}
+                  {fitmentGaps(p, state.profile).join(' · ')}
+                </p>
+              )}
             </div>
           </div>
           <h3>Why this ranking</h3>
@@ -710,6 +859,12 @@ export function Compare({
         ' · ' +
         assessment(p, state.profile).note,
     ],
+    [
+      'Still to confirm',
+      (p) =>
+        fitmentGaps(p, state.profile).join(' · ') ||
+        'Nothing outstanding in your vehicle profile',
+    ],
     ['Function', (p) => p.description],
     ['Location', (p) => p.carArea + ' (inferred)'],
     [
@@ -740,7 +895,7 @@ export function Compare({
       wide
     >
       <div className="toolbar">
-        <p className="muted">Keep the details. Lose the guesswork.</p>
+        <p className="small comparison-scroll-hint">Scroll across to see all products.</p>
         <button
           onClick={() =>
             download(
@@ -756,13 +911,15 @@ export function Compare({
       {!items.length ? (
         <Empty>Add up to four products from the catalogue.</Empty>
       ) : (
-        <div className="table-scroll">
+        // Keep the scroll container keyboard-focusable in browsers that require an explicit tab stop.
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        <div className="table-scroll" role="region" aria-label="Product comparison" tabIndex={0}>
           <table className="compare-table">
             <thead>
               <tr>
-                <th>Decision detail</th>
+                <th scope="col">Decision detail</th>
                 {items.map((p) => (
-                  <th key={p.id}>
+                  <th key={p.id} scope="col">
                     <ProductPhoto
                       product={p}
                       variant="compare"
@@ -774,7 +931,12 @@ export function Compare({
                     >
                       {p.name}
                     </button>
-                    <button onClick={() => remove(p.id)}>Remove</button>
+                    <button
+                      aria-label={`Remove ${p.name} from comparison`}
+                      onClick={() => remove(p.id)}
+                    >
+                      Remove
+                    </button>
                   </th>
                 ))}
               </tr>
@@ -782,14 +944,14 @@ export function Compare({
             <tbody>
               {fields.map(([label, fn]) => (
                 <tr key={label}>
-                  <th>{label}</th>
+                  <th scope="row">{label}</th>
                   {items.map((p) => (
                     <td key={p.id}>{fn(p)}</td>
                   ))}
                 </tr>
               ))}
               <tr>
-                <th>Your choice</th>
+                <th scope="row">Your choice</th>
                 {items.map((p) => (
                   <td key={p.id}>
                     <button

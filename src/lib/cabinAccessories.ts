@@ -1,16 +1,11 @@
+import { cabinGeometryProducts } from './geometryProductIds';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { VehicleStudio } from './vehicle3d';
 
 // Dimensions are visual estimates from the linked manufacturer photographs.
 // These are independent meshes, not photographs pasted over the car.
-export const cabinGeometryProducts = new Set([
-  'physical-controls-s3xy-ecosystem--1', 'physical-controls-s3xy-ecosystem--2',
-  'physical-controls-s3xy-ecosystem--4', 'physical-controls-s3xy-ecosystem--6',
-  'physical-controls-s3xy-ecosystem--7', 'driver-display-instrument-cluster--1',
-  'driver-display-instrument-cluster--2', 'main-screen-swivel--1',
-  'blind-spot-monitoring--1',
-]);
+
 const plastic=()=>new T.MeshPhysicalMaterial({color:'#202429',roughness:.42,clearcoat:.3});
 const metal=()=>new T.MeshStandardMaterial({color:'#90979b',metalness:.8,roughness:.32});
 const glass=()=>new T.MeshPhysicalMaterial({color:'#080e13',roughness:.16,clearcoat:1});
@@ -108,3 +103,5 @@ export function applyCabinAccessory(studio:VehicleStudio,id:string):{object:T.Ob
   }else return;
   return{object:group};
 }
+
+export { cabinGeometryProducts };

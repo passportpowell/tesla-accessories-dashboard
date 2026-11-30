@@ -1,7 +1,7 @@
+import { campingGeometryProducts } from './geometryProductIds';
 import * as T from 'three';
 import type { VehicleStudio } from './vehicle3d';
 
-export const campingGeometryProducts=new Set(['camping-mattresses--1','camping-mattresses--2','panoramic-roof-sunshades--4']);
 
 // Design references: Snuuzu SMTMY (white knit foam / black sides), Tlyard
 // MY000158-2 (grey diamond air chambers / integrated pillow), Tesla 1623600.
@@ -54,3 +54,5 @@ export function campingAccessory(studio:VehicleStudio,id:string){
   if(id==='camping-mattresses--2')return mattress(true);
   if(id==='panoramic-roof-sunshades--4')return roofShade(studio);
 }
+
+export { campingGeometryProducts };

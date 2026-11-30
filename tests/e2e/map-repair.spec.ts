@@ -24,6 +24,7 @@ const recommendedIds = new Set([
 ]);
 import { productsForView, vehicleViews } from '../../src/lib/vehiclePlacement';
 import { test, expect, type Page } from '@playwright/test';
+import { revealVehicleCategory } from './vehicle-options';
 const panel = (page: Page) =>
   page.getByRole('complementary', { name: 'Vehicle accessories' });
 const row = (page: Page, id: string) =>
@@ -37,30 +38,21 @@ async function view(page: Page, name: string) {
     .getByRole('button', { name: /^All .+ options$/ })
     .click();
 }
-async function decoded(page: Page) {
-  await expect
-    .poll(() =>
-      page
-        .locator('.vehicle-stage img')
-        .evaluateAll((ns) =>
-          ns.every(
-            (n) =>
-              (n as HTMLImageElement).complete &&
-              (n as HTMLImageElement).naturalWidth > 0,
-          ),
-        ),
-    )
-    .toBe(true);
-}
 test('recommendations stay within each camera view; all 17 remain reachable', async ({
   page,
 }) => {
   await page.goto('/#Car%20map');
+  const allOptions = panel(page).getByRole('button', { name: 'All exterior options', exact: true });
+  await expect(allOptions).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => panel(page).locator('article').count()).toBeGreaterThan(1);
+  await panel(page).getByRole('button', { name: 'Recommended', exact: true }).click();
   await expect(panel(page).locator('article')).toHaveCount(1);
   await expect(panel(page).locator('article')).toHaveAttribute(
     'data-product-id',
     'mud-flaps--1',
   );
+  const studio = page.getByTestId('vehicle-3d');
+  await expect(studio).toHaveAttribute('data-cabin-loaded', 'true');
   const seen = new Set<string>();
   for (const v of vehicleViews) {
     await page
@@ -83,17 +75,16 @@ test('recommendations stay within each camera view; all 17 remain reachable', as
     ).toEqual(expected.sort());
     for (const id of expected) {
       seen.add(id);
+      await revealVehicleCategory(row(page, id));
       await expect(row(page, id).locator('.map-select')).toHaveAttribute(
         'aria-pressed',
         'false',
       );
       await row(page, id)
-        .getByRole('button', { name: /^Preview / })
+        .getByRole('button', { name: /^View location for / })
         .click();
-      await decoded(page);
-      await expect(
-        page.locator('.selection-dock-heading [aria-live]'),
-      ).toHaveText('Not selected');
+      await expect(row(page, id).locator('.map-select')).toHaveAttribute('aria-pressed', 'false');
+      await expect(studio).toHaveAttribute('data-equipped', '');
     }
   }
   expect(seen.size).toBe(17);
@@ -104,7 +95,7 @@ test('recommendations stay within each camera view; all 17 remain reachable', as
   await panel(page)
     .getByRole('button', { name: 'View all cabin options', exact: true })
     .click();
-  await expect(page.getByTestId('vehicle-stage')).toBeInViewport({
+  await expect(page.getByTestId('vehicle-3d')).toBeInViewport({
     ratio: 0.95,
   });
   await expect(page).toHaveURL(/#Car%20map$/);
@@ -115,15 +106,16 @@ test('selecting and removing keeps grouped options in their original position', 
   await page.goto('/#Car%20map');
   await view(page, 'Dashboard/centre screen');
   const r = row(page, 'physical-controls-s3xy-ecosystem--2');
+  await revealVehicleCategory(r);
   await r.locator('.map-select').scrollIntoViewIfNeeded();
   const order = await panel(page)
     .locator('article')
     .evaluateAll((ns) => ns.map((n) => n.getAttribute('data-product-id')));
   const before = (await r.boundingBox())!.y;
   await r.locator('.map-select').click();
-  await expect(page.getByTestId('vehicle-stage')).toHaveAttribute(
-    'data-mode',
-    'vehicle',
+  await expect(page.getByTestId('vehicle-3d')).toHaveAttribute(
+    'data-equipped',
+    'physical-controls-s3xy-ecosystem--2',
   );
   expect(
     await panel(page)
@@ -140,7 +132,5 @@ test('selecting and removing keeps grouped options in their original position', 
   await expect(page.locator('.view-switch button.active')).toHaveText(
     'Dashboard/centre screen',
   );
-  expect(
-    (await page.locator('.selection-dock').boundingBox())!.y,
-  ).toBeGreaterThan((await page.getByTestId('vehicle-stage').boundingBox())!.y);
+  await expect(page.getByTestId('vehicle-3d')).toHaveAttribute('data-equipped', '');
 });

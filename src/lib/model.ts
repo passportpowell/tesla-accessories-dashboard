@@ -59,6 +59,7 @@ export const modes = [
   'Maximum Gadget Build',
 ];
 export const themes = [
+  'Slate Studio',
   'Midnight Graphite',
   'Pearl Studio',
   'Electric Touring',
@@ -104,6 +105,7 @@ export const defaultProfile: Profile = {
 };
 const decisionSchema = z.object({
   previewVariant: z.string().max(80).optional(),
+  finishes: z.record(z.string().max(40), z.string().max(80)).optional(),
   status: z.enum(statuses),
   notes: text,
   phase: z.enum(phases).optional(),
@@ -163,6 +165,7 @@ export const stateSchema = z.object({
   recommendationsSeed: z.boolean().optional(),
   selectionRulesVersion: z.number().optional(),
   blankCanvasVersion: z.number().optional(),
+  appearanceVersion: z.literal(1).optional(),
   sidebarCollapsed: z.boolean().optional(),
   wheelSetup: z
     .object({
@@ -175,7 +178,7 @@ export const stateSchema = z.object({
   theme: z.enum(themes),
   mode: z.string().refine((v) => modes.includes(v)),
   decisions: z.record(z.string(), decisionSchema),
-  rankings: z.record(z.string(), z.array(z.string()).max(229)),
+  rankings: z.record(z.string(), z.array(z.string()).max(1000)),
   winners: z.record(z.string(), z.string()),
   rates: z.object({
     USD: z.number().positive().max(100).nullable(),
@@ -187,13 +190,15 @@ export const stateSchema = z.object({
   installChecks: z.record(z.string(), z.boolean()),
   cohesion: z.array(z.string()).max(15),
   allowDuplicates: z.boolean(),
+  assistantAccess: z.boolean().optional(),
 });
 export type State = z.infer<typeof stateSchema>;
 export const initialState = (): State => ({
   version: 1,
   blankCanvasVersion: 1,
+  appearanceVersion: 1,
   profile: { ...defaultProfile },
-  theme: 'Midnight Graphite',
+  theme: 'Slate Studio',
   mode: 'Essentials',
   decisions: {},
   rankings: {},
@@ -458,17 +463,17 @@ export function assessment(
       state: 'Incompatible/excluded',
       note: 'Stated fitment is Model 3 Highland and Model Y Juniper, not this garage’s target pre-Juniper Model Y.',
     };
-  if (p.name.startsWith('Taranasa'))
+  if (p.id === 'uk-mobile-home-charging--4')
     return {
       state: 'Incompatible/excluded',
       note: 'Inactive: no explicit UK Type 2 model confirmed. North-American charging must not be activated.',
     };
-  if (p.name === 'Rear-screen protector' && !v.aftermarketRear)
+  if (p.id === 'other-rear-passenger-accessories--4' && !v.aftermarketRear)
     return {
       state: 'Incompatible/excluded',
       note: 'No aftermarket rear screen is selected. A pre-Juniper Model Y has no stock rear touchscreen.',
     };
-  if (p.name === 'EVBase 21-inch rim protectors' && v.wheels !== '21')
+  if (p.id === 'rim-protectors--4' && v.wheels !== '21')
     return {
       state:
         v.wheels === 'Unknown'
@@ -476,12 +481,12 @@ export function assessment(
           : 'Incompatible/excluded',
       note: 'Requires 21-inch wheels; selected wheel size: ' + v.wheels,
     };
-  if (p.name.startsWith('EVBase RimCase') && v.wheels === '19')
+  if (p.id === 'rim-protectors--1' && v.wheels === '19')
     return {
       state: 'Incompatible/excluded',
       note: 'Supplied RimCase options are for applicable 20/21-inch wheels.',
     };
-  if (p.name === 'Circular BSM indicators')
+  if (p.id === 'blind-spot-monitoring--5')
     return {
       state:
         v.processor === 'Intel'
@@ -492,7 +497,10 @@ export function assessment(
           ? 'AMD requirement unresolved. Intel is incompatible.'
           : 'AMD-only according to supplied information. Exact variant still needs checking.',
     };
-  if (/Powermate/.test(p.name))
+  if (
+    p.id === 'performance-vehicle-control--1' ||
+    p.id === 'performance-vehicle-control--2'
+  )
     return {
       state: 'Needs exact fitment check',
       note: 'Confirm exact VIN, battery, motor, software and configuration. Trim or hardware selection alone cannot verify Powermate.',
@@ -583,20 +591,68 @@ export function money(n: number, c = 'GBP') {
   }).format(n);
 }
 export function dependencies(p: Product, s: State) {
+  return unmetDependencies(p, s);
+}
+/** Prerequisite IDs still missing for p, counting the current build plus any extra products being considered with it. */
+export function unmetDependencies(
+  p: Product,
+  s: State,
+  extra: Product[] = [],
+) {
+  const build = [...selected(s), ...extra];
   return p.dependencies.filter((id) => {
-    if (id === products.find((q) => q.name === 'S3XY Commander alone')?.id)
+    if (byId[id]?.name === 'S3XY Commander alone')
       return (
         !s.profile.commander &&
-        !selected(s).some((q) => /\+ Commander|Commander alone/.test(q.name))
+        !build.some((q) => /\+ Commander|Commander alone/.test(q.name))
       );
     if (byId[id]?.name === 'S3XY Dash + Commander')
-      return !selected(s).some(
+      return !build.some(
         (q) =>
           q.category === 'DRIVER DISPLAY / INSTRUMENT CLUSTER' &&
           q.name.startsWith('S3XY Dash'),
       );
-    return !selected(s).some((q) => q.id === id);
+    return !build.some((q) => q.id === id);
   });
+}
+/** Vehicle-profile facts that would settle an open fitment question for p. */
+export function fitmentGaps(p: Product, v: Profile) {
+  const gaps: string[] = [];
+  const need = (when: boolean, fact: string) => {
+    if (when && !gaps.includes(fact)) gaps.push(fact);
+  };
+  need(
+    (/wheel|rim|valve cap/i.test(p.name) || /RimCase|rim protector/i.test(p.name)) &&
+      v.wheels === 'Unknown',
+    'Wheel size',
+  );
+  need(
+    /screen|display|s3xy|camera|hub|bsm|mirror/i.test(p.name) &&
+      v.processor === 'Unknown',
+    'Infotainment processor (AMD or Intel)',
+  );
+  need(
+    /screen|display|s3xy|camera|hub|bsm|mirror/i.test(p.name) &&
+      v.hardware === 'Unknown',
+    'Autopilot hardware (HW3 or HW4)',
+  );
+  need(
+    /seat-cover|seat cover|rear display|console/i.test(p.name) &&
+      v.seats === 'Unknown',
+    'Seat count',
+  );
+  need(
+    /seat-cover|seat cover|rear display|console/i.test(p.name) &&
+      (!v.console || v.console === 'Unknown'),
+    'Centre console generation',
+  );
+  need(/Powermate/.test(p.name), 'VIN, battery, motor and software version');
+  need(
+    !v.buildMonth &&
+      assessment(p, v).state === 'Needs exact fitment check',
+    'Build month',
+  );
+  return gaps;
 }
 export const limitGroups = [
   /DRIVER DISPLAY/,
@@ -728,57 +784,104 @@ export function exportBackup(s: State) {
     2,
   );
 }
-export function importBackup(raw: string): State {
+export type MigratedBackup = { state: State; notes: string[] };
+const ownable = ['Preferred', 'Plan to buy', 'Bought', 'Installed'];
+/**
+ * Parses a backup or saved garage and reconciles it with the current
+ * catalogue: retired products are dropped and new products are appended to
+ * saved rankings, with a note for each change.
+ */
+export function migrateBackup(raw: string): MigratedBackup {
   if (raw.length > 40000000) throw new Error('Backup exceeds 40 MB');
   const data = JSON.parse(raw);
-  if (data.app !== 'Vesper Garage')
+  if (data?.app !== 'Vesper Garage')
     throw new Error('This is not a Vesper Garage backup');
-  const s = stateSchema.parse(data.state);
-  if (s.wheelSetup) {
-    for (const id of [s.wheelSetup.front, s.wheelSetup.rear])
-      if (id && (!byId[id] || !isWheelStyle(byId[id])))
-        throw new Error('Invalid wheel assignment');
-    if (
-      !s.wheelSetup.mix &&
-      s.wheelSetup.front &&
-      s.wheelSetup.rear &&
-      s.wheelSetup.front !== s.wheelSetup.rear
-    )
-      throw new Error('Mixed wheels require mix mode');
+  if (!data.state || typeof data.state !== 'object')
+    throw new Error('Backup contains no garage state');
+  const notes: string[] = [];
+  const draft = { ...data.state };
+  const known = (id: unknown) => typeof id === 'string' && Object.hasOwn(byId, id);
+  for (const key of ['decisions', 'research'] as const) {
+    if (!draft[key] || typeof draft[key] !== 'object') continue;
+    const entries = Object.entries(draft[key] as Record<string, unknown>);
+    const kept = entries.filter(([id]) => known(id));
+    if (kept.length !== entries.length)
+      notes.push(
+        `${entries.length - kept.length} saved ${key === 'decisions' ? 'decision' : 'research note'}(s) referred to products no longer in the catalogue and were set aside.`,
+      );
+    draft[key] = Object.fromEntries(kept);
   }
-  for (const id of [
-    ...Object.keys(s.decisions),
-    ...Object.keys(s.research),
-    ...Object.values(s.winners),
-  ])
-    if (!byId[id]) throw new Error('Backup contains unknown product IDs');
-  for (const [category, ids] of Object.entries(s.rankings)) {
-    if (
-      !categories.includes(category) ||
-      new Set(ids).size !== ids.length ||
-      ids.some((id) => byId[id]?.category !== category) ||
-      ids.length !== products.filter((p) => p.category === category).length
-    )
-      throw new Error('Invalid category ranking');
+  if (draft.rankings && typeof draft.rankings === 'object') {
+    const rankings: Record<string, string[]> = {};
+    let changed = 0;
+    for (const [category, ids] of Object.entries(
+      draft.rankings as Record<string, unknown>,
+    )) {
+      if (!categories.includes(category) || !Array.isArray(ids)) {
+        changed++;
+        continue;
+      }
+      const current = products
+        .filter((p) => p.category === category)
+        .sort((a, b) => a.rank - b.rank)
+        .map((p) => p.id);
+      const kept = [
+        ...new Set(ids.filter((id): id is string => current.includes(id))),
+      ];
+      const merged = [...kept, ...current.filter((id) => !kept.includes(id))];
+      if (merged.length !== ids.length || kept.length !== ids.length) changed++;
+      rankings[category] = merged;
+    }
+    if (changed)
+      notes.push(
+        `${changed} saved ranking(s) were updated for catalogue changes; your existing order was kept and new products were added at the end.`,
+      );
+    draft.rankings = rankings;
   }
+  const s = stateSchema.parse(draft);
   for (const [category, id] of Object.entries(s.winners)) {
     if (
       byId[id]?.category !== category ||
-      !['Preferred', 'Plan to buy', 'Bought', 'Installed'].includes(
-        statusOf(byId[id], s),
-      )
-    )
-      throw new Error('Invalid category winner');
+      !ownable.includes(statusOf(byId[id], s))
+    ) {
+      delete s.winners[category];
+      notes.push(`The ${category} winner no longer applies and was cleared.`);
+    }
   }
-  return s;
+  if (s.wheelSetup) {
+    const invalid = [s.wheelSetup.front, s.wheelSetup.rear].some(
+      (id) => id && (!byId[id] || !isWheelStyle(byId[id])),
+    );
+    const mixedWithoutMode =
+      !s.wheelSetup.mix &&
+      s.wheelSetup.front &&
+      s.wheelSetup.rear &&
+      s.wheelSetup.front !== s.wheelSetup.rear;
+    if (invalid || mixedWithoutMode) {
+      s.wheelSetup = { mix: false };
+      notes.push('The saved wheel assignment was invalid and was cleared.');
+    }
+  }
+  return { state: s, notes };
+}
+export function importBackup(raw: string): State {
+  return migrateBackup(raw).state;
 }
 export function loadState(storage: Pick<Storage, 'getItem'>): State {
   const saved = storage.getItem(STORAGE_KEY);
   if (!saved) return initialState();
   return importBackup(saved);
 }
+/** Saves only the garage state locally; full backups with the inventory come from exportBackup. */
 export function saveState(storage: Pick<Storage, 'setItem'>, s: State) {
-  storage.setItem(STORAGE_KEY, exportBackup(s));
+  storage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      app: 'Vesper Garage',
+      savedAt: new Date().toISOString(),
+      state: s,
+    }),
+  );
 }
 export function csv(items: Product[], s: State) {
   const quote = (v: string) => {

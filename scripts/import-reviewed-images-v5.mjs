@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 import crypto from 'node:crypto';
-const root = 'E:/Otis Projects/Tesla/image-research-v5';
+const root = '../image-research-v5';
 const read = (n) =>
   JSON.parse(fs.readFileSync(root + '/' + n + '.json', 'utf8'));
 const retry = read('shortlink-retry'),

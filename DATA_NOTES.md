@@ -4,10 +4,10 @@
 
 The original user brief is preserved verbatim in `canonical-brief.txt`. The seed parser and enrichment script create `src/data/accessories.json` and `src/data/excluded.json`. Every active-source name appears exactly once, in source order, with stable category/rank IDs. All names, supplied links, price wording, alternate URLs and source notes remain preserved.
 
-- 229 active-source records across 56 decision groups.
+- 230 active-source records across 56 decision groups.
 - 20 original excluded records, permanently outside the UK pre-Juniper recommendation set.
-- 53 records have a supplied numeric planning amount; 176 do not.
-- 45 Previously verified; 7 Creator/video quote; 177 Price unknown.
+- 53 records have a supplied numeric planning amount; 177 do not.
+- 45 Previously verified; 7 Creator/video quote; 178 Price unknown.
 - Previously checked records use **Last checked: 2026-09-06**. This is the supplied research date, not a live recheck by this implementation.
 
 ## Price provenance and arithmetic
@@ -37,7 +37,7 @@ Assessments use the supplied confirmation labels conservatively. Profile-sensiti
 - Later build dates prompt a generation warning.
 - Taranasa or another unconfirmed “Level 2” charger remains inactive for the UK profile. No profile setting enables the original North-American charging exclusions.
 
-The source's conditional rear-screen protector is both an active-source research entry and an original excluded-policy entry. These are intentionally preserved separately, as requested. With the default profile, 229 active-source records become 227 available options plus two dynamic blocks; the overview combines those with the 20 original exclusions for 22 excluded/incompatible records. No original item is deleted.
+The source's conditional rear-screen protector is both an active-source research entry and an original excluded-policy entry. These are intentionally preserved separately, as requested. The Excluded view lists original exclusions alongside catalogue entries blocked by the current vehicle profile or user decisions. No original item is deleted.
 
 ## Installation and style
 
@@ -55,6 +55,7 @@ Style-coherence and clean-cabin scores are disclosed, count-based application he
 | Saynoto F9 PRO Instrument Cluster | Price: unknown | Price unknown | Not supplied | Unknown |
 | Generic Instrument Cluster with BSM | Price: varies/unknown | Price unknown | Not supplied | Unknown |
 | Sexy Dash | Price: unknown | Price unknown | Not supplied | Unknown |
+| Tesla Dashboard Display | Price: unknown | Price unknown | Not supplied | Unknown |
 | S3XY Knob + Commander | Price: €275.98, previously verified | Previously verified | 2026-09-06 | EUR 275.98 |
 | Four S3XY Buttons + Commander | Price: €220.73, previously verified | Previously verified | 2026-09-06 | EUR 220.73 |
 | S3XY Commander alone | Price: €186.73, previously verified | Previously verified | 2026-09-06 | EUR 186.73 |
@@ -313,6 +314,7 @@ The in-app queue is generated from missing numeric prices, missing/direct-vs-col
 - **Saynoto F9 PRO Instrument Cluster:** Compatibility: needs exact pre-Juniper/RHD variant check
 - **Generic Instrument Cluster with BSM:** Compatibility: seller-dependent
 - **Sexy Dash:** Compatibility: needs pre-Juniper confirmation.
+- **Tesla Dashboard Display:** Stated compatibility is Model 3 Highland and Model Y Juniper, not the target pre-Juniper Model Y.
 - **Tesla Shortcut Buttons V3:** Compatibility: exact variant requires confirmation.
 - **Sexy Buttons:** Compatibility: verify whether this is the same Enhance/S3XY ecosystem or a separate listing.
 - **BSM replacement mirrors:** Compatibility: exact RHD/pre-Juniper mirror fitment must be confirmed.
