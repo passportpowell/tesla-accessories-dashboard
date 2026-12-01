@@ -20,6 +20,8 @@
 
 </div>
 
+**Portfolio:** [otispowell.co.uk/work](https://otispowell.co.uk/work) · **Live demo:** [vesper-garage.vercel.app](https://vesper-garage.vercel.app/)
+
 ## 🏎️ Atelier Showcase
 
 <div align="center">
